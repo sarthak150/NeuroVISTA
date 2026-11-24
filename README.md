@@ -20,7 +20,7 @@ The model is an atlas-style brain built for this site in MNI-like millimetres: l
 
 ### The data
 
-All values are published or simulated group data, not readings from the NV 01 prototype. The page lists them under "The data behind the map", and they can be downloaded from `docs/assets/data/`:
+All values are published or simulated group data, not readings from the NV 01 prototype. The page explains them briefly under "The data behind the map" and cites the sources in the journey's References. The values themselves are kept, with their sources, in `docs/assets/data/`:
 
 - `eeg-relative-band-power.csv`: per-channel group means for 29 healthy controls and 36 people with Alzheimer's disease (OpenNeuro ds004504; Miltiadous et al., *Data* 2023). The per-channel values were read from the topographic maps in Fig. 2 of Ghassemkhani et al., *npj Aging* 2025;11:50 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), to about 0.005; their channel means agree with the paper's Fig. 1 to within 0.004.
 - `em-tissue-properties-3p5ghz.csv`: tissue properties at 3.5 GHz by stage. Healthy values are from the team's CST head (IT'IS database V4.2); stage changes follow Shehab et al., *Results in Engineering* 2025 (Table 5), read from the team's chart of that table.
@@ -52,7 +52,7 @@ python3 atlas_sensors.py 0,-18,-34 80,92,112 build/sensors.json
 python3 make_site_data.py ../../docs
 ```
 
-`atlas_geom.py` holds the hemisphere shape, `atlas_sulci.py` the sulci and region seeds, `atlas_regions.py` the region names and colours, and `build/digitized-fig2.json` the values read from the published figure (`topo_digitize.py` did the reading). `make_site_data.py` also writes the HTML tables to `build/tables.html`; paste them into the "The data behind the map" block of `docs/index.html` if the values change.
+`atlas_geom.py` holds the hemisphere shape, `atlas_sulci.py` the sulci and region seeds, `atlas_regions.py` the region names and colours, and `build/digitized-fig2.json` the values read from the published figure (`topo_digitize.py` did the reading).
 
 ## The journey
 
