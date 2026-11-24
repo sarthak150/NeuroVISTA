@@ -1,0 +1,44 @@
+channel,group,delta_1_4Hz,theta_4_8Hz,alpha_8_13Hz,cortex_below_on_atlas
+Fp1,healthy controls (n=29),0.179,0.113,0.442,Frontal pole
+Fp1,Alzheimer's disease (n=36),0.311,0.225,0.224,Frontal pole
+Fpz,not in the published dataset,,,,Frontal pole
+Fp2,healthy controls (n=29),0.193,0.112,0.454,Frontal pole
+Fp2,Alzheimer's disease (n=36),0.302,0.223,0.223,Frontal pole
+F7,healthy controls (n=29),0.195,0.116,0.393,Inferior frontal gyrus
+F7,Alzheimer's disease (n=36),0.332,0.225,0.211,Inferior frontal gyrus
+F3,healthy controls (n=29),0.16,0.121,0.434,Middle frontal gyrus
+F3,Alzheimer's disease (n=36),0.285,0.238,0.218,Middle frontal gyrus
+Fz,healthy controls (n=29),0.182,0.141,0.468,Superior frontal gyrus
+Fz,Alzheimer's disease (n=36),0.297,0.283,0.245,Superior frontal gyrus
+F4,healthy controls (n=29),0.176,0.12,0.434,Middle frontal gyrus
+F4,Alzheimer's disease (n=36),0.291,0.217,0.218,Middle frontal gyrus
+F8,healthy controls (n=29),0.224,0.117,0.406,Inferior frontal gyrus
+F8,Alzheimer's disease (n=36),0.315,0.214,0.212,Inferior frontal gyrus
+FCz,not in the published dataset,,,,Superior frontal gyrus
+T7,healthy controls (n=29),0.147,0.116,0.365,Superior temporal gyrus
+T7,Alzheimer's disease (n=36),0.3,0.236,0.216,Superior temporal gyrus
+C3,healthy controls (n=29),0.143,0.12,0.414,Postcentral gyrus
+C3,Alzheimer's disease (n=36),0.282,0.228,0.222,Postcentral gyrus
+Cz,healthy controls (n=29),0.205,0.146,0.41,Precentral gyrus
+Cz,Alzheimer's disease (n=36),0.315,0.249,0.234,Precentral gyrus
+C4,healthy controls (n=29),0.152,0.123,0.401,Postcentral gyrus
+C4,Alzheimer's disease (n=36),0.277,0.223,0.232,Postcentral gyrus
+T8,healthy controls (n=29),0.155,0.117,0.362,Superior temporal gyrus
+T8,Alzheimer's disease (n=36),0.265,0.221,0.22,Superior temporal gyrus
+CPz,not in the published dataset,,,,Postcentral gyrus
+P7,healthy controls (n=29),0.117,0.115,0.524,Middle temporal gyrus
+P7,Alzheimer's disease (n=36),0.275,0.253,0.263,Middle temporal gyrus
+P3,healthy controls (n=29),0.159,0.107,0.516,Angular gyrus
+P3,Alzheimer's disease (n=36),0.292,0.252,0.265,Angular gyrus
+Pz,healthy controls (n=29),0.181,0.105,0.516,Superior parietal lobule
+Pz,Alzheimer's disease (n=36),0.317,0.249,0.279,Superior parietal lobule
+P4,healthy controls (n=29),0.142,0.112,0.485,Angular gyrus
+P4,Alzheimer's disease (n=36),0.295,0.234,0.295,Angular gyrus
+P8,healthy controls (n=29),0.126,0.113,0.497,Middle temporal gyrus
+P8,Alzheimer's disease (n=36),0.27,0.234,0.293,Middle temporal gyrus
+POz,not in the published dataset,,,,Cuneus
+O1,healthy controls (n=29),0.143,0.1,0.565,Lateral occipital cortex
+O1,Alzheimer's disease (n=36),0.302,0.229,0.291,Lateral occipital cortex
+Oz,not in the published dataset,,,,Lingual gyrus
+O2,healthy controls (n=29),0.134,0.097,0.58,Lateral occipital cortex
+O2,Alzheimer's disease (n=36),0.3,0.223,0.306,Lateral occipital cortex
