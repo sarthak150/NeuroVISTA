@@ -2,19 +2,22 @@
 
 A multimodal Alzheimer's detection device.
 
-This repository holds the project website for **Neuro-VISTA: Multimodal EEG–Microwave Imaging for Alzheimer's Disease**, Department of Electrical Engineering, IIT Bombay. The site is live at **https://sarthak150.github.io/NeuroVISTA/**.
+This repository holds the project website for **Neuro-VISTA: Multimodal EEG–Microwave Imaging for Alzheimer's Disease**, Department of Electrical Engineering, IIT Bombay. With GitHub Pages on, the site is at **https://sarthak150.github.io/NeuroVISTA/**.
 
 The website is in `docs/`, the folder GitHub Pages publishes. It is a static site with no build step: plain HTML, CSS and JavaScript, with self-hosted fonts and images. It loads nothing from other servers, so it also works offline. Opened straight from disk everything works, including the 3D view; only the web fonts need a server (Chrome blocks fonts on `file://` pages and falls back to system fonts).
 
 ## The brain atlas in 3D
 
-"The brain in 3D" is a WebGL viewer written without libraries (`docs/assets/js/brain3d.js`). It runs on WebGL 2 or WebGL 1 and makes no network requests: the geometry is in `docs/assets/js/brain-atlas-geometry.js` and the data in `docs/assets/js/neuro-vista-data.js`. Without WebGL it shows a still image and a flat electrode map instead.
+"The brain in 3D" is a brain-atlas workspace written without libraries (`docs/assets/js/brain3d.js`, with `docs/assets/js/live-signals.js` for the live test). It runs on WebGL 2 or WebGL 1 and makes no network requests: the geometry is in `docs/assets/js/brain-atlas-geometry.js` and the data in `docs/assets/js/neuro-vista-data.js`. Without WebGL it shows a still image and a flat electrode map, and the lists still work.
 
-It has three views:
+The layout follows open brain-atlas viewers such as Planum: a bar of pickers on top, a panel of tabs on the left, the 3D stage on the right and a status line below. Each tab has a searchable list and a detail view for the item selected on the list or on the brain. The stage has orientation letters, a view gizmo (click a letter to look from that side), a scale bar, a caption, the name and value under the pointer, and a dock with **Section** (sagittal, coronal or axial cuts with a position slider) and **Display** (hemisphere, cortex opacity, names, electrodes, antennas, head layers, slow turning). Cut faces are capped with the tissue inside. **Copy link** writes the tab, view, section and selection into the address; **Save image** saves a PNG with its caption, scale bar and key.
 
-- **Atlas:** both hemispheres with 22 named cortical regions (Desikan–Killiany style) in one colour family per lobe, the cerebellum and brainstem, labels for the lobes and main sulci, and the 24 electrodes of the Neuro-VISTA cap. Selecting a region names it and lists the electrodes above it; selecting an electrode names the cortex under it.
-- **EEG:** relative band power per channel for healthy controls or Alzheimer's disease (delta, theta, alpha; beta as the 19-channel mean only).
-- **Microwave:** grey-matter permittivity, conductivity or loss tangent at 3.5 GHz for each stage (normal, mild, moderate, severe), lobe by lobe in the order the disease spreads, with the eight antennas and an optional see-through view of the hippocampus.
+The four tabs:
+
+- **Anatomy:** 22 named cortical regions in one colour family per lobe, the hippocampus, cerebellum and brainstem, the lobe and sulcus names and the 24 electrodes of the Neuro-VISTA cap. Hide regions with the eye, or isolate one.
+- **EEG analysis:** relative band power per channel for healthy controls or Alzheimer's disease (delta, theta, alpha; beta as the 19-channel mean only), with the channels listed by area or ranked by value. On a cut, the cortical ribbon carries the same map.
+- **RF analysis:** permittivity, conductivity or loss tangent at 3.5 GHz for each stage (normal, mild, moderate, severe), lobe by lobe in the order the disease spreads, with the eight antennas. It opens on a coronal section through the hippocampi, where the cut face shows skin, skull, CSF, grey and white matter and the hippocampi in the chosen property.
+- **Live test:** one patient's own EEG and S-parameters, analysed in the browser (see below).
 
 The model is an atlas-style brain built for this site in MNI-like millimetres: lobes, gyri and the main sulci follow standard anatomy, and the smaller folds grow from a Gray–Scott reaction–diffusion pattern anchored to the main sulci. It is not a scan of a real brain.
 
@@ -53,6 +56,37 @@ python3 make_site_data.py ../../docs
 ```
 
 `atlas_geom.py` holds the hemisphere shape, `atlas_sulci.py` the sulci and region seeds, `atlas_regions.py` the region names and colours, and `build/digitized-fig2.json` the values read from the published figure (`topo_digitize.py` did the reading).
+
+## Live test
+
+For research only: the results are not a diagnosis. Everything runs in the browser; signals, results and the patient label are never uploaded and never go into the address. **Stop and clear** forgets the session.
+
+**Sources.** The NV 01 over USB (Web Serial, in Chrome or Edge on a computer), a local acquisition app over WebSocket (default `ws://localhost:8765`), recorded files, or synthetic demo signals.
+
+**Files.** EEG as EDF/EDF+, CSV (one column per 10–20 channel, named like `Fp1` or `EEG Fp1-REF`, plus a time column or a line `# fs=256`), or JSON (`fs`, `channels`, `data`). Old names T3, T4, T5 and T6 are read as T7, T8, P7 and P8. S-parameters as Touchstone (`.s8p` and so on, in MA, DB or RI) or JSON (`f_ghz`, `mag_db`). With two S-parameter files, the first is the baseline.
+
+**Live messages** are JSON, one per line (USB) or one per WebSocket message:
+
+```
+{"type":"meta","fs":256,"channels":["Fp1","Fp2", ...],"ports":8,"f0_ghz":3.5}
+{"type":"eeg","data":[[v_Fp1, v_Fp2, ...], [...], ...]}        one row per sample, microvolts
+{"type":"sparams","f_ghz":[3.30, 3.31, ...],"mag_db":[[...], ...]}   n×n rows (S11, S12, ... row by row), one value per frequency
+```
+
+**The analysis.** EEG: relative band power per channel over the last 8 s (Welch spectra, 2 s Hann segments, half overlap), each band as a share of 1–45 Hz power, the measure of the published data it is compared with; channel quality from amplitude and mains noise. S-parameters: |Sij| at the operating frequency, each reflection's resonance (the deepest dip, refined with a parabola) and their change since the baseline (the first sweep, or **Set RF baseline**). The RF maps spread those changes over the cortex near each antenna or along each antenna-to-antenna path; they show where the signals changed and are not calibrated to tissue properties. **Save results** downloads the numbers as JSON.
+
+**Your own RF model.** To show the team's calibrated inversion, define a function before `brain3d.js` loads:
+
+```js
+window.NV_LIVE_RF_MODEL = function (input) {
+  // input: {f_ghz, ports, mag_db, baseline_db, regions}  (mag_db and baseline_db are n×n arrays of dB values)
+  return { label: "Conductivity estimate", unit: "S/m", min: 0, max: 7,
+           regions: { superior_frontal: 2.6, middle_temporal: 6.1 /* one value per atlas region */ } };
+};
+window.NV_LIVE_RF_MODEL.label = "Team inversion";
+```
+
+The Map menu then offers it, and the brain and cut faces are coloured by its output.
 
 ## The journey
 
