@@ -56,14 +56,9 @@ python3 make_site_data.py ../../docs
 
 ## The journey
 
-"The journey" walks through the project in 14 steps across four chapters:
+"The journey" walks through the last part of the project in two steps: the data (EEG band powers and EM features) and the NV 01 prototype. The design, simulation and hardware steps are kept off the site.
 
-- **Design:** sketches, detail sketches and mock-up, CAD shell with 10–20 placement, 3D printing and fit.
-- **Simulation:** disease stages, head model, field solver, S-parameters and DBIM inversion, field maps.
-- **Hardware:** the eight EM sensors and their interfacing circuit, the 7 cm mini VNA, and the EEG circuit.
-- **Data and prototype:** band powers and EM features, then NV 01.
-
-Visitors move with the numbered rail, Previous/Next or the arrow keys, and each step has its own link (for example https://sarthak150.github.io/NeuroVISTA/#step-vna). Several steps include small animations or interactive diagrams. Without JavaScript, all steps are shown one after another.
+Visitors move with the numbered rail, Previous/Next or the arrow keys, and each step has its own link (for example https://sarthak150.github.io/NeuroVISTA/#step-data). Without JavaScript, both steps are shown one after the other.
 
 ## Team
 
@@ -91,7 +86,7 @@ If the folder is ever switched to `/ (root)`, the small `index.html` at the top 
 - **Text:** everything is in `docs/index.html`. Each journey step is an `<article class="step">`; its title, text and key facts sit in `.step__text`. The three profiles are the `<article class="person">` blocks in the Team section.
 - **Colours, fonts, spacing:** `docs/assets/css/styles.css`; the colour variables are at the top.
 - **Interactions:** `docs/assets/js/site.js` (journey) and `docs/assets/js/brain3d.js` (brain atlas).
-- **Images:** `docs/assets/img/` holds the Neuro Vista logo, the NV 01 render and mark, the IIT Bombay logo and the QR code. `docs/assets/img/journey/` holds the sketches, CAD, printing, fit-test and mini VNA images; `docs/assets/img/process/` the figures from the microwave imaging study and the lab, antenna, CAD and scalp-layer images.
+- **Images:** `docs/assets/img/` holds the Neuro Vista logo, the NV 01 render and mark, the IIT Bombay logo and the QR code; `docs/assets/img/process/` holds the lab photo used in the Data step.
 - **QR code:** it encodes a ME-QR short link (`q.me-qr.com/7awn24xr`) that currently forwards to Prof. Sarkar's website. The page also links to that website directly.
 
 ## Files
@@ -105,8 +100,7 @@ docs/assets/js/brain-atlas-geometry.js  atlas geometry (generated)
 docs/assets/js/neuro-vista-data.js      EEG and tissue data, regions, sensor positions (generated)
 docs/assets/data/                       the same data as CSV and JSON, and the example recording
 docs/assets/img/                        logos, NV 01 render and mark, atlas still, QR code, favicons
-docs/assets/img/journey/                sketches, CAD, printing, fit test, mini VNA
-docs/assets/img/process/                simulation figures and lab images
+docs/assets/img/process/                lab photo for the Data step
 docs/assets/fonts/                      Archivo Black and DM Sans (SIL Open Font License 1.1, licence files included)
 tools/atlas/                            Python scripts that build the atlas and the data files
 index.html                              sends visitors to docs/ if Pages ever publishes the root
@@ -114,11 +108,9 @@ index.html                              sends visitors to docs/ if Pages ever pu
 
 ## Credits
 
-- Figures in the Simulation chapter of the journey (steps 5–9): microwave imaging study supervised by Prof. Anirban Sarkar.
 - EEG data: Ghassemkhani K, Saroka KS, Dotta BT, *npj Aging* 2025;11:50, doi:10.1038/s41514-025-00243-y ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), from OpenNeuro ds004504 (Miltiadous et al., *Data* 2023;8(6):95, CC0).
 - Tissue data: IT'IS Foundation Tissue Properties Database V4.2; Shehab JN, Farhan MJ, Al-Azawi S, *Results in Engineering* 2025;27:106350.
 - Electrode-to-cortex correspondence: Okamoto et al., *NeuroImage* 2004; Koessler et al., *NeuroImage* 2009. Smaller folds: Gray–Scott reaction–diffusion (J. E. Pearson, *Science*, 1993).
-- Scalp and meninges drawing: case courtesy of Assoc Prof Frank Gaillard, Radiopaedia.org, rID 8108. This is a third-party image. Keep the credit, and check its licence before any commercial use.
 
 ## Status
 
