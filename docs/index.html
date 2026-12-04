@@ -19,6 +19,7 @@
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/neuro-vista-data.js" defer></script>
   <script src="assets/js/brain-atlas-geometry.js" defer></script>
+  <script src="assets/js/live-signals.js" defer></script>
   <script src="assets/js/brain3d.js" defer></script>
 </head>
 <body>
@@ -78,20 +79,96 @@
       <div class="wrap section__grid">
         <h2 class="section__title" id="brain-title">The brain in 3D</h2>
         <div class="section__body">
-          <p class="process__dek">A brain atlas for reference, with published data on it: EEG band power from people with and without Alzheimer’s disease, and how the disease changes brain tissue at 3.5&nbsp;GHz.</p>
+          <p class="process__dek">An atlas workspace for both halves of Neuro-VISTA. EEG analysis maps published band power from people with and without Alzheimer’s disease onto the cortex. RF analysis cuts through the head to show how the disease changes the tissue properties that a 3.5&nbsp;GHz antenna array measures. The live test analyses one patient’s own EEG and S-parameters in the browser, for research.</p>
         </div>
       </div>
 
-      <div class="wrap atlas" data-atlas data-mode="atlas">
-        <div class="atlas__stage">
-          <div class="atlas__viewer" data-viewer>
-            <canvas class="atlas__canvas" data-canvas tabindex="0" aria-label="3D brain atlas. Drag, or use the arrow keys, to turn it. Plus and minus zoom; 0 resets. Select a region or electrode to read about it."></canvas>
+      <div class="wrap">
+        <div class="atlas" data-atlas data-mode="atlas">
+          <header class="atlas__topbar">
+            <p class="atlas__brand">Neuro-VISTA atlas <span class="atlas__badge" data-badge>Published data</span></p>
+            <div class="atlas__pickers">
+              <p class="picker picker--note" data-for="atlas"><span class="picker__label">Atlas</span><span>22 cortical regions in five lobes</span></p>
+              <label class="picker" data-for="eeg"><span class="picker__label">Data</span>
+                <select data-pick="group">
+                  <option value="healthy">Healthy controls</option>
+                  <option value="ad" selected>Alzheimer’s disease</option>
+                  <option value="custom" disabled>Your recording</option>
+                </select>
+              </label>
+              <label class="picker" data-for="eeg"><span class="picker__label">Band</span>
+                <select data-pick="band">
+                  <option value="delta">Delta, 1–4 Hz</option>
+                  <option value="theta">Theta, 4–8 Hz</option>
+                  <option value="alpha" selected>Alpha, 8–13 Hz</option>
+                  <option value="beta">Beta, 13–30 Hz</option>
+                </select>
+              </label>
+              <label class="picker" data-for="em"><span class="picker__label">Stage</span>
+                <select data-pick="stage">
+                  <option value="normal">Normal</option>
+                  <option value="mild">Mild</option>
+                  <option value="moderate" selected>Moderate</option>
+                  <option value="severe">Severe</option>
+                </select>
+              </label>
+              <label class="picker" data-for="live"><span class="picker__label">Map</span>
+                <select data-pick="liveMap">
+                  <optgroup label="EEG">
+                    <option value="delta">Delta, 1–4 Hz</option>
+                    <option value="theta" selected>Theta, 4–8 Hz</option>
+                    <option value="alpha">Alpha, 8–13 Hz</option>
+                    <option value="beta">Beta, 13–30 Hz</option>
+                    <option value="tar">Theta/alpha ratio</option>
+                  </optgroup>
+                  <optgroup label="RF">
+                    <option value="rf_r">Resonance shift (RF)</option>
+                    <option value="rf_t">Transmission change (RF)</option>
+                  </optgroup>
+                </select>
+              </label>
+              <p class="picker picker--note" data-for="live"><span class="picker__label">Patient</span><span data-live-who>No signals yet</span></p>
+              <label class="picker" data-for="em"><span class="picker__label">Property</span>
+                <select data-pick="prop">
+                  <option value="eps_r">Permittivity εr</option>
+                  <option value="sigma" selected>Conductivity σ</option>
+                  <option value="tan_delta">Loss tangent tan δ</option>
+                </select>
+              </label>
+            </div>
+            <div class="atlas__bar-tools">
+              <button type="button" class="bar-tool" data-copy-link>Copy link</button>
+              <button type="button" class="bar-tool" data-snapshot>Save image</button>
+              <button type="button" class="bar-tool" data-fullscreen>Full screen</button>
+            </div>
+          </header>
+
+          <div class="atlas__panel" data-panel>
+            <div class="atlas__tabs" role="tablist" aria-label="Explore the atlas">
+              <button type="button" role="tab" class="atlas__tab" id="atlas-tab-atlas" data-tab="atlas" aria-controls="atlas-pane-atlas" aria-selected="true">Anatomy</button>
+              <button type="button" role="tab" class="atlas__tab" id="atlas-tab-eeg" data-tab="eeg" aria-controls="atlas-pane-eeg" aria-selected="false" tabindex="-1">EEG analysis</button>
+              <button type="button" role="tab" class="atlas__tab" id="atlas-tab-em" data-tab="em" aria-controls="atlas-pane-em" aria-selected="false" tabindex="-1">RF analysis</button>
+              <button type="button" role="tab" class="atlas__tab atlas__tab--live" id="atlas-tab-live" data-tab="live" aria-controls="atlas-pane-live" aria-selected="false" tabindex="-1">Live test</button>
+            </div>
+            <div class="atlas__pane" role="tabpanel" id="atlas-pane-atlas" aria-labelledby="atlas-tab-atlas" data-pane="atlas">
+              <p class="pane__nojs">The workspace needs JavaScript. The picture shows the atlas from the left: frontal lobe in blue, parietal in olive, temporal in pink, occipital in amber and the cerebellum in lavender.</p>
+            </div>
+            <div class="atlas__pane" role="tabpanel" id="atlas-pane-eeg" aria-labelledby="atlas-tab-eeg" data-pane="eeg" hidden></div>
+            <div class="atlas__pane" role="tabpanel" id="atlas-pane-em" aria-labelledby="atlas-tab-em" data-pane="em" hidden></div>
+            <div class="atlas__pane" role="tabpanel" id="atlas-pane-live" aria-labelledby="atlas-tab-live" data-pane="live" hidden></div>
+          </div>
+
+          <div class="atlas__stage" data-viewer>
+            <canvas class="atlas__canvas" data-canvas tabindex="0" aria-label="3D brain. Drag, or use the arrow keys, to turn it. Plus and minus zoom; 0 resets the view. Select a region, electrode or antenna to read about it."></canvas>
             <img class="atlas__still" src="assets/img/brain-atlas-still.webp" width="1200" height="900" alt="The brain atlas seen from the left: frontal lobe in blue, parietal in olive, temporal in pink, occipital in amber and the cerebellum in lavender, with the main folds marked.">
             <svg class="atlas__flat" data-flat viewBox="0 0 100 100" role="img" aria-label="Flat map of the EEG electrodes, seen from above with the nose at the top, coloured by the selected band."></svg>
             <div class="atlas__labels" data-labels></div>
             <div class="atlas__markers" data-markers></div>
-            <p class="atlas__badge"><span class="atlas__badge-pub">Published data</span><span class="atlas__badge-custom">Your file</span></p>
-            <div class="atlas__legend">
+            <div class="stage__orient" data-orient aria-hidden="true"><span data-o="top"></span><span data-o="right"></span><span data-o="bottom"></span><span data-o="left"></span></div>
+            <div class="stage__caption" data-caption aria-hidden="true"></div>
+            <p class="stage__hint" data-hint>Drag to turn · Ctrl + scroll to zoom · Click to inspect</p>
+            <div class="stage__gizmo" data-gizmo role="group" aria-label="Turn to a standard view"></div>
+            <div class="stage__key atlas__legend">
               <p class="atlas__legend-title" data-legend-title>Lobes and regions</p>
               <ul class="atlas__legend-key" data-legend-key>
                 <li><span style="--c:#8ea7dc"></span>Frontal</li>
@@ -104,70 +181,61 @@
               <div class="atlas__legend-ramp" hidden>
                 <div class="atlas__legend-bar" data-legend-bar></div>
                 <p class="atlas__legend-scale"><span data-legend-min></span><span data-legend-max></span></p>
+                <ul class="atlas__legend-ticks" data-legend-ticks></ul>
+              </div>
+            </div>
+            <div class="stage__scale" data-scale aria-hidden="true"><span class="stage__scale-bar" data-scale-bar></span><span data-scale-label>20 mm</span></div>
+            <div class="stage__chip" data-chip aria-hidden="true" hidden></div>
+            <div class="stage__dock" data-dock>
+              <div class="dock__tools" role="toolbar" aria-label="3D view tools">
+                <button type="button" class="dock__tool dock__tool--menu" data-tool="section" aria-expanded="false" aria-controls="atlas-pop-section">Section</button>
+                <button type="button" class="dock__tool dock__tool--menu" data-tool="display" aria-expanded="false" aria-controls="atlas-pop-display">Display</button>
+                <button type="button" class="dock__tool dock__tool--icon" data-zoom-out aria-label="Zoom out">−</button>
+                <button type="button" class="dock__tool dock__tool--icon" data-zoom-in aria-label="Zoom in">+</button>
+              </div>
+              <div class="section-bar" data-section-bar hidden>
+                <span class="section-bar__name" data-cut-name>Sagittal</span>
+                <input type="range" class="section-bar__range" data-cut-range min="-80" max="80" step="1" value="0" aria-label="Cut position in millimetres">
+                <label class="section-bar__mm"><input type="number" data-cut-mm min="-80" max="80" step="1" value="0" aria-label="Exact cut position in millimetres"><span>mm</span></label>
+                <button type="button" class="section-bar__btn" data-cut-reverse aria-pressed="false">Reverse side</button>
+                <button type="button" class="section-bar__btn section-bar__close" data-cut-close aria-label="Close the section and show the whole brain">×</button>
+              </div>
+              <div class="dock__pop" id="atlas-pop-section" data-pop="section" hidden>
+                <fieldset class="pop__group">
+                  <legend>Cutting plane</legend>
+                  <label class="pop__choice"><input type="radio" name="atlas-cut" value="off" checked><span>Whole brain</span></label>
+                  <label class="pop__choice"><input type="radio" name="atlas-cut" value="sagittal"><span>Sagittal <small>left–right</small></span></label>
+                  <label class="pop__choice"><input type="radio" name="atlas-cut" value="coronal"><span>Coronal <small>front–back</small></span></label>
+                  <label class="pop__choice"><input type="radio" name="atlas-cut" value="axial"><span>Axial <small>top–bottom</small></span></label>
+                </fieldset>
+                <p class="pop__note">The cut face shows the tissue inside: the cortex and white matter, and in RF analysis the skin, skull and CSF around them.</p>
+              </div>
+              <div class="dock__pop" id="atlas-pop-display" data-pop="display" hidden>
+                <fieldset class="pop__group pop__seg">
+                  <legend>Hemisphere</legend>
+                  <label><input type="radio" name="atlas-hemi" value="both" checked><span>Both</span></label>
+                  <label><input type="radio" name="atlas-hemi" value="left"><span>Left</span></label>
+                  <label><input type="radio" name="atlas-hemi" value="right"><span>Right</span></label>
+                </fieldset>
+                <label class="pop__range"><span>Cortex opacity <output data-opacity-out>100%</output></span><input type="range" data-opacity min="15" max="100" step="5" value="100"></label>
+                <label class="pop__check"><input type="checkbox" data-names checked> Names on the brain</label>
+                <label class="pop__check" data-for="atlas eeg live"><input type="checkbox" data-show-electrodes checked> EEG electrodes</label>
+                <label class="pop__check" data-for="em live"><input type="checkbox" data-show-antennas checked> Antennas</label>
+                <label class="pop__check" data-for="em"><input type="checkbox" data-head checked> Head layers on cuts</label>
+                <label class="pop__check"><input type="checkbox" data-turn checked> Turn slowly when idle</label>
+                <div class="pop__buttons">
+                  <button type="button" class="pop__button" data-refold>Replay folding</button>
+                  <button type="button" class="pop__button" data-reset>Reset view</button>
+                </div>
               </div>
             </div>
           </div>
-          <div class="atlas__tools">
-            <div class="atlas__views" role="group" aria-label="Turn to a view">
-              <button type="button" class="atlas__tool" data-view="left">Left</button>
-              <button type="button" class="atlas__tool" data-view="right">Right</button>
-              <button type="button" class="atlas__tool" data-view="top">Top</button>
-              <button type="button" class="atlas__tool" data-view="front">Front</button>
-              <button type="button" class="atlas__tool" data-view="back">Back</button>
-            </div>
-            <div class="atlas__views" role="group" aria-label="Zoom and motion">
-              <button type="button" class="atlas__tool" data-zoom-in aria-label="Zoom in">+</button>
-              <button type="button" class="atlas__tool" data-zoom-out aria-label="Zoom out">−</button>
-              <button type="button" class="atlas__tool" data-play aria-pressed="true">Pause turning</button>
-              <button type="button" class="atlas__tool" data-refold>Grow the folds</button>
-            </div>
-          </div>
-        </div>
 
-        <div class="atlas__panel">
-          <fieldset class="segmented atlas__group">
-            <legend>Show</legend>
-            <label><input type="radio" name="atlas-mode" value="atlas" checked><span>Atlas</span></label>
-            <label><input type="radio" name="atlas-mode" value="eeg"><span>EEG</span></label>
-            <label><input type="radio" name="atlas-mode" value="em"><span>Microwave</span></label>
-          </fieldset>
-          <fieldset class="segmented atlas__group" data-for="eeg">
-            <legend>Group</legend>
-            <label><input type="radio" name="atlas-group" value="healthy"><span>Healthy</span></label>
-            <label><input type="radio" name="atlas-group" value="ad" checked><span>Alzheimer’s</span></label>
-            <label hidden><input type="radio" name="atlas-group" value="custom"><span>Your file</span></label>
-          </fieldset>
-          <fieldset class="segmented atlas__group" data-for="eeg">
-            <legend>Band</legend>
-            <label><input type="radio" name="atlas-band" value="delta"><span>Delta</span></label>
-            <label><input type="radio" name="atlas-band" value="theta"><span>Theta</span></label>
-            <label><input type="radio" name="atlas-band" value="alpha" checked><span>Alpha</span></label>
-            <label><input type="radio" name="atlas-band" value="beta"><span>Beta</span></label>
-          </fieldset>
-          <fieldset class="segmented atlas__group" data-for="em">
-            <legend>Stage</legend>
-            <label><input type="radio" name="atlas-stage" value="normal"><span>Normal</span></label>
-            <label><input type="radio" name="atlas-stage" value="mild"><span>Mild</span></label>
-            <label><input type="radio" name="atlas-stage" value="moderate" checked><span>Moderate</span></label>
-            <label><input type="radio" name="atlas-stage" value="severe"><span>Severe</span></label>
-          </fieldset>
-          <fieldset class="segmented atlas__group" data-for="em">
-            <legend>Property</legend>
-            <label><input type="radio" name="atlas-prop" value="eps_r"><span>ε<sub>r</sub></span></label>
-            <label><input type="radio" name="atlas-prop" value="sigma" checked><span>σ</span></label>
-            <label><input type="radio" name="atlas-prop" value="tan_delta"><span>tan&nbsp;δ</span></label>
-          </fieldset>
-          <div class="atlas__toggles">
-            <label class="atlas__check" data-for="atlas em"><input type="checkbox" data-inside> Show the hippocampus</label>
-            <label class="atlas__check" data-for="atlas"><input type="checkbox" data-show-electrodes checked> Show the 24 electrodes</label>
-          </div>
-          <div class="atlas__readout" data-readout aria-live="polite"></div>
-          <div class="atlas__file" data-for="eeg">
-            <label class="button button--small atlas__load">Load your recording<input type="file" accept=".json,application/json" class="visually-hidden" data-load-file></label>
-            <button type="button" class="button button--small atlas__clear" data-clear-file>Back to the published data</button>
-            <a class="atlas__sample" href="assets/data/sample-session.json" download>Example file</a>
-          </div>
-          <p class="atlas__status" data-status role="status"></p>
+          <footer class="atlas__statusbar">
+            <span class="atlas__colophon">Neuro-VISTA atlas · Not clinical data</span>
+            <span class="atlas__status" data-status role="status"></span>
+            <span class="atlas__count" data-count></span>
+          </footer>
         </div>
       </div>
 
@@ -176,7 +244,8 @@
         <div class="section__body">
           <ul class="atlas__how">
             <li><strong>EEG.</strong> Group means of relative band power from a public dataset of resting, eyes-closed EEG: 29 healthy older adults and 36 people with Alzheimer’s disease (mean MMSE 17.75), 19 channels in the 10–20 layout. In Alzheimer’s disease delta and theta rise and alpha falls; the largest differences are over the back and sides of the head. Between electrodes the map is blended with Gaussian weights over the cortex; the five Neuro-VISTA channels outside that layout (Fpz, FCz, CPz, POz, Oz) have no value.</li>
-            <li><strong>Microwave.</strong> Tissue properties at 3.5&nbsp;GHz from the team’s CST head model: healthy values from the IT’IS database, with the stage changes of Shehab et al. applied. Grey matter changes lobe by lobe in the order Alzheimer’s disease spreads: hippocampus, temporal and parietal lobes at the mild stage, then frontal, then occipital. White matter and CSF change across the whole head.</li>
+            <li><strong>RF.</strong> Tissue properties at 3.5&nbsp;GHz from the team’s CST head model: healthy values for skin, skull, CSF, grey and white matter from the IT’IS database, with the stage changes of Shehab et al. applied. Grey matter changes lobe by lobe in the order Alzheimer’s disease spreads: hippocampus, temporal and parietal lobes at the mild stage, then frontal, then occipital. White matter and CSF change across the whole head. In a cut, skin, skull and CSF are drawn as smooth shells 14, 8.5 and 3&nbsp;mm outside the brain, and white matter begins 2.5&nbsp;mm under the surface; these thicknesses are schematic, not measured.</li>
+            <li><strong>Live test.</strong> For research, not diagnosis. A patient’s EEG (from the NV&nbsp;01, a local app, or an EDF, CSV or JSON file) becomes relative band power per channel: Welch spectra of the last 8&nbsp;s in 2&nbsp;s Hann segments, each band as a share of 1–45&nbsp;Hz power, the measure of the published data it is compared with. S-parameters (live, or Touchstone files) give each antenna’s reflection and resonance and each path’s transmission; the maps show how these changed since a baseline, spread over the cortex near each antenna or path, and are not calibrated to tissue properties. Nothing leaves the browser.</li>
             <li><strong>Atlas.</strong> The lobes, gyri and main sulci follow standard anatomy, but this surface was built for the site; it is not a scan of a real brain. The cortex under each electrode comes from the model and broadly agrees with published cranio-cerebral correlations.</li>
           </ul>
         </div>
