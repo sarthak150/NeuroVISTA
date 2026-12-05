@@ -3455,6 +3455,19 @@
     if ("ResizeObserver" in window) new ResizeObserver(requestDraw).observe(viewer);
   }
 
+  // Links elsewhere on the page open a tab here: data-open="live", or "live demo" to start
+  // the demo signals as well, unless a session is already open. The link itself scrolls.
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("[data-open]");
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const [tab, extra] = link.dataset.open.split(" ");
+    const mode = tab === "rf" ? "em" : tab;
+    if (!MODES[mode]) return;
+    touch();
+    if (state.mode !== mode) setMode(mode);
+    if (extra === "demo" && mode === "live" && !live && !liveLink) connectLive("demo");
+  });
+
   // The panels work at once; the 3D view starts when the section comes near.
   const fromHash = readHash();
   buildPanes();

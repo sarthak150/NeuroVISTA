@@ -6,6 +6,15 @@ This repository holds the project website for **Neuro-VISTA: Multimodal EEG–Mi
 
 The website is in `docs/`, the folder GitHub Pages publishes. It is a static site with no build step: plain HTML, CSS and JavaScript, with self-hosted fonts and images. It loads nothing from other servers, so it also works offline. Opened straight from disk everything works, including the 3D view; only the web fonts need a server (Chrome blocks fonts on `file://` pages and falls back to system fonts).
 
+## The page
+
+After the opening, two picture-led sections lead into the live test:
+
+- **NV 01, the headset:** a close-up of the NV 01 render with four numbered call-outs (EEG electrodes, microwave sensors, electronics enclosure, shell) that light up together with the list under the picture.
+- **How a test works:** four drawn steps, from wearing the headset to seeing the results on the 3D brain, with buttons that open the live test, or start it on demo signals.
+
+Any link with `data-open` opens a tab of the brain workspace when clicked: `data-open="live"` for the live test, `data-open="live demo"` to start the demo signals as well (only when no session is open). These links point at `#brain3d`, so without JavaScript they still lead to the workspace.
+
 ## The brain atlas in 3D
 
 "The brain in 3D" is a brain-atlas workspace written without libraries (`docs/assets/js/brain3d.js`, with `docs/assets/js/live-signals.js` for the live test). It runs on WebGL 2 or WebGL 1 and makes no network requests: the geometry is in `docs/assets/js/brain-atlas-geometry.js` and the data in `docs/assets/js/neuro-vista-data.js`. Without WebGL it shows a still image and a flat electrode map, and the lists still work.
@@ -90,9 +99,9 @@ The Map menu then offers it, and the brain and cut faces are coloured by its out
 
 ## The journey
 
-"The journey" walks through the last part of the project in two steps: the data (EEG band powers and EM features) and the NV 01 prototype. The design, simulation and hardware steps are kept off the site.
+"The journey" tells the project in 14 steps, at the level of what each step achieved: design (sketch, mock-up, CAD, print and fit), simulation (disease model, head model, field solver, inversion, field maps), hardware (the eight EM sensors, the 7 cm mini VNA, the EEG circuits), then the data and the NV 01 prototype. Steps 1 to 12 are illustrated with simple drawings made for the site (`tools/site/journey_art.py`), not with the project's sketches, CAD sheets, boards or simulation figures, and their text stays at the surface: no methods, dimensions or circuit details.
 
-Visitors move with the numbered rail, Previous/Next or the arrow keys, and each step has its own link (for example https://sarthak150.github.io/NeuroVISTA/#step-data). Without JavaScript, both steps are shown one after the other.
+Visitors move with the numbered rail, Previous/Next or the arrow keys, and each step has its own link (for example https://sarthak150.github.io/NeuroVISTA/#step-sensors). Without JavaScript, all 14 steps are shown one after the other.
 
 ## Team
 
@@ -119,7 +128,8 @@ If the folder is ever switched to `/ (root)`, the small `index.html` at the top 
 
 - **Text:** everything is in `docs/index.html`. Each journey step is an `<article class="step">`; its title, text and key facts sit in `.step__text`. The three profiles are the `<article class="person">` blocks in the Team section.
 - **Colours, fonts, spacing:** `docs/assets/css/styles.css`; the colour variables are at the top.
-- **Interactions:** `docs/assets/js/site.js` (journey) and `docs/assets/js/brain3d.js` (brain atlas).
+- **Interactions:** `docs/assets/js/site.js` (journey, headset call-outs) and `docs/assets/js/brain3d.js` (brain atlas, live test, `data-open` links).
+- **Journey drawings:** `tools/site/journey_art.py` draws the twelve illustrations; `python3 tools/site/journey_art.py preview.html` writes a sheet of all of them. They sit inline in `docs/index.html`, inside each step's `<figure class="step__art">`.
 - **Images:** `docs/assets/img/` holds the Neuro Vista logo, the NV 01 render and mark, the IIT Bombay logo and the QR code; `docs/assets/img/process/` holds the lab photo used in the Data step.
 - **QR code:** it encodes a ME-QR short link (`q.me-qr.com/7awn24xr`) that currently forwards to Prof. Sarkar's website. The page also links to that website directly.
 
@@ -137,6 +147,7 @@ docs/assets/img/                        logos, NV 01 render and mark, atlas stil
 docs/assets/img/process/                lab photo for the Data step
 docs/assets/fonts/                      Archivo Black and DM Sans (SIL Open Font License 1.1, licence files included)
 tools/atlas/                            Python scripts that build the atlas and the data files
+tools/site/journey_art.py               the drawings for journey steps 1 to 12
 index.html                              sends visitors to docs/ if Pages ever publishes the root
 ```
 
