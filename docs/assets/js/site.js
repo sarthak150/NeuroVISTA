@@ -152,8 +152,21 @@
     dialog.addEventListener("close", () => img.removeAttribute("src"));
   }
 
+  /* Headset: a numbered part lights up in the list and on the picture together. */
+  function initParts() {
+    const box = $(".headset");
+    if (!box) return;
+    const items = $$("[data-part]", box);
+    const show = (n) => items.forEach((el) => el.classList.toggle("is-on", el.dataset.part === n));
+    items.forEach((el) => {
+      el.addEventListener("pointerenter", () => show(el.dataset.part));
+      el.addEventListener("pointerleave", () => show(null));
+    });
+  }
+
   initSignals();
   initViews();
   initLightbox();
   initProcess();
+  initParts();
 })();

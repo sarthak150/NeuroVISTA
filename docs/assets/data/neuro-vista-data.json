@@ -581,9 +581,9 @@
     "deep_grey_matter": "about -22"
    },
    "solver_vs_cst_healthy": "median difference below 0.7 dB for each of the eight antennas",
-   "dbim_estimate": "CSF level 2.4 on the 0-3 scale for the case built at 2 (Moderate), from the S-parameters alone",
+   "inversion_estimate": "CSF level 2.4 on the 0-3 scale for the case built at 2 (Moderate), from the S-parameters alone",
    "composite_map_error": "median error under 2 dB in every tissue layer",
-   "source": "Team's CST and FDTD study (appendix deck), 3.5 GHz, 8 antennas, 0.5 W per port."
+   "source": "Team's simulation study, 3.5 GHz, 8 antennas."
   }
  },
  "atlas": {
