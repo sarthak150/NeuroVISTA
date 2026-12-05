@@ -1706,7 +1706,7 @@
       const num = (s2) => { const m = String(s2).match(/-?\d+(\.\d+)?/); return m ? Math.abs(parseFloat(m[0])) : 0; };
       sim.innerHTML = `<h3>Simulation, moderate stage</h3><p>How much the field from antenna F changed in each tissue of the team’s CST head, against a healthy head.</p>
         <div class="atlas__chart" role="img" aria-label="${rows.map(([l, v]) => `${l}: ${v} dB`).join("; ")}">${rows.map(([l, v]) => `<div class="atlas__chart-row"><span class="atlas__chart-label">${l}</span><span class="atlas__chart-bars"><span class="atlas__bar atlas__bar--db" style="--w:${(num(v) / 22) * 66}%"><b>${minus(String(v).replace("about ", "≈ ").replace("under ", "&lt; "))} dB</b></span></span></div>`).join("")}</div>
-        <p>${cap1(r.solver_vs_cst_healthy)} between the team’s solver and CST. From the S-parameters alone, the inversion estimated the ${r.dbim_estimate.replace(/^CSF level/, "CSF level at")}; the combined field map had a ${r.composite_map_error}.</p>`;
+        <p>${cap1(r.solver_vs_cst_healthy)} between the team’s solver and CST. From the S-parameters alone, the inversion estimated the ${r.inversion_estimate.replace(/^CSF level/, "CSF level at")}; the combined field map had a ${r.composite_map_error}.</p>`;
       sim.dataset.done = "1";
     }
   }
