@@ -1440,6 +1440,7 @@
           <button type="button" class="live__src" data-live-src="socket">Local app</button>
           <label class="live__src">Open files<input type="file" multiple class="visually-hidden" data-live-files accept=".edf,.csv,.txt,.tsv,.json,.s1p,.s2p,.s3p,.s4p,.s5p,.s6p,.s7p,.s8p"></label>
           <button type="button" class="live__src" data-live-src="demo">Demo signals</button>
+          <select class="live__demo" data-live-demo aria-label="What the demo signals show" hidden></select>
         </div>
         <div class="live__socket" data-live-socket hidden>
           <label><span>App address</span><input type="text" data-live-url value="ws://localhost:8765" spellcheck="false"></label>
@@ -1456,6 +1457,7 @@
         <canvas class="live__scope" data-live-scope aria-label="The last five seconds of six EEG channels"></canvas>
         <ul class="live__quality" data-live-quality aria-label="Signal quality per channel"></ul>
       </div>
+      <section class="ai" data-ai aria-label="AI analysis" hidden></section>
       <div class="pane__head">
         <input type="search" class="pane__search" data-search placeholder="Find a channel or antenna" aria-label="Find a channel or antenna" autocomplete="off">
         <div class="pane__tools"><span data-list-note></span></div>
@@ -1471,11 +1473,18 @@
         <details class="live__help"><summary>Formats and the headset link</summary>
           <p><b>Files.</b> EEG as EDF/EDF+, CSV (one column per 10–20 channel, plus a time column or a line “# fs=256”) or JSON (fs, channels, data). S-parameters as Touchstone (.s8p and so on) or JSON (f_ghz, mag_db). Open two S-parameter files to compare them: the first is the baseline.</p>
           <p><b>Live.</b> The NV 01 (over USB) or a local app (WebSocket) sends one JSON message per line: <code>{"type":"meta","fs":256,"channels":["Fp1",…],"ports":8,"f0_ghz":3.5}</code>, then <code>{"type":"eeg","data":[[µV per channel], …]}</code> and <code>{"type":"sparams","f_ghz":[…],"mag_db":[[S11 …],[S12 …], …]}</code>.</p>
+          <p><b>Spectra.</b> If the board does the FFT, send <code>{"type":"eeg_fft","f_hz":[…],"channels":[…],"psd":[[µV²/Hz …], …]}</code> (or <code>"mag"</code> for amplitude); a JSON file with the same fields opens too.</p>
+          <p><b>AI.</b> The AI engine compares each sweep with the baseline: a lobe-by-lobe CSF scan, a scan for blood-like, clot-territory and oedema-like changes, a physics check and the EEG. Set the baseline on the reference state (a healthy phantom or the first visit). Its report is in Reports and in “Save results”.</p>
           <p><b>The analysis.</b> EEG: relative band power per channel over the last 8 s (Welch, 2 s Hann segments, half overlap), as a share of 1–45 Hz power, compared with the published group means. RF: |Sij| at the operating frequency and each antenna’s resonance, compared with the baseline; the map spreads those changes along the antenna paths and is not calibrated to tissue properties.</p>
         </details>
       </div>
     </div><div class="pane__detail" data-detail hidden></div>`;
     const lp = panes.live;
+    const demoSel = lp.querySelector("[data-live-demo]");
+    if (window.NV_AI && window.NV_AI.DEMOS && !window.NV_AI.modelError()) {
+      demoSel.innerHTML = Object.entries(window.NV_AI.DEMOS).map(([k, v]) => `<option value="${k}">Demo: ${v}</option>`).join("");
+      demoSel.hidden = false;
+    }
     lp.querySelectorAll("[data-live-src]").forEach((b) => b.addEventListener("click", () => connectLive(b.dataset.liveSrc)));
     lp.querySelector("[data-live-connect]").addEventListener("click", connectSocket);
     lp.querySelector("[data-live-url]").addEventListener("keydown", (e) => { if (e.key === "Enter") connectSocket(); });
@@ -1484,7 +1493,7 @@
     lp.querySelector("[data-live-baseline]").addEventListener("click", () => {
       if (!live) return;
       live.setBaseline();
-      say("RF baseline set to the latest sweep.");
+      say("Baseline set to the latest sweep and EEG: the AI now compares new data with it.");
       afterLive();
     });
     lp.querySelector("[data-live-report]").addEventListener("click", saveLiveReport);
@@ -2097,7 +2106,19 @@
     if (live.dirty) live.computeEEG();
     afterLive();
   }
+  function aiContext(force) {
+    return { panel: panes.live ? panes.live.querySelector("[data-ai]") : null, patient: state.patient || null,
+             source: LIVE_SOURCES[liveSource] || null, linked: !!liveLink, force: !!force };
+  }
+  function aiUpdate(force) {
+    const AI = window.NV_AI;
+    if (!AI || !panes.live) return;
+    AI._session = () => live;
+    AI._ctx = () => aiContext(false);
+    try { AI.update(live, aiContext(force)); } catch (err) { /* the engine restarts itself */ }
+  }
   function afterLive() {
+    aiUpdate(false);
     runModel();
     renderList("live");
     syncControls();
@@ -2131,7 +2152,10 @@
         setLiveState("idle", "Choose the NV 01 in the browser’s list of devices…");
         liveLink = await LV.openSerial(onLiveMessage, onLiveState, 115200);
       } else if (kind === "demo") {
-        liveLink = LV.openDemo(onLiveMessage, onLiveState, antennaKeys.map((k) => antennas[k].scalp));
+        const AI = window.NV_AI, sel = panes.live.querySelector("[data-live-demo]");
+        const scenario = sel && !sel.hidden ? sel.value : null;
+        const rfSource = AI && scenario && !AI.modelError() ? (t) => AI.demoSweep(scenario, t) : null;
+        liveLink = LV.openDemo(onLiveMessage, onLiveState, antennaKeys.map((k) => antennas[k].scalp), rfSource);
       }
     } catch (err) {
       setLiveState("error", err && err.name === "NotFoundError" ? "No device was chosen." : (err && err.message) || "The connection failed.");
@@ -2175,6 +2199,9 @@
         } else if (r.kind === "sparams") {
           live.pushS(r);
           notes.push(`${f.name}: ${r.n}-port S-parameters, ${r.f.length} frequenc${r.f.length === 1 ? "y" : "ies"}${live.sFrames === 1 ? " (baseline)" : ""}`);
+        } else if (r.kind === "eegfft") {
+          live.pushFFT(r.msg);
+          notes.push(`${f.name}: EEG spectra for ${live.eeg ? Object.keys(live.eeg.per).length : 0} channels`);
         } else if (r.kind === "bandpower") {
           live.eeg = bandpowerResults(r.eeg);
           notes.push(`${f.name}: band powers for ${Object.keys(live.eeg.per).length} channels`);
@@ -2212,6 +2239,7 @@
         reference_group_means: { healthy: DATA.eeg.average_19ch.healthy, alzheimers: DATA.eeg.average_19ch.ad, source: DATA.eeg.source },
       } : null,
       rf,
+      ai: window.NV_AI && window.NV_AI.reportJSON ? window.NV_AI.reportJSON() : null,
     };
     const blob = new Blob([JSON.stringify(report, null, 1)], { type: "application/json" });
     const a = document.createElement("a");

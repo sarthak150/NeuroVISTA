@@ -20,6 +20,8 @@
   <script src="assets/js/neuro-vista-data.js" defer></script>
   <script src="assets/js/brain-atlas-geometry.js" defer></script>
   <script src="assets/js/live-signals.js" defer></script>
+  <script src="assets/js/nv-ai-weights.js" defer></script>
+  <script src="assets/js/nv-ai-engine.js" defer></script>
   <script src="assets/js/brain3d.js" defer></script>
 </head>
 <body>
@@ -32,6 +34,7 @@
         <a href="#headset">Headset</a>
         <a href="#brain3d" data-open="live">Live test</a>
         <a href="#brain3d">Brain atlas</a>
+        <a href="#reports">Reports</a>
         <a href="#research">Research</a>
         <a href="#process">Journey</a>
         <a href="#team">Team</a>
@@ -304,6 +307,22 @@
             <li><strong>Live test.</strong> For research, not diagnosis. A patient’s EEG (from the NV&nbsp;01, a local app, or an EDF, CSV or JSON file) becomes relative band power per channel: Welch spectra of the last 8&nbsp;s in 2&nbsp;s Hann segments, each band as a share of 1–45&nbsp;Hz power, the measure of the published data it is compared with. S-parameters (live, or Touchstone files) give each antenna’s reflection and resonance and each path’s transmission; the maps show how these changed since a baseline, spread over the cortex near each antenna or path, and are not calibrated to tissue properties. Nothing leaves the browser.</li>
             <li><strong>Atlas.</strong> The lobes, gyri and main sulci follow standard anatomy, but this surface was built for the site; it is not a scan of a real brain. The cortex under each electrode comes from the model and broadly agrees with published cranio-cerebral correlations.</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reports" id="reports" aria-labelledby="reports-title">
+      <div class="wrap section__grid">
+        <h2 class="section__title" id="reports-title">AI reports</h2>
+        <div class="section__body">
+          <p class="reports__lead">The AI engine reads the live test as it runs. It scans the CSF over each lobe, looks for blood-like, clot-territory (ischaemia-like) and oedema-like changes, checks every result against the physics of the antennas, and reads the EEG. The latest report appears here and goes into “Save results”. Research use only: these results are not a diagnosis.</p>
+          <div class="reports__bar">
+            <label class="live__btn reports__open">Open a saved report<input type="file" accept=".json,application/json" class="visually-hidden" data-ai-file></label>
+            <button type="button" class="live__btn" data-ai-close hidden>Back to the live report</button>
+            <button type="button" class="live__btn" data-ai-print-section>Print the report</button>
+            <span class="reports__health" data-ai-health></span>
+          </div>
+          <div class="rep" data-ai-report><p class="ai__empty">No AI report yet. Run the live test (the demo works too), or open a saved report.</p></div>
         </div>
       </div>
     </section>
