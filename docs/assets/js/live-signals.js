@@ -76,6 +76,42 @@
     }
     return hannCache[n];
   }
+  // Features of one power spectrum (bins df Hz apart from 0 Hz): relative power
+  // in each band as a share of the 1-45 Hz power, mains share, peak alpha
+  // frequency, 90 % spectral edge, spectral entropy and the slowing ratio
+  function spectrumFeatures(psd, df, nyq) {
+    const sum = (lo, hi) => {
+      let s = 0;
+      for (let k = Math.ceil(lo / df); k < psd.length && k * df < Math.min(hi, nyq); k++) s += psd[k];
+      return s;
+    };
+    const total = sum(1, 45);
+    if (!(total > 0) || !isFinite(total)) return null;
+    const out = {};
+    Object.entries(BANDS).forEach(([b, [lo, hi]]) => { out[b] = sum(lo, hi) / total; });
+    const mains = Math.max(sum(48, 52), sum(58, 62));
+    out.mains = mains / (total + mains);
+    // peak alpha frequency: largest bin in 7-13 Hz, refined with a parabola
+    let kp = -1;
+    for (let k = Math.ceil(7 / df); k < psd.length && k * df <= 13; k++) if (kp < 0 || psd[k] > psd[kp]) kp = k;
+    if (kp > 0 && kp < psd.length - 1) {
+      const a = psd[kp - 1], b = psd[kp], c = psd[kp + 1], den = a - 2 * b + c;
+      out.paf = (kp + (den < 0 ? 0.5 * (a - c) / den : 0)) * df;
+    } else out.paf = null;
+    let acc = 0, sef = null, ent = 0, nb = 0;
+    for (let k = Math.ceil(1 / df); k < psd.length && k * df < Math.min(45, nyq); k++) {
+      acc += psd[k];
+      if (sef === null && acc >= 0.9 * total) sef = k * df;
+      const q = psd[k] / total;
+      if (q > 0) ent -= q * Math.log(q);
+      nb++;
+    }
+    out.sef90 = sef;
+    out.entropy = nb > 1 ? ent / Math.log(nb) : null;
+    out.slowing = (out.alpha + out.beta) > 1e-9 ? (out.delta + out.theta) / (out.alpha + out.beta) : null;
+    out.hf = sum(30, 45) / total;
+    return out;
+  }
   // Welch: relative power in each band, as a share of the 1-45 Hz power
   function bandPowers(x, fs, maxSegments) {
     const seg = nextPow2(Math.round(fs * 2));
@@ -93,19 +129,27 @@
       for (let k = 0; k < psd.length; k++) psd[k] += re[k] * re[k] + im[k] * im[k];
       count++;
     }
-    const df = fs / seg, nyq = fs / 2;
-    const sum = (lo, hi) => {
-      let s = 0;
-      for (let k = Math.ceil(lo / df); k < psd.length && k * df < Math.min(hi, nyq); k++) s += psd[k];
-      return s;
-    };
-    const total = sum(1, 45);
-    if (!(total > 0)) return null;
-    const out = { segments: count };
-    Object.entries(BANDS).forEach(([b, [lo, hi]]) => { out[b] = sum(lo, hi) / total; });
-    const mains = Math.max(sum(48, 52), sum(58, 62));
-    out.mains = mains / (total + mains);
+    const out = spectrumFeatures(psd, fs / seg, fs / 2);
+    if (out) out.segments = count;
     return out;
+  }
+  // A spectrum sent by the headset (FFT already done on the board): f_hz and,
+  // per channel, power (psd, µV²/Hz) or amplitude (mag, µV). Bins may be uneven:
+  // they are resampled onto a 0.25 Hz grid.
+  function fftFeatures(fHz, spec, isAmplitude) {
+    const f = Array.from(fHz, Number), p = Array.from(spec, (v) => (isAmplitude ? Number(v) * Number(v) : Number(v)));
+    if (f.length < 8 || f.length !== p.length || !f.every(isFinite) || !p.every(isFinite)) return null;
+    const df = 0.25, top = Math.min(f[f.length - 1], 128);
+    const n = Math.floor(top / df) + 1, psd = new Float64Array(n);
+    let j = 0;
+    for (let k = 0; k < n; k++) {
+      const x = k * df;
+      while (j < f.length - 2 && f[j + 1] < x) j++;
+      if (x < f[0] || x > f[f.length - 1]) continue;
+      const t = f[j + 1] > f[j] ? Math.min(1, Math.max(0, (x - f[j]) / (f[j + 1] - f[j]))) : 0;
+      psd[k] = Math.max(0, p[j] + t * (p[j + 1] - p[j]));   // power is interpolated, amplitude squared first
+    }
+    return spectrumFeatures(psd, df, top);
   }
   function stats(x, from) {
     let s = 0, s2 = 0, n = 0;
@@ -239,6 +283,7 @@
     const j = JSON.parse(text);
     if (j.eeg && typeof j.eeg === "object" && !Array.isArray(j.eeg)) return { kind: "bandpower", eeg: j.eeg };
     if (j.mag_db && j.f_ghz) return sparamsFrame(j);
+    if (Array.isArray(j.f_hz) && (Array.isArray(j.psd) || Array.isArray(j.mag))) return { kind: "eegfft", format: "FFT", msg: j };
     const fs = Number(j.fs || j.sampling_rate);
     const names = j.channels || j.labels;
     if (fs && Array.isArray(names)) {
@@ -253,7 +298,7 @@
         if (channels.length) return { kind: "eeg", format: "JSON", channels, seconds: channels[0].data.length / fs };
       }
     }
-    throw new Error("The JSON file is neither EEG (fs, channels, data) nor S-parameters (f_ghz, mag_db).");
+    throw new Error("The JSON file is neither EEG (fs, channels, data), EEG spectra (f_hz, channels, psd) nor S-parameters (f_ghz, mag_db).");
   }
   function sparamsFrame(j) {
     const f = Float64Array.from(j.f_ghz);
@@ -317,6 +362,10 @@
     this.eeg = null;          // latest results per channel
     this.rf = null;           // latest S-parameter features
     this.baseline = null;
+    this.history = [];        // the latest S-parameter frames (for averaging and noise estimates)
+    this.baseFrames = [];     // the baseline frame and up to 3 frames right after it
+    this.seq = 0;
+    this.eegBaseline = null;
     this.f0 = 3.5;
     this.lastS = null;
     this.sFrames = 0;
@@ -355,7 +404,7 @@
     return out;
   };
   Session.prototype.computeEEG = function () {
-    if (!this.fs) return;
+    if (!this.fs || !this.samples) return;
     const per = {};
     Object.keys(this.buffers).forEach((name) => {
       const x = this.latest(name, WINDOW_S);
@@ -393,21 +442,55 @@
   };
   Session.prototype.pushS = function (frame) {
     const feat = rfFeatures(frame, this.f0);
-    if (!this.baseline || this.baseline.n !== feat.n) this.baseline = feat;
+    feat.seq = ++this.seq;
+    if (!this.baseline || this.baseline.n !== feat.n) { this.baseline = feat; this.baseFrames = [feat]; this.history = []; }
+    else if (this.baseFrames.length < 4 && this.baseFrames[this.baseFrames.length - 1].seq === feat.seq - 1 && feat.n === this.baseline.n) this.baseFrames.push(feat);
     this.rf = feat;
+    this.history.push(feat);
+    if (this.history.length > 16) this.history.shift();
     this.sFrames++;
     this.updated = Date.now();
   };
-  Session.prototype.setBaseline = function () { if (this.rf) this.baseline = this.rf; };
+  Session.prototype.setBaseline = function () {
+    if (this.rf) { this.baseline = this.rf; this.baseFrames = [this.rf]; this.history = [this.rf]; }
+    if (this.eeg) this.eegBaseline = JSON.parse(JSON.stringify(this.eeg.per));
+  };
+  // one spectrum message: {"type":"eeg_fft","f_hz":[…],"channels":[…],"psd":[[…],…]} (or "mag")
+  Session.prototype.pushFFT = function (msg) {
+    const names = (Array.isArray(msg.channels) ? msg.channels : this.order).map(channelName);
+    const rows = Array.isArray(msg.psd) ? msg.psd : msg.mag;
+    if (!Array.isArray(msg.f_hz) || !Array.isArray(rows)) return;
+    const per = {};
+    rows.forEach((row, c) => {
+      const name = names[c];
+      if (!name || !Array.isArray(row) || per[name]) return;
+      const p = fftFeatures(msg.f_hz, row, !Array.isArray(msg.psd));
+      if (!p) { per[name] = { quality: quality(0, 0), rms: null }; return; }
+      let tot = 0;
+      for (let k = 0; k < row.length; k++) if (msg.f_hz[k] >= 1 && msg.f_hz[k] <= 45) tot += Math.max(0, Number(row[k]) || 0) * (Array.isArray(msg.psd) ? 1 : Number(row[k]) || 0);
+      const flat = !(tot > 1e-12);
+      per[name] = Object.assign(p, { quality: flat ? quality(0, 0) : quality(10, p.mains), rms: null });
+    });
+    if (!Object.keys(per).length) return;
+    this.eeg = { per, fs: this.fs, seconds: Number(msg.seconds) || null, live: true, format: "FFT" };
+    this.updated = Date.now();
+    this.dirty = false;
+    this.fftFrames = (this.fftFrames || 0) + 1;
+  };
   Session.prototype.handle = function (msg) {
     if (!msg || typeof msg !== "object") return;
-    const type = msg.type || (msg.mag_db ? "sparams" : msg.data ? "eeg" : null);
+    const type = msg.type || (msg.mag_db ? "sparams" : msg.psd || (msg.f_hz && msg.mag) ? "eeg_fft" : msg.data ? "eeg" : null);
     if (type === "meta") this.meta(msg);
     else if (type === "eeg") {
       if (!this.order.length && Array.isArray(msg.channels)) this.meta({ fs: msg.fs || this.fs, channels: msg.channels });
       if (msg.fs && !this.fs) this.meta({ fs: msg.fs, channels: msg.channels || this.order });
       if (Array.isArray(msg.data)) this.pushRows(msg.data);
     } else if (type === "sparams") this.pushS(sparamsFrame(msg));
+    else if (type === "eeg_fft" || type === "eeg_psd") this.pushFFT(msg);
+    else if (type === "marker" && typeof msg.task === "string") {   // {"type":"marker","task":"rest_eo"} from the headset app
+      this.task = msg.task.slice(0, 40);
+      this.markers = (this.markers || []).concat([{ t: Date.now(), task: this.task }]).slice(-200);
+    }
   };
 
   /* ---------------------------------------------------------- live links */
@@ -425,52 +508,81 @@
       if (buf.length > 1e6) buf = "";
     };
   }
+  // USB serial link to the NV 01. If the device drops (cable bumped, board reset),
+  // the same port, which the browser has already allowed, is reopened by itself.
   async function openSerial(onMessage, onState, baudRate) {
     if (!("serial" in navigator)) throw new Error("This browser cannot open USB serial devices. Use Chrome or Edge on a computer, or connect through the local app.");
     const port = await navigator.serial.requestPort();
-    await port.open({ baudRate: baudRate || 115200 });
-    const decoder = new TextDecoderStream();
-    const piped = port.readable.pipeTo(decoder.writable).catch(() => {});
-    const reader = decoder.readable.getReader();
+    let stopped = false, reader = null, piped = null, tries = 0;
     const feed = lineReader(onMessage, (m) => onState("warn", m));
-    let stopped = false;
-    onState("open", "NV 01 connected over USB.");
-    (async () => {
-      try {
-        for (;;) {
-          const { value, done } = await reader.read();
-          if (done || stopped) break;
-          feed(value);
-        }
-      } catch (e) {
-        if (!stopped) onState("error", "The USB connection dropped.");
+    const open = async () => {
+      await port.open({ baudRate: baudRate || 115200 });
+      const decoder = new TextDecoderStream();
+      piped = port.readable.pipeTo(decoder.writable).catch(() => {});
+      reader = decoder.readable.getReader();
+    };
+    const loop = async () => {
+      for (;;) {
+        try {
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done || stopped) break;
+            tries = 0;
+            feed(value);
+          }
+        } catch (e) { /* dropped */ }
+        if (stopped) return;
+        try { await reader.cancel(); } catch (e) { /* closed */ }
+        try { await piped; } catch (e) { /* closed */ }
+        try { await port.close(); } catch (e) { /* closed */ }
+        if (tries >= 6) { onState("error", "The USB connection dropped and could not be reopened. Reconnect the NV 01."); return; }
+        const wait = Math.min(15, Math.pow(2, tries++));
+        onState("warn", `The USB connection dropped; reopening in ${wait} s…`);
+        await new Promise((r) => setTimeout(r, wait * 1000));
+        if (stopped) return;
+        try { await open(); onState("open", "NV 01 reconnected over USB."); } catch (e) { /* try again */ }
       }
-      if (!stopped) onState("closed", "The device stopped sending.");
-    })();
+    };
+    await open();
+    onState("open", "NV 01 connected over USB.");
+    loop();
     return {
       async stop() {
         stopped = true;
         try { await reader.cancel(); } catch (e) { /* already closed */ }
-        await piped;
+        try { await piped; } catch (e) { /* closed */ }
         try { await port.close(); } catch (e) { /* already closed */ }
       },
     };
   }
+  // A WebSocket link that reconnects by itself (1, 2, 4 … 15 s apart) when the
+  // app drops it, until stop() is called.
   function openSocket(url, onMessage, onState) {
-    const ws = new WebSocket(url);
+    let ws = null, stopped = false, tries = 0, timer = null, everOpen = false;
     const feed = lineReader(onMessage, (m) => onState("warn", m));
-    ws.onopen = () => onState("open", `Connected to ${url}.`);
-    ws.onmessage = (e) => { if (typeof e.data === "string") feed(e.data.endsWith("\n") ? e.data : e.data + "\n"); };
-    ws.onerror = () => onState("error", `Could not reach the app at ${url}.`);
-    ws.onclose = () => onState("closed", "The app closed the connection.");
-    return { stop() { try { ws.close(); } catch (e) { /* closed */ } } };
+    const connect = () => {
+      if (stopped) return;
+      try { ws = new WebSocket(url); } catch (e) { onState("error", `Could not reach the app at ${url}.`); return; }
+      ws.onopen = () => { tries = 0; everOpen = true; onState("open", `Connected to ${url}.`); };
+      ws.onmessage = (e) => { if (typeof e.data === "string") feed(e.data.endsWith("\n") ? e.data : e.data + "\n"); };
+      ws.onerror = () => {};
+      ws.onclose = () => {
+        if (stopped) return;
+        if (!everOpen && tries >= 2) { onState("error", `Could not reach the app at ${url}.`); return; }
+        const wait = Math.min(15, Math.pow(2, tries++));
+        onState("warn", `The app closed the connection; reconnecting in ${wait} s…`);
+        timer = setTimeout(connect, wait * 1000);
+      };
+    };
+    connect();
+    return { stop() { stopped = true; clearTimeout(timer); try { if (ws) ws.close(); } catch (e) { /* closed */ } }, reconnecting: () => !!timer };
   }
 
   /* --------------------------------------------------------- demo signals */
   // Synthetic signals to try the live test without a device: slowed EEG
   // (more theta, less alpha at the back) and eight resonances near 3.5 GHz, two
   // of which drift. They are made up and say nothing about any person.
-  function openDemo(onMessage, onState, antennaPos) {
+  function openDemo(onMessage, onState, antennaPos, rfSource) {
     const fs = 256;
     const ch = MONTAGE;
     let n = 0;
@@ -491,6 +603,9 @@
     const t0 = Date.now();
     const sweep = () => {
       const t = (Date.now() - t0) / 1000;
+      if (typeof rfSource === "function") {
+        try { const m = rfSource(t); if (m) { onMessage(m); return; } } catch (e) { /* fall back to the simple demo */ }
+      }
       const drift = Math.min(1, t / 40);
       const f0 = [3.5, 3.503 + 0.012 * drift, 3.498, 3.501 + 0.01 * drift, 3.502, 3.497, 3.499, 3.501];
       const mag = [];
@@ -526,7 +641,7 @@
   }
 
   window.NV_LIVE = {
-    MONTAGE, BANDS, channelName, bandPowers, fft, readFile, parseEDF, parseCSV, parseTouchstone, parseJSON,
+    MONTAGE, BANDS, channelName, bandPowers, spectrumFeatures, fftFeatures, fft, readFile, parseEDF, parseCSV, parseTouchstone, parseJSON,
     rfFeatures, resonance, Session, openSerial, openSocket, openDemo,
     canSerial: typeof navigator !== "undefined" && "serial" in navigator,
   };

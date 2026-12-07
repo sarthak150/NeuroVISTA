@@ -1,0 +1,534 @@
+{
+ "when": "2026-12-07T13:43:34.949Z",
+ "quick": false,
+ "engine": "1.0.0",
+ "model": "nv-ai-1.1",
+ "model_built": "2026-12-07",
+ "groups": {
+  "engine health and self-test": {
+   "pass": 24,
+   "fail": 0,
+   "ms": 7781,
+   "failures": []
+  },
+  "same results as the Python trainer": {
+   "pass": 184,
+   "fail": 0,
+   "ms": 482,
+   "failures": []
+  },
+  "linear algebra": {
+   "pass": 805,
+   "fail": 0,
+   "ms": 82,
+   "failures": []
+  },
+  "Touchstone reader (random valid files)": {
+   "pass": 10398,
+   "fail": 0,
+   "ms": 138,
+   "failures": []
+  },
+  "Touchstone reader (broken files fail cleanly)": {
+   "pass": 400,
+   "fail": 0,
+   "ms": 19,
+   "failures": []
+  },
+  "JSON reader (S-parameters, EEG, spectra, junk)": {
+   "pass": 400,
+   "fail": 0,
+   "ms": 39,
+   "failures": []
+  },
+  "EEG band powers on synthetic rhythms": {
+   "pass": 1500,
+   "fail": 0,
+   "ms": 268,
+   "failures": []
+  },
+  "EEG spectra sent by the board (FFT input)": {
+   "pass": 902,
+   "fail": 0,
+   "ms": 31,
+   "failures": []
+  },
+  "live session with random message streams": {
+   "pass": 1505,
+   "fail": 0,
+   "ms": 2180,
+   "failures": []
+  },
+  "engine on random physics-based data": {
+   "pass": 8001,
+   "fail": 0,
+   "ms": 101747,
+   "failures": []
+  },
+  "engine on damaged or odd data (fails cleanly)": {
+   "pass": 1871,
+   "fail": 0,
+   "ms": 47441,
+   "failures": []
+  },
+  "no change: false findings": {
+   "pass": 402,
+   "fail": 0,
+   "ms": 42353,
+   "failures": [],
+   "rates": {
+    "false_anomaly": 0,
+    "false_csf": 0.005,
+    "n": 400
+   }
+  },
+  "bleeds: found where the physics says they are visible": {
+   "pass": 3,
+   "fail": 0,
+   "ms": 18581,
+   "failures": [],
+   "rates": {
+    "visible_snr5_found": 1,
+    "faint_snr2_found": 0,
+    "right_region_of_found": 0.9375,
+    "table": [
+     {
+      "region": "frontal_L",
+      "shape": "blob",
+      "volume_ml": 8.99,
+      "snr": 4.3,
+      "found": 1
+     },
+     {
+      "region": "frontal_L",
+      "shape": "extra-axial",
+      "volume_ml": 2.46,
+      "snr": 6.91,
+      "found": 1
+     },
+     {
+      "region": "frontal_R",
+      "shape": "blob",
+      "volume_ml": 9.98,
+      "snr": 4.71,
+      "found": 1
+     },
+     {
+      "region": "frontal_R",
+      "shape": "extra-axial",
+      "volume_ml": 2.46,
+      "snr": 6.65,
+      "found": 1
+     },
+     {
+      "region": "parietal_L",
+      "shape": "blob",
+      "volume_ml": 9.84,
+      "snr": 5.91,
+      "found": 1
+     },
+     {
+      "region": "parietal_L",
+      "shape": "extra-axial",
+      "volume_ml": 2.6,
+      "snr": 6.75,
+      "found": 1
+     },
+     {
+      "region": "parietal_R",
+      "shape": "blob",
+      "volume_ml": 10.64,
+      "snr": 5.38,
+      "found": 1
+     },
+     {
+      "region": "parietal_R",
+      "shape": "extra-axial",
+      "volume_ml": 2.49,
+      "snr": 6.84,
+      "found": 1
+     },
+     {
+      "region": "temporal_L",
+      "shape": "blob",
+      "volume_ml": 8.12,
+      "snr": 0.67,
+      "found": 0
+     },
+     {
+      "region": "temporal_L",
+      "shape": "extra-axial",
+      "volume_ml": 10.78,
+      "snr": 4.53,
+      "found": 1
+     },
+     {
+      "region": "temporal_R",
+      "shape": "blob",
+      "volume_ml": 8.12,
+      "snr": 1.03,
+      "found": 0
+     },
+     {
+      "region": "temporal_R",
+      "shape": "extra-axial",
+      "volume_ml": 10.95,
+      "snr": 2.61,
+      "found": 1
+     },
+     {
+      "region": "occipital_L",
+      "shape": "blob",
+      "volume_ml": 7.32,
+      "snr": 6.27,
+      "found": 1
+     },
+     {
+      "region": "occipital_L",
+      "shape": "extra-axial",
+      "volume_ml": 2.67,
+      "snr": 6.39,
+      "found": 1
+     },
+     {
+      "region": "occipital_R",
+      "shape": "blob",
+      "volume_ml": 7.32,
+      "snr": 6.2,
+      "found": 1
+     },
+     {
+      "region": "occipital_R",
+      "shape": "extra-axial",
+      "volume_ml": 2.73,
+      "snr": 7.33,
+      "found": 1
+     }
+    ]
+   }
+  },
+  "CSF thickening: found where the array sees it, 'not measured' where it does not": {
+   "pass": 4,
+   "fail": 0,
+   "ms": 10314,
+   "failures": [],
+   "rates": {
+    "frontal_L": {
+     "n": 12,
+     "flagged": 1,
+     "not_measured": 0,
+     "mean_estimate_mm": 2.22
+    },
+    "frontal_R": {
+     "n": 12,
+     "flagged": 1,
+     "not_measured": 0,
+     "mean_estimate_mm": 2.3
+    },
+    "parietal_L": {
+     "n": 12,
+     "flagged": 1,
+     "not_measured": 0,
+     "mean_estimate_mm": 2.12
+    },
+    "parietal_R": {
+     "n": 12,
+     "flagged": 1,
+     "not_measured": 0,
+     "mean_estimate_mm": 2.2
+    },
+    "temporal_L": {
+     "n": 12,
+     "flagged": 0,
+     "not_measured": 1,
+     "mean_estimate_mm": 0.61
+    },
+    "temporal_R": {
+     "n": 12,
+     "flagged": 0,
+     "not_measured": 1,
+     "mean_estimate_mm": 0.73
+    },
+    "occipital_L": {
+     "n": 12,
+     "flagged": 1,
+     "not_measured": 0,
+     "mean_estimate_mm": 1.86
+    },
+    "occipital_R": {
+     "n": 12,
+     "flagged": 1,
+     "not_measured": 0,
+     "mean_estimate_mm": 2.09
+    }
+   }
+  },
+  "loose antenna is blamed on the antenna, not the brain": {
+   "pass": 2,
+   "fail": 0,
+   "ms": 12710,
+   "failures": [],
+   "rates": {
+    "antenna_flagged": 1,
+    "no_false_finding": 0.9916666666666667
+   }
+  },
+  "re-seated setup": {
+   "pass": 81,
+   "fail": 0,
+   "ms": 4587,
+   "failures": [],
+   "rates": {
+    "false_finding": 0
+   }
+  },
+  "full-wave truth cases through the browser engine": {
+   "pass": 20,
+   "fail": 0,
+   "ms": 16532,
+   "failures": [],
+   "rates": {
+    "csf_frontal_L": {
+     "fixed": {
+      "finding": 0,
+      "kinds": {},
+      "regions": {},
+      "csf_flags": {
+       "frontal_L:increase": 8
+      },
+      "antennas": {},
+      "fits": 1,
+      "broad": 0
+     },
+     "reseated": {
+      "stage": {
+       "normal": 8
+      }
+     }
+    },
+    "csf_parietal_LR": {
+     "fixed": {
+      "finding": 0,
+      "kinds": {},
+      "regions": {},
+      "csf_flags": {
+       "parietal_L:increase": 8,
+       "parietal_R:increase": 8
+      },
+      "antennas": {},
+      "fits": 1,
+      "broad": 0
+     },
+     "reseated": {
+      "stage": {
+       "normal": 8
+      }
+     }
+    },
+    "stage_mild_props": {
+     "fixed": {
+      "finding": 0,
+      "kinds": {},
+      "regions": {},
+      "csf_flags": {},
+      "antennas": {},
+      "fits": 1,
+      "broad": 1
+     },
+     "reseated": {
+      "stage": {
+       "mild": 8
+      }
+     }
+    },
+    "stage_moderate": {
+     "fixed": {
+      "finding": 0,
+      "kinds": {},
+      "regions": {},
+      "csf_flags": {
+       "frontal_R:increase": 3,
+       "parietal_L:increase": 2,
+       "occipital_L:increase": 8,
+       "occipital_R:increase": 6,
+       "parietal_R:increase": 1
+      },
+      "antennas": {},
+      "fits": 1,
+      "broad": 1
+     },
+     "reseated": {
+      "stage": {
+       "mild": 7,
+       "moderate": 1
+      }
+     }
+    },
+    "bleed_R1_r9_d12": {
+     "fixed": {
+      "finding": 0,
+      "kinds": {},
+      "regions": {},
+      "csf_flags": {},
+      "antennas": {},
+      "fits": 1,
+      "broad": 0
+     },
+     "reseated": {
+      "stage": {
+       "normal": 8
+      }
+     }
+    },
+    "bleed_crownFL_r6_d10": {
+     "fixed": {
+      "finding": 0,
+      "kinds": {},
+      "regions": {},
+      "csf_flags": {},
+      "antennas": {},
+      "fits": 1,
+      "broad": 0
+     },
+     "reseated": {
+      "stage": {
+       "normal": 8
+      }
+     }
+    },
+    "bleed_deep_r9_d40": {
+     "fixed": {
+      "finding": 0,
+      "kinds": {},
+      "regions": {},
+      "csf_flags": {},
+      "antennas": {},
+      "fits": 1,
+      "broad": 0
+     },
+     "reseated": {
+      "stage": {
+       "normal": 8
+      }
+     }
+    },
+    "ischaemia_L1_r15_d15": {
+     "fixed": {
+      "finding": 0,
+      "kinds": {},
+      "regions": {},
+      "csf_flags": {},
+      "antennas": {},
+      "fits": 1,
+      "broad": 0
+     },
+     "reseated": {
+      "stage": {
+       "normal": 8
+      }
+     }
+    },
+    "oedema_crownFR_r12_d12": {
+     "fixed": {
+      "finding": 0,
+      "kinds": {},
+      "regions": {},
+      "csf_flags": {},
+      "antennas": {},
+      "fits": 1,
+      "broad": 0
+     },
+     "reseated": {
+      "stage": {
+       "normal": 8
+      }
+     }
+    },
+    "subdural_R1_r16": {
+     "fixed": {
+      "finding": 1,
+      "kinds": {
+       "bleed": 8
+      },
+      "regions": {
+       "parietal_R": 8
+      },
+      "csf_flags": {},
+      "antennas": {},
+      "fits": 1,
+      "broad": 0
+     },
+     "reseated": {
+      "stage": {
+       "normal": 8
+      }
+     }
+    },
+    "antenna_B_moved_1p5mm": {
+     "fixed": {
+      "finding": 0,
+      "kinds": {},
+      "regions": {},
+      "csf_flags": {},
+      "antennas": {
+       "3": 8
+      },
+      "fits": 0,
+      "broad": 0
+     },
+     "reseated": {
+      "stage": {
+       "normal": 8
+      }
+     }
+    }
+   }
+  },
+  "EEG agent on synthetic channel sets": {
+   "pass": 881,
+   "fail": 0,
+   "ms": 15,
+   "failures": []
+  },
+  "task protocol agent": {
+   "pass": 751,
+   "fail": 0,
+   "ms": 130,
+   "failures": []
+  },
+  "supervisor restarts failing agents": {
+   "pass": 2400,
+   "fail": 0,
+   "ms": 67153,
+   "failures": []
+  },
+  "engine restarts itself after a crash": {
+   "pass": 5,
+   "fail": 0,
+   "ms": 228,
+   "failures": []
+  },
+  "report HTML is safe and complete": {
+   "pass": 1001,
+   "fail": 0,
+   "ms": 25272,
+   "failures": []
+  },
+  "demo scenarios give the expected answer": {
+   "pass": 4,
+   "fail": 0,
+   "ms": 22391,
+   "failures": [],
+   "rates": {
+    "none": 1,
+    "bleed": 0.95,
+    "atrophy": 1,
+    "loose": 1
+   }
+  }
+ },
+ "total": {
+  "pass": 31544,
+  "fail": 0
+ }
+}
