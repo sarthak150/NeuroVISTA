@@ -1,0 +1,101 @@
+{
+ "title": "Example: published Alzheimer's group means",
+ "note": "Relative band power per channel (fraction of 1-45 Hz power). These are the Alzheimer's group means from Ghassemkhani et al., npj Aging 2025 (OpenNeuro ds004504). Replace them with your own recording's values; channel names follow the 10-20 system (T3/T4/T5/T6 are read as T7/T8/P7/P8). Percentages are accepted too.",
+ "eeg": {
+  "Fp1": {
+   "delta": 0.311,
+   "theta": 0.225,
+   "alpha": 0.224
+  },
+  "Fp2": {
+   "delta": 0.302,
+   "theta": 0.223,
+   "alpha": 0.223
+  },
+  "F7": {
+   "delta": 0.332,
+   "theta": 0.225,
+   "alpha": 0.211
+  },
+  "F3": {
+   "delta": 0.285,
+   "theta": 0.238,
+   "alpha": 0.218
+  },
+  "Fz": {
+   "delta": 0.297,
+   "theta": 0.283,
+   "alpha": 0.245
+  },
+  "F4": {
+   "delta": 0.291,
+   "theta": 0.217,
+   "alpha": 0.218
+  },
+  "F8": {
+   "delta": 0.315,
+   "theta": 0.214,
+   "alpha": 0.212
+  },
+  "T7": {
+   "delta": 0.3,
+   "theta": 0.236,
+   "alpha": 0.216
+  },
+  "C3": {
+   "delta": 0.282,
+   "theta": 0.228,
+   "alpha": 0.222
+  },
+  "Cz": {
+   "delta": 0.315,
+   "theta": 0.249,
+   "alpha": 0.234
+  },
+  "C4": {
+   "delta": 0.277,
+   "theta": 0.223,
+   "alpha": 0.232
+  },
+  "T8": {
+   "delta": 0.265,
+   "theta": 0.221,
+   "alpha": 0.22
+  },
+  "P7": {
+   "delta": 0.275,
+   "theta": 0.253,
+   "alpha": 0.263
+  },
+  "P3": {
+   "delta": 0.292,
+   "theta": 0.252,
+   "alpha": 0.265
+  },
+  "Pz": {
+   "delta": 0.317,
+   "theta": 0.249,
+   "alpha": 0.279
+  },
+  "P4": {
+   "delta": 0.295,
+   "theta": 0.234,
+   "alpha": 0.295
+  },
+  "P8": {
+   "delta": 0.27,
+   "theta": 0.234,
+   "alpha": 0.293
+  },
+  "O1": {
+   "delta": 0.302,
+   "theta": 0.229,
+   "alpha": 0.291
+  },
+  "O2": {
+   "delta": 0.3,
+   "theta": 0.223,
+   "alpha": 0.306
+  }
+ }
+}

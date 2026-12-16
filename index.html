@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neuro-VISTA: A Quick Brain Assessment with EEG and Microwave Sensing</title>
+  <meta name="description" content="Neuro-VISTA is a research-stage wearable headset from the Department of Electrical Engineering, IIT Bombay, combining a 24-channel EEG system with an eight-antenna 3.5 GHz microwave array for a quick, radiation-free brain assessment.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Neuro-VISTA: A Quick Brain Assessment with EEG and Microwave Sensing">
+  <meta property="og:description" content="A wearable research platform from IIT Bombay pairing a 24-channel EEG system with an eight-antenna microwave array at 3.5 GHz.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/archivo-black-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/neuro-vista-data.js" defer></script>
+  <script src="assets/js/brain-atlas-geometry.js" defer></script>
+  <script src="assets/js/live-signals.js" defer></script>
+  <script src="assets/js/brain3d.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <img class="site-header__logo" src="assets/img/neuro-vista-logo.png" width="293" height="180" alt="Neuro-VISTA">
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#headset">Headset</a>
+        <a href="#brain3d" data-open="live">Live test</a>
+        <a href="#brain3d">Brain atlas</a>
+        <a href="#research">Research</a>
+        <a href="#process">Journey</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <img class="site-header__iitb" src="assets/img/iit-bombay-logo.png" width="159" height="150" alt="IIT Bombay">
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 class="hero__title" id="title"><span>Neuro-</span><span>VISTA</span></h1>
+          <p class="hero__dek">A quick brain assessment with EEG and microwave sensing</p>
+          <p class="hero__lede">A wearable research platform from the Department of Electrical Engineering, IIT&nbsp;Bombay, that pairs a 24-channel EEG system with an eight-antenna microwave array operating at 3.5&nbsp;GHz.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#brain3d" data-open="live">Try the live test</a>
+            <a class="button" href="#headset">See the headset</a>
+          </div>
+        </div>
+
+        <figure class="hero__figure">
+          <picture>
+            <source srcset="assets/img/nv01-prototype.webp" type="image/webp">
+            <img class="hero__render" src="assets/img/nv01-prototype.jpg" width="821" height="1054" alt="Render of the NV 01 prototype headset on a grey head model: a lavender shell fitted with square brown modules, small green nodes, coloured wiring and a pale yellow enclosure at the back.">
+          </picture>
+          <figcaption class="prototype-tag">
+            <img class="prototype-tag__mark" src="assets/img/nv01-mark.png" width="480" height="179" alt="NV 01">
+            <span class="prototype-tag__note">Early-stage prototype. Building of an EEG headset with <abbr title="electromagnetic">EM</abbr> sensing system.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <div class="signals" role="img" aria-label="Illustration: a 24-channel EEG trace and a 3.5 GHz microwave signal converge at a single point labelled AI fusion.">
+          <svg class="signals__svg signals__svg--wide" viewBox="0 0 1200 170" aria-hidden="true" focusable="false"><path class="signals__eeg" d="M0.0 52.4l2 -1l2 -3.1l2 2.4l2 2.5l2 9.7l2 -0.7l2 -0.7l2 -2.4l2 -0.9l2 -0.8l2 -2.5l2 -2.7l2 0.5l2 -0.1l2 -6.6l2 -5.8l2 1.5l2 2l2 2.2l2 3.9l2 2.9l2 1.6l2 -0.6l2 -2l2 -3l2 -1.5l2 2.3l2 3.2l2 -0.6l2 -2.2l2 1.7l2 1.4l2 -2l2 -0.2l2 4.8l2 3.6l2 0.6l2 -8.1l2 -4.7l2 -2.7l2 -1.8l2 1.9l2 1.5l2 2.2l2 7.1l2 0.5l2 -1.8l2 -0.3l2 4.1l2 1l2 3.3l2 -1.4l2 -4.4l2 0.9l2 -4.5l2 -2.8l2 -2l2 4.6l2 4.9l2 -0.8l2 -0.3l2 -2.6l2 -0.4l2 -3.6l2 -1.1l2 -1.5l2 0.6l2 1.4l2 -2.3l2 -3.1l2 -4.1l2 7l2 3.9l2 2.6l2 2.2l2 6l2 -2.9l2 -1.9l2 -4l2 -4.7l2 3.5l2 -0.2l2 0.7l2 0.3l2 1l2 -4.5l2 0.5l2 1.6l2 4.6l2 2.9l2 -0.8l2 -2.6l2 -4.9l2 -2.2l2 -0.9l2 1.1l2 1.3l2 3.9l2 4.7l2 0.1l2 -1.1l2 0.9l2 0.2l2 0.8l2 3l2 -3.3l2 -0.3l2 -5.1l2 -5.4l2 -6.5l2 2.1l2 5.2l2 0.5l2 1.9l2 0.6l2 -2.2l2 0.6l2 -1.6l2 -1.5l2 1.4l2 1.6l2 3l2 -3.5l2 -2l2 -3l2 4.3l2 6.5l2 1l2 4.4l2 2.8l2 0.6l2 -5.6l2 -5.8l2 -3.7l2 0.2l2 0l2 -3.7l2 -6.5l2 -0.1l2 2.2l2 -1.4l2 1.5l2 7.1l2 10.3l2 2.6l2 -1.9l2 -4.6l2 -3.6l2 -1.1l2 2.3l2 -1.1l2 4.9l2 4.7l2 -3l2 -1.5l2 -2.5l2 0.6l2 1l2 -1.4l2 -2.4l2 -3.8l2 -0.2l2 -4.8l2 -3.5l2 -1.5l2 6l2 6.3l2 2.8l2 1l2 0.9l2 1.5l2 3.3l2 1.8l2 -0.6l2 -2.5l2 0.2l2 -4.8l2 -0.9l2 -3.1l2 2l2 2.8l2 1.1l2 3.3l2 1.5l2 -1l2 -4.9l2 -3.6l2 -4.2l2 -0.5l2 2.6l2 -2l2 4.7l2 -2.1l2 3.8l2 -0.5l2 -2.4l2 5.9l2 5.9l2 0.9l2 -3.3l2 -3.6l2 -4l2 -2.2l2 -3.2l2 0.2l2 1l2 6.2l2 -0.9l2 -3.7l2 -0.7l2 2l2 0.5l2 -2.1l2 0.5l2 -1.3l2 0.4l2 -2.3l2 -6.5l2 3l2 3.6l2 7.1l2 3.1l2 1.5l2 1.9l2 2.6l2 -1.2l2 -5.7l2 0l2 0.1l2 -1l2 -0.1l2 -3.9l2 -3l2 1.9l2 1.6l2 -0.7l2 1.8l2 5l2 0.6l2 -4.4l2 -4l2 -1.4l2 -1.4l2 2.9l2 0.9l2 0.9l2 3l2 -0.5l2 0.1l2 0.6l2 1l2 2.4l2 2.5l2 -2.6l2 -5.8l2 -4.6l2 -0.5l2 -6.6l2 1.2l2 2.8l2 3.7l2 5.1l2 -2.5l2 -3.2l2 3.5l2 0.9l2 -1.1l2 1.6l2 2.4l2 1.5l2 -2.7l2 -4l2 -0.4l2 3.2l2 7.2l2 1.8l2 0.9l2 0.6l2 -2.8l2 -3.2l2 -2.5l2 -4.1l2 0.3l2 1.7l2 -3.3l2 -2.7l2 -2.6l2 2.5l2 -0.7l2 5.2l2 1.2l2 3.3l2 3.5l2 -3.4l2 -4.7l2 -4.1l2 2.6l2 5l2 -5.9l2 3.1l2 1.5l2 1.4l2 -4.6l2 -1.2l2 3.5l2 3.1l2 3.2l2 -5.7l2 -2.7l2 0.7l2 -7l2 -2.8l2 0.9l2 4.4l2 7.7l2 2.8l2 -1.3l2 0.5l2 4.4l2 0l2 -4.9l2 2.8l2 -0.1l2 2.2l2 -4l2 -2.6l2 -4l2 2.1l2 3.1l2 1.8l2 0.7l2 1.3l2 -1.7l2 -4.9l2 -3.3l2 -3.9l2 1.3l2 1.2l2 -0.4l2 -2.3l2 -2.9l2 6.7l2 1.4l2 0.7l2 5.2l2 4.3l2 2.2l2 -6.8l2 -3l2 -2.5l2 0.8l2 0.3l2 -1l2 -2.3l2 1.2l2 4.3l2 -2.8l2 -0.9l2 0.3l2 4.5l2 -0l2 1l2 -3.5l2 -0.5l2 -1.5l2 -3.1l2 0.3l2 4.1l2 7.6l2 3.5l2 -1.8l2 -1.4l2 2.9l2 -2.3l2 -0.4l2 -2.6l2 -1.4l2 -0.5l2 -2.4l2 -5.7l2 -2.9l2 -0.7l2 4.7l2 3.2l2 3.5l2 -3.1l2 4.1l2 -3.5l2 -3l2 -2.7l2 3.5l2 4.5l2 -0.9l2 -0.9l2 0.3l2 0.5l2 2.7l2 0.1l2 2l2 5.1l2 1.6l2 -1.8l2 -6.2l2 -3.9l2 1.3l2 -0.7l2 0.2l2 1l2 2.4l2 1.7l2 -0.7l2 0.3l2 1l2 2.2l2 3.8l2 -1.6l2 0.4l2 -2l2 -1.4l2 -1l2 -1l2 1.2l2 6.4l2 3.5l2 -3.8l2 1.4l2 -2.6l2 -0.4l2 -1.3l2 -2.2l2 2.5l2 0l2 -2.1l2 -2.2l2 -2l2 2.7l2 4l2 0.7l2 2.9l2 2.5l2 1.9l2 -0.5l2 -3.1l2 -0.9l2 2l2 1.2l2 0.4l2 0.4l2 0.5l2 -0.1l2 0l2 0.6l2 -0.2l2 2.9l2 0.6l2 0.7l2 -2.6l2 -1.4l2 -0.1l2 -0.7l2 1.7l2 1.6l2 0.9l2 1.7l2 0.1l2 -1l2 1.5l2 1.4l2 0.4l2 -0.1l2 -0.1l2 -0.9l2 0.1l2 -0.5l2 -0.9l2 1.2l2 1l2 0.4l2 0.6l2 -0.3l2 0.5l2 -0.2l2 0.4l2 -0.2l2 0.6l2 0.5l2 0.2l2 0.1l2 -0l2 0.5l2 0.6l2 0.8l2 0.4l2 0.3l2 0.3l2 -0.1l2 -0.1l2 -0l2 0.2l2 0.3l2 0l2 0.2l2 0.1l2 0.2l2 0.1l2 0.1l2 0.2l2 0.2l2 0.1l2 0.1l2 -0l2 0.1l2 0l2 0.1l2 0.1l2 0l2 0.1l2 0l2 0l2 0.1l2 -0"/><path class="signals__rf" d="M0.0 122.0l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.4l1.5 3.8l1.5 3.6l1.5 2.7l1.5 1.3l1.5 -0.3l1.5 -1.8l1.5 -3.1l1.5 -3.7l1.5 -3.7l1.5 -3.1l1.5 -1.8l1.5 -0.3l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.8l1.5 3.4l1.5 2.3l1.5 0.8l1.5 -0.8l1.5 -2.3l1.5 -3.4l1.5 -3.8l1.5 -3.6l1.5 -2.7l1.5 -1.3l1.5 0.3l1.5 1.8l1.5 3.1l1.5 3.7l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.4l1.5 3.8l1.5 3.6l1.5 2.7l1.5 1.3l1.5 -0.3l1.5 -1.8l1.5 -3.1l1.5 -3.7l1.5 -3.7l1.5 -3.1l1.5 -1.8l1.5 -0.3l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.8l1.5 3.4l1.5 2.3l1.5 0.8l1.5 -0.8l1.5 -2.3l1.5 -3.4l1.5 -3.8l1.5 -3.6l1.5 -2.7l1.5 -1.3l1.5 0.3l1.5 1.8l1.5 3.1l1.5 3.7l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.4l1.5 3.8l1.5 3.6l1.5 2.7l1.5 1.3l1.5 -0.3l1.5 -1.8l1.5 -3.1l1.5 -3.7l1.5 -3.7l1.5 -3.1l1.5 -1.8l1.5 -0.3l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.8l1.5 3.4l1.5 2.3l1.5 0.8l1.5 -0.8l1.5 -2.3l1.5 -3.4l1.5 -3.8l1.5 -3.6l1.5 -2.7l1.5 -1.3l1.5 0.3l1.5 1.8l1.5 3.1l1.5 3.7l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.4l1.5 3.8l1.5 3.6l1.5 2.7l1.5 1.3l1.5 -0.3l1.5 -1.8l1.5 -3.1l1.5 -3.7l1.5 -3.7l1.5 -3.1l1.5 -1.8l1.5 -0.3l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.8l1.5 3.4l1.5 2.3l1.5 0.8l1.5 -0.8l1.5 -2.3l1.5 -3.4l1.5 -3.8l1.5 -3.6l1.5 -2.7l1.5 -1.3l1.5 0.3l1.5 1.8l1.5 3.1l1.5 3.7l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.4l1.5 3.8l1.5 3.6l1.5 2.7l1.5 1.3l1.5 -0.3l1.5 -1.8l1.5 -3.1l1.5 -3.7l1.5 -3.7l1.5 -3.1l1.5 -1.8l1.5 -0.3l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.8l1.5 3.4l1.5 2.3l1.5 0.8l1.5 -0.8l1.5 -2.3l1.5 -3.4l1.5 -3.8l1.5 -3.6l1.5 -2.7l1.5 -1.3l1.5 0.3l1.5 1.8l1.5 3.1l1.5 3.7l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.4l1.5 3.8l1.5 3.6l1.5 2.7l1.5 1.3l1.5 -0.3l1.5 -1.8l1.5 -3.1l1.5 -3.7l1.5 -3.7l1.5 -3.1l1.5 -1.8l1.5 -0.3l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.8l1.5 3.4l1.5 2.3l1.5 0.8l1.5 -0.8l1.5 -2.3l1.5 -3.4l1.5 -3.8l1.5 -3.6l1.5 -2.7l1.5 -1.3l1.5 0.3l1.5 1.8l1.5 3.1l1.5 3.7l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.4l1.5 3.8l1.5 3.6l1.5 2.7l1.5 1.3l1.5 -0.3l1.5 -1.8l1.5 -3.1l1.5 -3.7l1.5 -3.7l1.5 -3.1l1.5 -1.8l1.5 -0.3l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.8l1.5 3.4l1.5 2.3l1.5 0.8l1.5 -0.8l1.5 -2.3l1.5 -3.4l1.5 -3.8l1.5 -3.6l1.5 -2.7l1.5 -1.3l1.5 0.3l1.5 1.8l1.5 3.1l1.5 3.7l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.4l1.5 3.8l1.5 3.6l1.5 2.7l1.5 1.3l1.5 -0.3l1.5 -1.8l1.5 -3.1l1.5 -3.7l1.5 -3.7l1.5 -3.1l1.5 -1.8l1.5 -0.3l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.8l1.5 3.4l1.5 2.3l1.5 0.8l1.5 -0.8l1.5 -2.3l1.5 -3.4l1.5 -3.8l1.5 -3.6l1.5 -2.7l1.5 -1.3l1.5 0.3l1.5 1.8l1.5 3.1l1.5 3.7l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.4l1.5 3.8l1.5 3.6l1.5 2.7l1.5 1.3l1.5 -0.3l1.5 -1.8l1.5 -3.1l1.5 -3.7l1.5 -3.7l1.5 -3.1l1.5 -1.8l1.5 -0.3l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.8l1.5 3.4l1.5 2.3l1.5 0.8l1.5 -0.8l1.5 -2.3l1.5 -3.4l1.5 -3.8l1.5 -3.6l1.5 -2.7l1.5 -1.3l1.5 0.3l1.5 1.8l1.5 3.1l1.5 3.7l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.4l1.5 3.8l1.5 3.6l1.5 2.7l1.5 1.3l1.5 -0.3l1.5 -1.8l1.5 -3.1l1.5 -3.7l1.5 -3.7l1.5 -3.1l1.5 -1.8l1.5 -0.3l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.8l1.5 3.4l1.5 2.3l1.5 0.8l1.5 -0.8l1.5 -2.3l1.5 -3.4l1.5 -3.8l1.5 -3.6l1.5 -2.7l1.5 -1.3l1.5 0.3l1.5 1.8l1.5 3.1l1.5 3.7l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.4l1.5 3.8l1.5 3.6l1.5 2.7l1.5 1.3l1.5 -0.3l1.5 -1.8l1.5 -3.1l1.5 -3.7l1.5 -3.7l1.5 -3.1l1.5 -1.8l1.5 -0.3l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.8l1.5 3.4l1.5 2.3l1.5 0.8l1.5 -0.8l1.5 -2.3l1.5 -3.4l1.5 -3.8l1.5 -3.6l1.5 -2.7l1.5 -1.3l1.5 0.3l1.5 1.8l1.5 3.1l1.5 3.7l1.5 3.7l1.5 3.1l1.5 1.8l1.5 0.3l1.5 -1.3l1.5 -2.7l1.5 -3.6l1.5 -3.8l1.5 -3.4l1.5 -2.3l1.5 -0.8l1.5 0.8l1.5 2.3l1.5 3.3l1.5 3.8l1.5 3.5l1.5 2.7l1.5 1.3l1.5 -0.4l1.5 -1.8l1.5 -3.1l1.5 -3.8l1.5 -3.7l1.5 -3.1l1.5 -1.9l1.5 -0.3l1.5 1.2l1.5 2.6l1.5 3.4l1.5 3.6l1.5 3.2l1.5 2.1l1.5 0.6l1.5 -0.9l1.5 -2.3l1.5 -3.4l1.5 -3.7l1.5 -3.5l1.5 -2.7l1.5 -1.3l1.5 0.1l1.5 1.6l1.5 2.8l1.5 3.3l1.5 3.2l1.5 2.6l1.5 1.5l1.5 0.1l1.5 -1.4l1.5 -2.7l1.5 -3.3l1.5 -3.6l1.5 -3.1l1.5 -2.1l1.5 -0.8l1.5 0.5l1.5 1.8l1.5 2.7l1.5 3.1l1.5 2.8l1.5 2l1.5 0.8l1.5 -0.4l1.5 -1.8l1.5 -2.7l1.5 -3.2l1.5 -3.2l1.5 -2.6l1.5 -1.6l1.5 -0.4l1.5 0.9l1.5 1.9l1.5 2.5l1.5 2.6l1.5 2.3l1.5 1.4l1.5 0.3l1.5 -0.9l1.5 -1.9l1.5 -2.7l1.5 -2.9l1.5 -2.7l1.5 -2.1l1.5 -1.1l1.5 0l1.5 1.1l1.5 1.8l1.5 2.2l1.5 2.2l1.5 1.6l1.5 0.9l1.5 -0.2l1.5 -1.1l1.5 -2l1.5 -2.4l1.5 -2.5l1.5 -2.2l1.5 -1.6l1.5 -0.6l1.5 0.3l1.5 1l1.5 1.7l1.5 1.8l1.5 1.6l1.5 1.1l1.5 0.4l1.5 -0.5l1.5 -1.2l1.5 -1.8l1.5 -2.1l1.5 -2.1l1.5 -1.7l1.5 -1l1.5 -0.3l1.5 0.4l1.5 1l1.5 1.3l1.5 1.4l1.5 1.1l1.5 0.6l1.5 0.1l1.5 -0.7l1.5 -1.2l1.5 -1.6l1.5 -1.7l1.5 -1.5l1.5 -1.2l1.5 -0.7l1.5 -0.1l1.5 0.4l1.5 0.8l1.5 1l1.5 1l1.5 0.6l1.5 0.3l1.5 -0.2l1.5 -0.7l1.5 -1.1l1.5 -1.2l1.5 -1.3l1.5 -1.1l1.5 -0.8l1.5 -0.3l1.5 -0l1.5 0.3l1.5 0.6l1.5 0.7l1.5 0.5l1.5 0.3l1.5 0l1.5 -0.3l1.5 -0.6l1.5 -0.9l1.5 -0.9l1.5 -0.8l1.5 -0.7l1.5 -0.5l1.5 -0.2l1.5 0.1l1.5 0.2l1.5 0.3l1.5 0.4l1.5 0.2l1.5 0l1.5 -0.1l1.5 -0.3l1.5 -0.5l1.5 -0.5l1.5 -0.6l1.5 -0.5l1.5 -0.4l1.5 -0.2l1.5 -0.1l1.5 0l1.5 0.1l1.5 0.1l1.5 0.1l1.5 0l1.5 -0l1.5 -0.2l1.5 -0.2l1.5 -0.3l1.5 -0.3l1.5 -0.3l1.5 -0.2l1.5 -0.2l1.5 -0.1l1.5 -0l1.5 -0.1l1.5 0l1.5 0l1.5 -0l1.5 -0.1l1.5 -0.1l1.5 -0.1l1.5 -0.1l1.5 -0.1l1.5 -0.1l1.5 -0.1l1.5 -0l1.5 -0.1l1.5 -0l1.5 -0l1.5 -0.1l1.5 -0l1.5 -0l1.5 -0.1l1.5 0l1.5 0l1.5 0l1.5 0"/><circle class="signals__halo" cx="1050" cy="87" r="12"/><circle class="signals__node" cx="1050" cy="87" r="5"/></svg>
+          <svg class="signals__svg signals__svg--narrow" viewBox="0 0 600 200" aria-hidden="true" focusable="false"><path class="signals__eeg" d="M0.0 58.4l2 0l2 -2.1l2 -0.4l2 -2.8l2 5.1l2 1.3l2 4.2l2 1.8l2 0.9l2 0.6l2 -0.6l2 -2l2 -0.4l2 0.6l2 -2.2l2 -1.8l2 0.4l2 -2.5l2 -2l2 1.2l2 0.7l2 -1.3l2 -2l2 -1.2l2 -2l2 -3.1l2 -0.8l2 2.5l2 2.4l2 1l2 2.5l2 1.7l2 -0l2 0.8l2 2.5l2 0.4l2 0.1l2 -4.5l2 -1.9l2 -2l2 -1.5l2 2.9l2 2.1l2 0l2 2.7l2 -1.1l2 -0.8l2 -0.2l2 1.9l2 0.4l2 4.7l2 0.3l2 -5.8l2 -2.9l2 -3.6l2 2.3l2 2.8l2 4.1l2 1.5l2 -2.8l2 -1.4l2 -3.7l2 -1.5l2 -2l2 1.2l2 -0.7l2 -1.1l2 1l2 1.6l2 2.6l2 -1l2 4.7l2 0.6l2 -0.8l2 -1.8l2 1.8l2 -2.1l2 3.7l2 3.1l2 -0.7l2 3.4l2 1l2 3.5l2 2.1l2 -0.9l2 -7.3l2 -2.8l2 -2.5l2 -2.1l2 -3.1l2 -1.3l2 2.7l2 2.3l2 2.3l2 0.8l2 1.1l2 -1.1l2 -1.7l2 -1l2 -1.7l2 0.2l2 0.5l2 -3.1l2 -2.8l2 2.1l2 -0.6l2 2.6l2 -1.5l2 -0.9l2 -2.6l2 0.7l2 -0.5l2 -4l2 1.3l2 3.5l2 1l2 2.7l2 1.7l2 2.2l2 2.8l2 0.7l2 2.2l2 -1.4l2 -0.9l2 -5.2l2 -2l2 0.7l2 -1.6l2 2.1l2 1.1l2 1.3l2 -0.9l2 -0.7l2 -1.9l2 -0.7l2 0.2l2 0.5l2 -0.9l2 0l2 0.1l2 0.9l2 1.2l2 0.8l2 4.1l2 1.2l2 0l2 -2.7l2 -3.7l2 -2l2 2l2 -1.4l2 1.3l2 0.5l2 -2.5l2 2.4l2 2.3l2 3.1l2 2.9l2 1.8l2 0.7l2 -1.9l2 0.8l2 -0.4l2 1.8l2 1.3l2 2.6l2 1.2l2 -0.2l2 -0.2l2 -0.4l2 -0.4l2 0.2l2 -0.5l2 -0.1l2 -1.2l2 -0.2l2 -0.9l2 2.8l2 1.3l2 2.5l2 2.3l2 1.3l2 1.3l2 0.2l2 0.6l2 1.1l2 1.8l2 0.2l2 0.2l2 1l2 0.3l2 2.1l2 0.4l2 1.8l2 1.1l2 0.3l2 0.9l2 0.6l2 0.6l2 0.8l2 1.1l2 0.8l2 0.9l2 0.7l2 0.7l2 0.5l2 0.7l2 0.4l2 0.4l2 0.3l2 0.4l2 0.2l2 0.3l2 0.3l2 0.2l2 0.2l2 0.2l2 0.1l2 0"/><path class="signals__rf" d="M0.0 150.0l1.5 4.2l1.5 3.4l1.5 2l1.5 0.3l1.5 -1.5l1.5 -3l1.5 -4l1.5 -4.2l1.5 -3.7l1.5 -2.6l1.5 -0.9l1.5 0.9l1.5 2.6l1.5 3.7l1.5 4.2l1.5 4l1.5 3l1.5 1.5l1.5 -0.3l1.5 -2l1.5 -3.4l1.5 -4.2l1.5 -4.2l1.5 -3.4l1.5 -2l1.5 -0.3l1.5 1.5l1.5 3l1.5 4l1.5 4.2l1.5 3.7l1.5 2.6l1.5 0.9l1.5 -0.9l1.5 -2.6l1.5 -3.7l1.5 -4.2l1.5 -4l1.5 -3l1.5 -1.5l1.5 0.3l1.5 2l1.5 3.4l1.5 4.2l1.5 4.2l1.5 3.4l1.5 2l1.5 0.3l1.5 -1.5l1.5 -3l1.5 -4l1.5 -4.2l1.5 -3.7l1.5 -2.6l1.5 -0.9l1.5 0.9l1.5 2.6l1.5 3.7l1.5 4.2l1.5 4l1.5 3l1.5 1.5l1.5 -0.3l1.5 -2l1.5 -3.4l1.5 -4.2l1.5 -4.2l1.5 -3.4l1.5 -2l1.5 -0.3l1.5 1.5l1.5 3l1.5 4l1.5 4.2l1.5 3.7l1.5 2.6l1.5 0.9l1.5 -0.9l1.5 -2.6l1.5 -3.7l1.5 -4.2l1.5 -4l1.5 -3l1.5 -1.5l1.5 0.3l1.5 2l1.5 3.4l1.5 4.2l1.5 4.2l1.5 3.4l1.5 2l1.5 0.3l1.5 -1.5l1.5 -3l1.5 -4l1.5 -4.2l1.5 -3.7l1.5 -2.6l1.5 -0.9l1.5 0.9l1.5 2.6l1.5 3.7l1.5 4.2l1.5 4l1.5 3l1.5 1.5l1.5 -0.3l1.5 -2l1.5 -3.4l1.5 -4.2l1.5 -4.2l1.5 -3.4l1.5 -2l1.5 -0.3l1.5 1.5l1.5 3l1.5 4l1.5 4.2l1.5 3.7l1.5 2.6l1.5 0.9l1.5 -0.9l1.5 -2.6l1.5 -3.7l1.5 -4.2l1.5 -4l1.5 -3l1.5 -1.5l1.5 0.3l1.5 2l1.5 3.4l1.5 4.2l1.5 4.2l1.5 3.4l1.5 2l1.5 0.3l1.5 -1.5l1.5 -3l1.5 -4l1.5 -4.2l1.5 -3.7l1.5 -2.6l1.5 -0.9l1.5 0.9l1.5 2.6l1.5 3.7l1.5 4.2l1.5 4l1.5 3l1.5 1.5l1.5 -0.3l1.5 -2l1.5 -3.4l1.5 -4.2l1.5 -4.2l1.5 -3.4l1.5 -2l1.5 -0.3l1.5 1.5l1.5 3l1.5 4l1.5 4.2l1.5 3.7l1.5 2.6l1.5 0.9l1.5 -0.9l1.5 -2.6l1.5 -3.7l1.5 -4.2l1.5 -4l1.5 -3l1.5 -1.5l1.5 0.3l1.5 2l1.5 3.4l1.5 4.2l1.5 4.2l1.5 3.4l1.5 2l1.5 0.3l1.5 -1.5l1.5 -3l1.5 -4l1.5 -4.2l1.5 -3.7l1.5 -2.6l1.5 -0.9l1.5 0.9l1.5 2.6l1.5 3.7l1.5 4.2l1.5 4l1.5 3l1.5 1.5l1.5 -0.4l1.5 -2.1l1.5 -3.4l1.5 -4.3l1.5 -4.2l1.5 -3.5l1.5 -2.2l1.5 -0.5l1.5 1.3l1.5 2.7l1.5 3.6l1.5 3.7l1.5 3.2l1.5 2l1.5 0.4l1.5 -1.3l1.5 -2.8l1.5 -3.8l1.5 -4.3l1.5 -3.9l1.5 -3l1.5 -1.7l1.5 -0.1l1.5 1.3l1.5 2.4l1.5 2.9l1.5 2.7l1.5 2.1l1.5 0.9l1.5 -0.5l1.5 -1.9l1.5 -2.9l1.5 -3.5l1.5 -3.6l1.5 -3.2l1.5 -2.2l1.5 -1.2l1.5 0.1l1.5 1.1l1.5 1.7l1.5 1.9l1.5 1.6l1.5 0.9l1.5 0l1.5 -1l1.5 -1.9l1.5 -2.5l1.5 -2.8l1.5 -2.6l1.5 -2.2l1.5 -1.4l1.5 -0.7l1.5 0.1l1.5 0.6l1.5 0.9l1.5 0.8l1.5 0.6l1.5 0.1l1.5 -0.5l1.5 -1.1l1.5 -1.5l1.5 -1.8l1.5 -1.8l1.5 -1.6l1.5 -1.2l1.5 -0.9l1.5 -0.4l1.5 -0.1l1.5 0.2l1.5 0.1l1.5 0.1l1.5 -0.1l1.5 -0.3l1.5 -0.6l1.5 -0.8l1.5 -0.9l1.5 -0.9l1.5 -0.8l1.5 -0.7l1.5 -0.6l1.5 -0.4l1.5 -0.3l1.5 -0.2l1.5 -0.1l1.5 -0.2l1.5 -0.3l1.5 -0.3l1.5 -0.2l1.5 -0.3l1.5 -0.3l1.5 -0.3l1.5 -0.2l1.5 -0.2l1.5 -0.1l1.5 -0.1l1.5 -0.1l1.5 -0.1l1.5 0"/><circle class="signals__halo" cx="450" cy="104" r="18"/><circle class="signals__node" cx="450" cy="104" r="8"/></svg>
+          <span class="signals__label signals__label--eeg">24-channel EEG</span>
+          <span class="signals__label signals__label--rf">3.5&nbsp;GHz microwave array</span>
+          <span class="signals__label signals__label--fusion">AI fusion</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="headset" id="headset" aria-labelledby="headset-title">
+      <div class="wrap headset__grid">
+        <div class="headset__text">
+          <h2 class="headset__title" id="headset-title">NV&nbsp;01, the headset</h2>
+          <p class="headset__lede">One wearable shell carries both halves of Neuro-VISTA: EEG electrodes on the scalp and microwave sensors around the head. In the live test it streams both signals to this website, which maps them onto a 3D brain.</p>
+          <div class="headset__actions">
+            <a class="button button--primary" href="#brain3d" data-open="live">Connect it in the live test</a>
+            <a class="button" href="#how">How a test works</a>
+          </div>
+        </div>
+        <figure class="headset__figure">
+          <div class="headset__photo">
+            <picture>
+              <source srcset="assets/img/nv01-prototype.webp" type="image/webp">
+              <img src="assets/img/nv01-prototype.jpg" width="821" height="1054" loading="lazy" alt="Close-up of the NV 01 prototype headset, numbered to match the list below it: 1, a green EEG electrode; 2, a brown square microwave sensor; 3, the pale yellow electronics enclosure at the back; 4, the lavender shell.">
+            </picture>
+            <span class="headset__spot" style="--x:21.3%;--y:78.5%" data-part="1" aria-hidden="true">1</span>
+            <span class="headset__spot" style="--x:48.7%;--y:30.8%" data-part="2" aria-hidden="true">2</span>
+            <span class="headset__spot" style="--x:84.0%;--y:32.3%" data-part="3" aria-hidden="true">3</span>
+            <span class="headset__spot" style="--x:38.7%;--y:70.1%" data-part="4" aria-hidden="true">4</span>
+          </div>
+          <figcaption>
+            <ol class="headset__parts">
+              <li class="headset__part" data-part="1"><span class="headset__n" aria-hidden="true">1</span><p><b>EEG electrodes.</b> 24 channels, placed on the international 10–20 system.</p></li>
+              <li class="headset__part" data-part="2"><span class="headset__n" aria-hidden="true">2</span><p><b>Microwave sensors.</b> Eight patch antennas at 3.5&nbsp;GHz, around the head and over the crown.</p></li>
+              <li class="headset__part" data-part="3"><span class="headset__n" aria-hidden="true">3</span><p><b>Electronics enclosure.</b> Houses the EEG and microwave electronics at the back of the head.</p></li>
+              <li class="headset__part" data-part="4"><span class="headset__n" aria-hidden="true">4</span><p><b>Lightweight shell.</b> Modular and 3D printed, on an ABS-based structure.</p></li>
+            </ol>
+            <p class="headset__note">Render of the NV&nbsp;01 prototype, an early-stage, investigational device.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="how__head">
+          <h2 class="how__title" id="how-title">How a test works</h2>
+          <p class="how__lede">From the headset to the 3D brain in four steps. The analysis runs in this browser, and the website does not upload the signals.</p>
+        </div>
+        <ol class="how__steps">
+          <li class="how__step"><div class="how__pic"><svg class="how__art" viewBox="0 0 240 150" role="img" aria-label="A head wearing the NV 01, with electrodes and sensors on it."><path d="M150 146 C148 124 156 110 162 98 C176 70 172 30 132 14 C104 4 70 12 60 44 C57 54 58 62 55 70 L46 88 C45 91 47 92 51 93 L54 93 C53 98 55 101 52 105 C55 107 55 110 57 113 C59 123 68 129 82 128 C94 127 100 136 101 146" fill="none" stroke="#f4f1f5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 56 C64 6 160 0 176 64" fill="none" stroke="#6b6570" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="38" r="4.5" fill="#c985b4"/><circle cx="84" cy="18" r="4.5" fill="#c985b4"/><circle cx="112" cy="12" r="4.5" fill="#c985b4"/><circle cx="140" cy="20" r="4.5" fill="#c985b4"/><circle cx="164" cy="40" r="4.5" fill="#c985b4"/><rect x="63" y="19" width="14" height="14" rx="2" fill="#d5de90" transform="rotate(-30 70 26)"/><rect x="119" y="6" width="14" height="14" rx="2" fill="#d5de90" transform="rotate(4 126 13)"/><rect x="149" y="23" width="14" height="14" rx="2" fill="#d5de90" transform="rotate(34 156 30)"/></svg></div><h3 class="how__name">Wear the headset</h3><p>NV&nbsp;01 sits on the head: the electrodes touch the scalp and the eight sensors ring the head.</p></li>
+          <li class="how__step"><div class="how__pic"><svg class="how__art" viewBox="0 0 240 150" role="img" aria-label="An EEG trace above a microwave reflection dip, recorded at the same time."><path d="M10 46 L12.2 51.8 L14.4 51.8 L16.6 47.7 L18.8 46.4 L21.0 48.7 L23.2 47.4 L25.4 38.8 L27.6 30.3 L29.8 31.9 L32.0 43.1 L34.2 53.4 L36.4 55.6 L38.6 53.8 L40.8 54.3 L43.0 55.5 L45.2 50.8 L47.4 40.3 L49.6 33.6 L51.8 37.3 L54.0 46.2 L56.2 49.4 L58.4 45.0 L60.6 40.9 L62.8 43.0 L65.0 47.4 L67.2 47.3 L69.4 44.6 L71.6 46.9 L73.8 55.4 L76.0 60.8 L78.2 55.3 L80.4 42.9 L82.6 34.8 L84.8 35.2 L87.0 38.2 L89.2 38.4 L91.4 39.1 L93.6 46.2 L95.8 56.6 L98.0 60.3 L100.2 53.4 L102.4 44.1 L104.6 42.2 L106.8 46.8 L109.0 49.1 L111.2 45.7 L113.4 42.2 L115.6 44.1 L117.8 47.0 L120.0 43.8 L122.2 36.1 L124.4 33.9 L126.6 42.4 L128.8 54.4 L131.0 59.4 L133.2 56.2 L135.4 52.3 L137.6 51.5 L139.8 48.9 L142.0 40.4 L144.2 31.5 L146.4 31.8 L148.6 41.5 L150.8 50.6 L153.0 50.9 L155.2 46.2 L157.4 45.3 L159.6 49.2 L161.8 50.8 L164.0 47.2 L166.2 44.4 L168.4 48.5 L170.6 55.1 L172.8 54.4 L175.0 44.1 L177.2 33.9 L179.4 32.6 L181.6 38.1 L183.8 42.3 L186.0 43.5 L188.2 47.5 L190.4 56.3 L192.6 62.4 L194.8 58.0 L197.0 46.1 L199.2 38.3 L201.4 39.8 L203.6 44.5 L205.8 44.4 L208.0 41.2 L210.2 41.7 L212.4 46.8 L214.6 48.8 L216.8 43.8 L219.0 38.4 L221.2 41.6 L223.4 52.3 L225.6 59.7 L227.8 57.4" fill="none" stroke="#c985b4" stroke-width="2" stroke-linejoin="round"/><path d="M10 98 L12.2 98.8 L14.4 98.8 L16.6 98.9 L18.8 98.9 L21.0 98.9 L23.2 99.0 L25.4 99.0 L27.6 99.1 L29.8 99.1 L32.0 99.2 L34.2 99.2 L36.4 99.3 L38.6 99.4 L40.8 99.5 L43.0 99.5 L45.2 99.6 L47.4 99.7 L49.6 99.8 L51.8 99.9 L54.0 100.1 L56.2 100.2 L58.4 100.4 L60.6 100.5 L62.8 100.7 L65.0 100.9 L67.2 101.1 L69.4 101.4 L71.6 101.7 L73.8 102.0 L76.0 102.4 L78.2 102.8 L80.4 103.3 L82.6 103.8 L84.8 104.4 L87.0 105.2 L89.2 106.0 L91.4 107.0 L93.6 108.2 L95.8 109.5 L98.0 111.2 L100.2 113.1 L102.4 115.3 L104.6 118.0 L106.8 121.1 L109.0 124.5 L111.2 128.2 L113.4 131.8 L115.6 135.0 L117.8 137.2 L120.0 138.0 L122.2 137.2 L124.4 135.0 L126.6 131.8 L128.8 128.2 L131.0 124.5 L133.2 121.1 L135.4 118.0 L137.6 115.3 L139.8 113.1 L142.0 111.2 L144.2 109.5 L146.4 108.2 L148.6 107.0 L150.8 106.0 L153.0 105.2 L155.2 104.4 L157.4 103.8 L159.6 103.3 L161.8 102.8 L164.0 102.4 L166.2 102.0 L168.4 101.7 L170.6 101.4 L172.8 101.1 L175.0 100.9 L177.2 100.7 L179.4 100.5 L181.6 100.4 L183.8 100.2 L186.0 100.1 L188.2 99.9 L190.4 99.8 L192.6 99.7 L194.8 99.6 L197.0 99.5 L199.2 99.5 L201.4 99.4 L203.6 99.3 L205.8 99.2 L208.0 99.2 L210.2 99.1 L212.4 99.1 L214.6 99.0 L216.8 99.0 L219.0 98.9 L221.2 98.9 L223.4 98.9 L225.6 98.8 L227.8 98.8" fill="none" stroke="#a9b752" stroke-width="2.4"/><text class="how__t" x="230" y="26" text-anchor="end">EEG</text><text class="how__t" x="230" y="96" text-anchor="end">S-parameters</text></svg></div><h3 class="how__name">Record both signals</h3><p>24 channels of EEG and the S-parameters of the eight sensors, recorded together.</p></li>
+          <li class="how__step"><div class="how__pic"><svg class="how__art" viewBox="0 0 240 150" role="img" aria-label="Band power bars for one EEG channel, and a reflection dip that has shifted since the baseline."><rect x="18" y="60" width="18" height="62" rx="2" fill="#c985b4"/><text class="how__t" x="27" y="140" text-anchor="middle">δ</text><rect x="44" y="74" width="18" height="48" rx="2" fill="#c985b4"/><text class="how__t" x="53" y="140" text-anchor="middle">θ</text><rect x="70" y="96" width="18" height="26" rx="2" fill="#c985b4"/><text class="how__t" x="79" y="140" text-anchor="middle">α</text><rect x="96" y="108" width="18" height="14" rx="2" fill="#c985b4"/><text class="how__t" x="105" y="140" text-anchor="middle">β</text><path d="M130 40 L132.0 43.2 L134.0 43.5 L136.0 43.9 L138.0 44.3 L140.0 44.8 L142.0 45.3 L144.0 46.0 L146.0 46.8 L148.0 47.7 L150.0 48.9 L152.0 50.3 L154.0 52.0 L156.0 54.2 L158.0 56.9 L160.0 60.3 L162.0 64.6 L164.0 70.0 L166.0 76.6 L168.0 84.1 L170.0 91.7 L172.0 97.7 L174.0 100.0 L176.0 97.7 L178.0 91.7 L180.0 84.1 L182.0 76.6 L184.0 70.0 L186.0 64.6 L188.0 60.3 L190.0 56.9 L192.0 54.2 L194.0 52.0 L196.0 50.3 L198.0 48.9 L200.0 47.7 L202.0 46.8 L204.0 46.0 L206.0 45.3 L208.0 44.8 L210.0 44.3 L212.0 43.9 L214.0 43.5 L216.0 43.2 L218.0 42.9 L220.0 42.7 L222.0 42.5 L224.0 42.3 L226.0 42.1 L228.0 42.0 L230.0 41.9" fill="none" stroke="#6b6570" stroke-width="2" stroke-dasharray="4 4"/><path d="M130 40 L132.0 42.1 L134.0 42.2 L136.0 42.4 L138.0 42.6 L140.0 42.8 L142.0 43.1 L144.0 43.3 L146.0 43.7 L148.0 44.0 L150.0 44.4 L152.0 44.9 L154.0 45.5 L156.0 46.2 L158.0 47.0 L160.0 47.9 L162.0 49.0 L164.0 50.4 L166.0 52.1 L168.0 54.1 L170.0 56.7 L172.0 59.8 L174.0 63.7 L176.0 68.5 L178.0 74.0 L180.0 80.1 L182.0 85.9 L184.0 90.3 L186.0 92.0 L188.0 90.3 L190.0 85.9 L192.0 80.1 L194.0 74.0 L196.0 68.5 L198.0 63.7 L200.0 59.8 L202.0 56.7 L204.0 54.1 L206.0 52.1 L208.0 50.4 L210.0 49.0 L212.0 47.9 L214.0 47.0 L216.0 46.2 L218.0 45.5 L220.0 44.9 L222.0 44.4 L224.0 44.0 L226.0 43.7 L228.0 43.3 L230.0 43.1" fill="none" stroke="#a9b752" stroke-width="2.4"/><path d="M172 118 l12 0" stroke="#f4f1f5" stroke-width="1.6" marker-end="url(#how-arrow)"/><defs><marker id="how-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#f4f1f5"/></marker></defs></svg></div><h3 class="how__name">Analyse in the browser</h3><p>Band power for each EEG channel, and the change in reflection and transmission for each sensor.</p></li>
+          <li class="how__step"><div class="how__pic"><svg class="how__art" viewBox="0 0 240 150" role="img" aria-label="A brain coloured by one patient's results, with electrode sites on it."><g transform="translate(18 4) scale(0.78)"><path d="M30 110 C20 70 50 30 100 22 C112 20 124 19 132 20 C128 52 120 80 112 104 C90 104 60 112 30 110 Z" fill="#913f7c" stroke="#000" stroke-width="1.79" stroke-linejoin="round"/><path d="M132 20 C170 16 206 26 228 46 C236 54 242 64 245 74 C214 80 186 92 168 108 C150 104 128 104 112 104 C120 80 128 52 132 20 Z" fill="#dd8dc2" stroke="#000" stroke-width="1.79" stroke-linejoin="round"/><path d="M245 74 C254 96 254 112 246 124 C238 144 214 152 196 150 C190 136 178 120 168 108 C186 92 214 80 245 74 Z" fill="#b6599a" stroke="#000" stroke-width="1.79" stroke-linejoin="round"/><path d="M30 110 C60 112 90 104 112 104 C128 104 150 104 168 108 C178 120 190 136 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="#f7d3ea" stroke="#000" stroke-width="1.79" stroke-linejoin="round"/><path d="M30 110 C20 70 50 30 100 22 C150 12 200 20 228 46 C252 68 256 100 246 124 C238 144 214 152 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="none" stroke="#000" stroke-width="2.82" stroke-linejoin="round"/><ellipse cx="150" cy="132" rx="16" ry="7" fill="#f7d3ea" stroke="#000" stroke-width="1.54" transform="rotate(-12 150 132)"/></g><circle cx="70" cy="40" r="3.4" fill="#fff" stroke="#000" stroke-width="1"/><circle cx="118" cy="24" r="3.4" fill="#fff" stroke="#000" stroke-width="1"/><circle cx="162" cy="34" r="3.4" fill="#fff" stroke="#000" stroke-width="1"/><circle cx="196" cy="70" r="3.4" fill="#fff" stroke="#000" stroke-width="1"/><circle cx="110" cy="92" r="3.4" fill="#fff" stroke="#000" stroke-width="1"/></svg></div><h3 class="how__name">See it on the 3D brain</h3><p>Maps on the atlas, next to published group data. For research, not diagnosis.</p></li>
+        </ol>
+        <div class="how__actions">
+          <a class="button button--light" href="#brain3d" data-open="live">Open the live test</a>
+          <a class="button button--ghost" href="#brain3d" data-open="live demo">Try it with demo signals</a>
+        </div>
+        <p class="how__note">Connect the NV&nbsp;01 by USB in Chrome or Edge on a computer, or through a local acquisition app. Recorded EDF, CSV and Touchstone files work too.</p>
+      </div>
+    </section>
+
+    <section class="section brain-section" id="brain3d" aria-labelledby="brain-title">
+      <div class="wrap section__grid">
+        <h2 class="section__title" id="brain-title">The brain in 3D</h2>
+        <div class="section__body">
+          <p class="process__dek">An atlas workspace for both halves of Neuro-VISTA. EEG analysis maps published band power from people with and without Alzheimer’s disease onto the cortex. RF analysis cuts through the head to show how the disease changes the tissue properties that a 3.5&nbsp;GHz antenna array measures. The live test analyses one patient’s own EEG and S-parameters in the browser, for research.</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="atlas" data-atlas data-mode="atlas">
+          <header class="atlas__topbar">
+            <p class="atlas__brand">Neuro-VISTA atlas <span class="atlas__badge" data-badge>Published data</span></p>
+            <div class="atlas__pickers">
+              <p class="picker picker--note" data-for="atlas"><span class="picker__label">Atlas</span><span>22 cortical regions in five lobes</span></p>
+              <label class="picker" data-for="eeg"><span class="picker__label">Data</span>
+                <select data-pick="group">
+                  <option value="healthy">Healthy controls</option>
+                  <option value="ad" selected>Alzheimer’s disease</option>
+                  <option value="custom" disabled>Your recording</option>
+                </select>
+              </label>
+              <label class="picker" data-for="eeg"><span class="picker__label">Band</span>
+                <select data-pick="band">
+                  <option value="delta">Delta, 1–4 Hz</option>
+                  <option value="theta">Theta, 4–8 Hz</option>
+                  <option value="alpha" selected>Alpha, 8–13 Hz</option>
+                  <option value="beta">Beta, 13–30 Hz</option>
+                </select>
+              </label>
+              <label class="picker" data-for="em"><span class="picker__label">Stage</span>
+                <select data-pick="stage">
+                  <option value="normal">Normal</option>
+                  <option value="mild">Mild</option>
+                  <option value="moderate" selected>Moderate</option>
+                  <option value="severe">Severe</option>
+                </select>
+              </label>
+              <label class="picker" data-for="live"><span class="picker__label">Map</span>
+                <select data-pick="liveMap">
+                  <optgroup label="EEG">
+                    <option value="delta">Delta, 1–4 Hz</option>
+                    <option value="theta" selected>Theta, 4–8 Hz</option>
+                    <option value="alpha">Alpha, 8–13 Hz</option>
+                    <option value="beta">Beta, 13–30 Hz</option>
+                    <option value="tar">Theta/alpha ratio</option>
+                  </optgroup>
+                  <optgroup label="RF">
+                    <option value="rf_r">Resonance shift (RF)</option>
+                    <option value="rf_t">Transmission change (RF)</option>
+                  </optgroup>
+                </select>
+              </label>
+              <p class="picker picker--note" data-for="live"><span class="picker__label">Patient</span><span data-live-who>No signals yet</span></p>
+              <label class="picker" data-for="em"><span class="picker__label">Property</span>
+                <select data-pick="prop">
+                  <option value="eps_r">Permittivity εr</option>
+                  <option value="sigma" selected>Conductivity σ</option>
+                  <option value="tan_delta">Loss tangent tan δ</option>
+                </select>
+              </label>
+            </div>
+            <div class="atlas__bar-tools">
+              <button type="button" class="bar-tool" data-copy-link>Copy link</button>
+              <button type="button" class="bar-tool" data-snapshot>Save image</button>
+              <button type="button" class="bar-tool" data-fullscreen>Full screen</button>
+            </div>
+          </header>
+
+          <div class="atlas__panel" data-panel>
+            <div class="atlas__tabs" role="tablist" aria-label="Explore the atlas">
+              <button type="button" role="tab" class="atlas__tab" id="atlas-tab-atlas" data-tab="atlas" aria-controls="atlas-pane-atlas" aria-selected="true">Anatomy</button>
+              <button type="button" role="tab" class="atlas__tab" id="atlas-tab-eeg" data-tab="eeg" aria-controls="atlas-pane-eeg" aria-selected="false" tabindex="-1">EEG analysis</button>
+              <button type="button" role="tab" class="atlas__tab" id="atlas-tab-em" data-tab="em" aria-controls="atlas-pane-em" aria-selected="false" tabindex="-1">RF analysis</button>
+              <button type="button" role="tab" class="atlas__tab atlas__tab--live" id="atlas-tab-live" data-tab="live" aria-controls="atlas-pane-live" aria-selected="false" tabindex="-1">Live test</button>
+            </div>
+            <div class="atlas__pane" role="tabpanel" id="atlas-pane-atlas" aria-labelledby="atlas-tab-atlas" data-pane="atlas">
+              <p class="pane__nojs">The workspace needs JavaScript. The picture shows the atlas from the left: frontal lobe in blue, parietal in olive, temporal in pink, occipital in amber and the cerebellum in lavender.</p>
+            </div>
+            <div class="atlas__pane" role="tabpanel" id="atlas-pane-eeg" aria-labelledby="atlas-tab-eeg" data-pane="eeg" hidden></div>
+            <div class="atlas__pane" role="tabpanel" id="atlas-pane-em" aria-labelledby="atlas-tab-em" data-pane="em" hidden></div>
+            <div class="atlas__pane" role="tabpanel" id="atlas-pane-live" aria-labelledby="atlas-tab-live" data-pane="live" hidden></div>
+          </div>
+
+          <div class="atlas__stage" data-viewer>
+            <canvas class="atlas__canvas" data-canvas tabindex="0" aria-label="3D brain. Drag, or use the arrow keys, to turn it. Plus and minus zoom; 0 resets the view. Select a region, electrode or antenna to read about it."></canvas>
+            <img class="atlas__still" src="assets/img/brain-atlas-still.webp" width="1200" height="900" alt="The brain atlas seen from the left: frontal lobe in blue, parietal in olive, temporal in pink, occipital in amber and the cerebellum in lavender, with the main folds marked.">
+            <svg class="atlas__flat" data-flat viewBox="0 0 100 100" role="img" aria-label="Flat map of the EEG electrodes, seen from above with the nose at the top, coloured by the selected band."></svg>
+            <div class="atlas__labels" data-labels></div>
+            <div class="atlas__markers" data-markers></div>
+            <div class="stage__orient" data-orient aria-hidden="true"><span data-o="top"></span><span data-o="right"></span><span data-o="bottom"></span><span data-o="left"></span></div>
+            <div class="stage__caption" data-caption aria-hidden="true"></div>
+            <p class="stage__hint" data-hint>Drag to turn · Ctrl + scroll to zoom · Click to inspect</p>
+            <div class="stage__gizmo" data-gizmo role="group" aria-label="Turn to a standard view"></div>
+            <div class="stage__key atlas__legend">
+              <p class="atlas__legend-title" data-legend-title>Lobes and regions</p>
+              <ul class="atlas__legend-key" data-legend-key>
+                <li><span style="--c:#8ea7dc"></span>Frontal</li>
+                <li><span style="--c:#c4cc6a"></span>Parietal</li>
+                <li><span style="--c:#d08ab8"></span>Temporal</li>
+                <li><span style="--c:#e0a66c"></span>Occipital</li>
+                <li><span style="--c:#74b9a8"></span>Cingulate</li>
+                <li><span style="--c:#a49bc4"></span>Cerebellum</li>
+              </ul>
+              <div class="atlas__legend-ramp" hidden>
+                <div class="atlas__legend-bar" data-legend-bar></div>
+                <p class="atlas__legend-scale"><span data-legend-min></span><span data-legend-max></span></p>
+                <ul class="atlas__legend-ticks" data-legend-ticks></ul>
+              </div>
+            </div>
+            <div class="stage__scale" data-scale aria-hidden="true"><span class="stage__scale-bar" data-scale-bar></span><span data-scale-label>20 mm</span></div>
+            <div class="stage__chip" data-chip aria-hidden="true" hidden></div>
+            <div class="stage__dock" data-dock>
+              <div class="dock__tools" role="toolbar" aria-label="3D view tools">
+                <button type="button" class="dock__tool dock__tool--menu" data-tool="section" aria-expanded="false" aria-controls="atlas-pop-section">Section</button>
+                <button type="button" class="dock__tool dock__tool--menu" data-tool="display" aria-expanded="false" aria-controls="atlas-pop-display">Display</button>
+                <button type="button" class="dock__tool dock__tool--icon" data-zoom-out aria-label="Zoom out">−</button>
+                <button type="button" class="dock__tool dock__tool--icon" data-zoom-in aria-label="Zoom in">+</button>
+              </div>
+              <div class="section-bar" data-section-bar hidden>
+                <span class="section-bar__name" data-cut-name>Sagittal</span>
+                <input type="range" class="section-bar__range" data-cut-range min="-80" max="80" step="1" value="0" aria-label="Cut position in millimetres">
+                <label class="section-bar__mm"><input type="number" data-cut-mm min="-80" max="80" step="1" value="0" aria-label="Exact cut position in millimetres"><span>mm</span></label>
+                <button type="button" class="section-bar__btn" data-cut-reverse aria-pressed="false">Reverse side</button>
+                <button type="button" class="section-bar__btn section-bar__close" data-cut-close aria-label="Close the section and show the whole brain">×</button>
+              </div>
+              <div class="dock__pop" id="atlas-pop-section" data-pop="section" hidden>
+                <fieldset class="pop__group">
+                  <legend>Cutting plane</legend>
+                  <label class="pop__choice"><input type="radio" name="atlas-cut" value="off" checked><span>Whole brain</span></label>
+                  <label class="pop__choice"><input type="radio" name="atlas-cut" value="sagittal"><span>Sagittal <small>left–right</small></span></label>
+                  <label class="pop__choice"><input type="radio" name="atlas-cut" value="coronal"><span>Coronal <small>front–back</small></span></label>
+                  <label class="pop__choice"><input type="radio" name="atlas-cut" value="axial"><span>Axial <small>top–bottom</small></span></label>
+                </fieldset>
+                <p class="pop__note">The cut face shows the tissue inside: the cortex and white matter, and in RF analysis the skin, skull and CSF around them.</p>
+              </div>
+              <div class="dock__pop" id="atlas-pop-display" data-pop="display" hidden>
+                <fieldset class="pop__group pop__seg">
+                  <legend>Hemisphere</legend>
+                  <label><input type="radio" name="atlas-hemi" value="both" checked><span>Both</span></label>
+                  <label><input type="radio" name="atlas-hemi" value="left"><span>Left</span></label>
+                  <label><input type="radio" name="atlas-hemi" value="right"><span>Right</span></label>
+                </fieldset>
+                <label class="pop__range"><span>Cortex opacity <output data-opacity-out>100%</output></span><input type="range" data-opacity min="15" max="100" step="5" value="100"></label>
+                <label class="pop__check"><input type="checkbox" data-names checked> Names on the brain</label>
+                <label class="pop__check" data-for="atlas eeg live"><input type="checkbox" data-show-electrodes checked> EEG electrodes</label>
+                <label class="pop__check" data-for="em live"><input type="checkbox" data-show-antennas checked> Antennas</label>
+                <label class="pop__check" data-for="em"><input type="checkbox" data-head checked> Head layers on cuts</label>
+                <label class="pop__check"><input type="checkbox" data-turn checked> Turn slowly when idle</label>
+                <div class="pop__buttons">
+                  <button type="button" class="pop__button" data-refold>Replay folding</button>
+                  <button type="button" class="pop__button" data-reset>Reset view</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="atlas__statusbar">
+            <span class="atlas__colophon">Neuro-VISTA atlas · Not clinical data</span>
+            <span class="atlas__status" data-status role="status"></span>
+            <span class="atlas__count" data-count></span>
+          </footer>
+        </div>
+      </div>
+
+      <div class="wrap section__grid atlas__data">
+        <h3 class="atlas__data-title" id="brain-data">The data behind the map</h3>
+        <div class="section__body">
+          <ul class="atlas__how">
+            <li><strong>EEG.</strong> Group means of relative band power from a public dataset of resting, eyes-closed EEG: 29 healthy older adults and 36 people with Alzheimer’s disease (mean MMSE 17.75), 19 channels in the 10–20 layout. In Alzheimer’s disease delta and theta rise and alpha falls; the largest differences are over the back and sides of the head. Between electrodes the map is blended with Gaussian weights over the cortex; the five Neuro-VISTA channels outside that layout (Fpz, FCz, CPz, POz, Oz) have no value.</li>
+            <li><strong>RF.</strong> Tissue properties at 3.5&nbsp;GHz from the team’s CST head model: healthy values for skin, skull, CSF, grey and white matter from the IT’IS database, with the stage changes of Shehab et al. applied. Grey matter changes lobe by lobe in the order Alzheimer’s disease spreads: hippocampus, temporal and parietal lobes at the mild stage, then frontal, then occipital. White matter and CSF change across the whole head. In a cut, skin, skull and CSF are drawn as smooth shells 14, 8.5 and 3&nbsp;mm outside the brain, and white matter begins 2.5&nbsp;mm under the surface; these thicknesses are schematic, not measured.</li>
+            <li><strong>Live test.</strong> For research, not diagnosis. A patient’s EEG (from the NV&nbsp;01, a local app, or an EDF, CSV or JSON file) becomes relative band power per channel: Welch spectra of the last 8&nbsp;s in 2&nbsp;s Hann segments, each band as a share of 1–45&nbsp;Hz power, the measure of the published data it is compared with. S-parameters (live, or Touchstone files) give each antenna’s reflection and resonance and each path’s transmission; the maps show how these changed since a baseline, spread over the cortex near each antenna or path, and are not calibrated to tissue properties. Nothing leaves the browser.</li>
+            <li><strong>Atlas.</strong> The lobes, gyri and main sulci follow standard anatomy, but this surface was built for the site; it is not a scan of a real brain. The cortex under each electrode comes from the model and broadly agrees with published cranio-cerebral correlations.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section research" id="research" aria-labelledby="research-title">
+      <div class="wrap section__grid">
+        <h2 class="section__title" id="research-title">About the research</h2>
+        <div class="section__body">
+          <div class="research__text">
+            <p>Neuro-VISTA’s research focuses on an integrated wearable sensing device that accommodates EEG electrodes and electromagnetic sensing components for brain signal acquisition.</p>
+            <p>Initially, a modular head-mounted architecture distributes multiple sensing units and electronic enclosures across the scalp, supported by a lightweight <abbr title="acrylonitrile butadiene styrene">ABS</abbr>-based structure. Also, a portable platform is being developed for a quick brain assessment from complementary electrophysiological and electromagnetic measurements. It integrates a 24-channel EEG system with an eight-antenna microwave array operating at 3.5&nbsp;GHz.</p>
+            <p>EEG recordings are analyzed for disease-associated patterns, while the RF subsystem measures multi-antenna scattering parameters to study tissue dielectric values. CST full-wave simulations of anatomical head models support the RF forward model and field analysis; phantom measurements and inverse-scattering reconstruction are planned validation steps.</p>
+            <p>The design explores anatomical adaptability, component integration, wiring management, and ergonomic considerations while establishing a cohesive visual language for a next-generation medical sensing device.</p>
+          </div>
+
+          <div class="specs" aria-labelledby="specs-title">
+            <h3 class="specs__title" id="specs-title">Prototype at a glance</h3>
+            <dl class="specs__list">
+              <div class="specs__item">
+                <dt>EEG</dt>
+                <dd>24 channels</dd>
+              </div>
+              <div class="specs__item">
+                <dt>Microwave array</dt>
+                <dd>Eight high-gain microstrip patch antennas with <abbr title="artificial magnetic conductor">AMC</abbr></dd>
+              </div>
+              <div class="specs__item">
+                <dt>Operating frequency</dt>
+                <dd>3.5&nbsp;GHz</dd>
+              </div>
+              <div class="specs__item">
+                <dt>Structure</dt>
+                <dd>Modular head-mounted architecture on a lightweight ABS-based structure</dd>
+              </div>
+              <div class="specs__item">
+                <dt>Simulation</dt>
+                <dd>CST full-wave simulations of anatomical head models</dd>
+              </div>
+              <div class="specs__item">
+                <dt>Planned validation</dt>
+                <dd>Phantom measurements and inverse-scattering reconstruction</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="process" aria-labelledby="process-title">
+      <div class="wrap section__grid">
+        <h2 class="section__title" id="process-title">The journey</h2>
+        <div class="section__body">
+          <p class="process__dek">From the first sketches to the NV&nbsp;01 headset: design, simulation, hardware and data, in brief.</p>
+        </div>
+      </div>
+
+      <div class="wrap process" data-process>
+        <div class="process__chapters" aria-hidden="true">
+          <span style="grid-column: 1 / span 4">Design</span>
+          <span style="grid-column: 5 / span 5">Simulation</span>
+          <span style="grid-column: 10 / span 3">Hardware</span>
+          <span style="grid-column: 13 / span 2">Data and prototype</span>
+        </div>
+        <div class="process__railwrap" data-railwrap>
+        <ol class="process__rail" data-rail>
+          <li><a class="process__tab" href="#step-sketch" data-step-tab><span class="process__num">1</span><span class="process__label">Sketch</span></a></li>
+          <li><a class="process__tab" href="#step-mockup" data-step-tab><span class="process__num">2</span><span class="process__label">Mock-up</span></a></li>
+          <li><a class="process__tab" href="#step-cad" data-step-tab><span class="process__num">3</span><span class="process__label">CAD</span></a></li>
+          <li><a class="process__tab" href="#step-print" data-step-tab><span class="process__num">4</span><span class="process__label">Print &amp; fit</span></a></li>
+          <li><a class="process__tab" href="#step-disease" data-step-tab><span class="process__num">5</span><span class="process__label">Disease</span></a></li>
+          <li><a class="process__tab" href="#step-head" data-step-tab><span class="process__num">6</span><span class="process__label">Head model</span></a></li>
+          <li><a class="process__tab" href="#step-solver" data-step-tab><span class="process__num">7</span><span class="process__label">Solver</span></a></li>
+          <li><a class="process__tab" href="#step-inversion" data-step-tab><span class="process__num">8</span><span class="process__label">Inversion</span></a></li>
+          <li><a class="process__tab" href="#step-maps" data-step-tab><span class="process__num">9</span><span class="process__label">Field maps</span></a></li>
+          <li><a class="process__tab" href="#step-sensors" data-step-tab><span class="process__num">10</span><span class="process__label">EM sensors</span></a></li>
+          <li><a class="process__tab" href="#step-vna" data-step-tab><span class="process__num">11</span><span class="process__label">Mini VNA</span></a></li>
+          <li><a class="process__tab" href="#step-eeg-circuit" data-step-tab><span class="process__num">12</span><span class="process__label">EEG circuit</span></a></li>
+          <li><a class="process__tab" href="#step-data" data-step-tab><span class="process__num">13</span><span class="process__label">Data</span></a></li>
+          <li><a class="process__tab" href="#step-prototype" data-step-tab><span class="process__num">14</span><span class="process__label">NV&nbsp;01</span></a></li>
+        </ol>
+        </div>
+
+        <div class="process__nav">
+          <button type="button" class="button button--small" data-step-prev>Previous</button>
+          <p class="process__status" data-step-status aria-live="polite">Design, step 1 of 14</p>
+          <button type="button" class="button button--small button--primary" data-step-next>Next step</button>
+        </div>
+
+        <div class="process__panels">
+
+          <article class="step" id="step-sketch" data-step-panel data-chapter="Design" aria-labelledby="step-sketch-title">
+            <header class="step__head">
+              <p class="step__count">Design</p>
+              <h3 class="step__title" id="step-sketch-title">Sketch the idea</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: a head in profile with a frame over it, electrodes and sensors marked along it, and a pencil."><rect class="art__bg" width="640" height="400" rx="14" fill="#eef2f9"/><g stroke="#b5c6e5" stroke-width="1.2" stroke-dasharray="5 6" fill="none"><line x1="120" y1="200" x2="520" y2="200"/><line x1="300" y1="40" x2="300" y2="370"/><ellipse cx="300" cy="200" rx="150" ry="134"/></g><g transform="translate(186 62) scale(1.0)"><path d="M205 290 C202 255 214 230 226 206 C248 160 246 78 180 40 C130 12 64 24 46 82 C40 102 43 118 38 132 L20 166 C18 171 22 174 30 175 L36 176 C34 184 38 189 33 196 C38 200 37 206 41 212 C44 230 60 242 84 240 C104 238 114 254 116 290" fill="#fff" stroke="#2d2a2e" stroke-width="2.40" stroke-linejoin="round" stroke-linecap="round"/><path d="M150 150 c10 -6 22 4 18 18 c-3 10 -14 12 -18 6" fill="none" stroke="#2d2a2e" stroke-width="1.80" stroke-linecap="round"/></g><path d="M168 200 A132 118 0 0 1 432 200" fill="none" stroke="#4d5f8f" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="176.0" cy="159.6" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="211.7" cy="112.3" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="268.1" cy="85.5" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="331.9" cy="85.5" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="388.3" cy="112.3" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="424.0" cy="159.6" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><rect x="195.1" y="82.6" width="30" height="30" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6" transform="rotate(-38 210.1 97.6)"/><rect x="285.0" y="55.0" width="30" height="30" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6" transform="rotate(0 300.0 70.0)"/><rect x="374.9" y="82.6" width="30" height="30" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6" transform="rotate(38 389.9 97.6)"/><g transform="translate(470 286) rotate(-38)"><rect x="0" y="0" width="120" height="18" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><path d="M0 0 L-22 9 L0 18 Z" fill="#fff" stroke="#2d2a2e" stroke-width="1.8" stroke-linejoin="round"/><path d="M-22 9 L-14 6 L-14 12 Z" fill="#2d2a2e"/><line x1="100" y1="0" x2="100" y2="18" stroke="#2d2a2e" stroke-width="1.8"/></g><text class="art__t" x="78" y="56" text-anchor="start">Electrodes</text><circle cx="64" cy="51" r="6" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.4"/><text class="art__t" x="78" y="82" text-anchor="start">Sensors</text><rect x="58" y="71" width="12" height="12" rx="2" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.4"/></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>The headset began on paper: where the EEG electrodes and the microwave sensors should sit around the head, and a light frame to carry them.</p>
+                <dl class="step__facts">
+                  <div><dt>Outcome</dt><dd>The headset concept</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-mockup" data-step-panel data-chapter="Design" aria-labelledby="step-mockup-title">
+            <header class="step__head">
+              <p class="step__count">Design</p>
+              <h3 class="step__title" id="step-mockup-title">Detail it and mock it up</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: paper panels laid on a skull model, a ruler below and a magnified electrode holder."><rect class="art__bg" width="640" height="400" rx="14" fill="#eef2f9"/><path d="M150 250 C120 180 150 92 250 72 C350 54 430 110 436 186 C440 226 424 250 404 262 L400 300 L300 306 C296 286 278 280 262 286 L230 296 C200 300 176 290 168 270 Z" fill="#fff" stroke="#2d2a2e" stroke-width="2.4" stroke-linejoin="round"/><circle cx="226" cy="214" r="22" fill="none" stroke="#2d2a2e" stroke-width="2"/><path d="M190 262 l10 -14 l10 14" fill="none" stroke="#2d2a2e" stroke-width="2" stroke-linejoin="round"/><rect x="186" y="76" width="56" height="40" rx="3" fill="#d5de90" fill-opacity=".9" stroke="#2d2a2e" stroke-width="1.8" transform="rotate(-18 214 96)"/><rect x="264" y="60" width="56" height="40" rx="3" fill="#d5de90" fill-opacity=".9" stroke="#2d2a2e" stroke-width="1.8" transform="rotate(2 292 80)"/><rect x="340" y="84" width="56" height="40" rx="3" fill="#d5de90" fill-opacity=".9" stroke="#2d2a2e" stroke-width="1.8" transform="rotate(22 368 104)"/><rect x="376" y="148" width="56" height="40" rx="3" fill="#d5de90" fill-opacity=".9" stroke="#2d2a2e" stroke-width="1.8" transform="rotate(64 404 168)"/><rect x="150" y="332" width="300" height="26" rx="3" fill="#fff" stroke="#2d2a2e" stroke-width="1.8"/><line x1="150" y1="332" x2="150" y2="344" stroke="#2d2a2e" stroke-width="1.2"/><line x1="160" y1="332" x2="160" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="170" y1="332" x2="170" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="180" y1="332" x2="180" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="190" y1="332" x2="190" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="200" y1="332" x2="200" y2="344" stroke="#2d2a2e" stroke-width="1.2"/><line x1="210" y1="332" x2="210" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="220" y1="332" x2="220" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="230" y1="332" x2="230" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="240" y1="332" x2="240" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="250" y1="332" x2="250" y2="344" stroke="#2d2a2e" stroke-width="1.2"/><line x1="260" y1="332" x2="260" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="270" y1="332" x2="270" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="280" y1="332" x2="280" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="290" y1="332" x2="290" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="300" y1="332" x2="300" y2="344" stroke="#2d2a2e" stroke-width="1.2"/><line x1="310" y1="332" x2="310" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="320" y1="332" x2="320" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="330" y1="332" x2="330" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="340" y1="332" x2="340" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="350" y1="332" x2="350" y2="344" stroke="#2d2a2e" stroke-width="1.2"/><line x1="360" y1="332" x2="360" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="370" y1="332" x2="370" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="380" y1="332" x2="380" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="390" y1="332" x2="390" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="400" y1="332" x2="400" y2="344" stroke="#2d2a2e" stroke-width="1.2"/><line x1="410" y1="332" x2="410" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="420" y1="332" x2="420" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="430" y1="332" x2="430" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="440" y1="332" x2="440" y2="338" stroke="#2d2a2e" stroke-width="1.2"/><line x1="450" y1="332" x2="450" y2="344" stroke="#2d2a2e" stroke-width="1.2"/><circle cx="530" cy="150" r="64" fill="#fff" stroke="#2d2a2e" stroke-width="2.4"/><line x1="483" y1="196" x2="436" y2="246" stroke="#2d2a2e" stroke-width="5" stroke-linecap="round"/><rect x="508" y="126" width="44" height="34" rx="8" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.8"/><rect x="518" y="160" width="24" height="16" rx="3" fill="#fff" stroke="#2d2a2e" stroke-width="1.8"/><text class="art__t" x="530" y="248" text-anchor="middle">Electrode holder</text><text class="art__t" x="300" y="386" text-anchor="middle">Size and comfort, checked on a model</text></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>The parts that touch the head were worked out in more detail, and a quick mock-up on a skull model checked the layout, size and comfort before any CAD.</p>
+                <dl class="step__facts">
+                  <div><dt>Outcome</dt><dd>A layout checked on a model</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-cad" data-step-panel data-chapter="Design" aria-labelledby="step-cad-title">
+            <header class="step__head">
+              <p class="step__count">Design</p>
+              <h3 class="step__title" id="step-cad-title">Model the shell in CAD</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: a wireframe shell with electrode sites marked on the 10–20 layout and a pointer, as in CAD."><rect class="art__bg" width="640" height="400" rx="14" fill="#eef2f9"/><defs><marker id="art-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#2d2a2e"/></marker></defs><path d="M450.0 260.0 L449.4 246.9 L447.7 234.0 L444.9 221.2 L441.0 208.7 L435.9 196.6 L429.9 185.0 L422.9 174.0 L414.9 163.6 L406.1 153.9 L396.4 145.1 L386.0 137.1 L375.0 130.1 L363.4 124.1 L351.3 119.0 L338.8 115.1 L326.0 112.3 L313.1 110.6 L300.0 110.0 L300.0 110.0 L286.9 110.6 L274.0 112.3 L261.2 115.1 L248.7 119.0 L236.6 124.1 L225.0 130.1 L214.0 137.1 L203.6 145.1 L193.9 153.9 L185.1 163.6 L177.1 174.0 L170.1 185.0 L164.1 196.6 L159.0 208.7 L155.1 221.2 L152.3 234.0 L150.6 246.9 L150.0 260.0 Z" fill="#fff" stroke="none"/><path d="M300.0 110.0 L313.1 110.6 L326.0 112.3 L338.8 115.1 L351.3 119.0 L363.4 124.1 L375.0 130.1 L386.0 137.1 L396.4 145.1 L406.1 153.9 L414.9 163.6 L422.9 174.0 L429.9 185.0 L435.9 196.6 L441.0 208.7 L444.9 221.2 L447.7 234.0 L449.4 246.9 L450.0 260.0" fill="none" stroke="#4d5f8f" stroke-width="1.2" stroke-opacity=".55"/><path d="M300.0 110.0 L311.3 111.5 L322.6 114.2 L333.6 118.0 L344.4 122.8 L354.9 128.7 L365.0 135.6 L374.5 143.4 L383.5 152.2 L391.9 161.7 L399.5 172.0 L406.4 183.0 L412.5 194.5 L417.7 206.6 L422.1 219.0 L425.5 231.8 L427.9 244.8 L429.4 257.9 L429.9 271.0" fill="none" stroke="#4d5f8f" stroke-width="1.2" stroke-opacity=".55"/><path d="M300.0 110.0 L306.5 112.2 L313.0 115.6 L319.4 120.0 L325.7 125.6 L331.7 132.1 L337.5 139.6 L343.0 148.1 L348.2 157.3 L353.0 167.4 L357.5 178.2 L361.4 189.6 L365.0 201.5 L368.0 213.9 L370.5 226.6 L372.4 239.6 L373.9 252.7 L374.7 265.9 L375.0 279.1" fill="none" stroke="#4d5f8f" stroke-width="1.2" stroke-opacity=".55"/><path d="M300.0 110.0 L300.0 112.5 L300.0 116.1 L300.0 120.8 L300.0 126.6 L300.0 133.4 L300.0 141.1 L300.0 149.7 L300.0 159.2 L300.0 169.5 L300.0 180.4 L300.0 192.0 L300.0 204.1 L300.0 216.5 L300.0 229.4 L300.0 242.4 L300.0 255.6 L300.0 268.8 L300.0 282.0" fill="none" stroke="#4d5f8f" stroke-width="1.2" stroke-opacity=".55"/><path d="M300.0 110.0 L293.5 112.2 L287.0 115.6 L280.6 120.0 L274.3 125.6 L268.3 132.1 L262.5 139.6 L257.0 148.1 L251.8 157.3 L247.0 167.4 L242.5 178.2 L238.6 189.6 L235.0 201.5 L232.0 213.9 L229.5 226.6 L227.6 239.6 L226.1 252.7 L225.3 265.9 L225.0 279.1" fill="none" stroke="#4d5f8f" stroke-width="1.2" stroke-opacity=".55"/><path d="M300.0 110.0 L288.7 111.5 L277.4 114.2 L266.4 118.0 L255.6 122.8 L245.1 128.7 L235.0 135.6 L225.5 143.4 L216.5 152.2 L208.1 161.7 L200.5 172.0 L193.6 183.0 L187.5 194.5 L182.3 206.6 L177.9 219.0 L174.5 231.8 L172.1 244.8 L170.6 257.9 L170.1 271.0" fill="none" stroke="#4d5f8f" stroke-width="1.2" stroke-opacity=".55"/><path d="M300.0 110.0 L286.9 110.6 L274.0 112.3 L261.2 115.1 L248.7 119.0 L236.6 124.1 L225.0 130.1 L214.0 137.1 L203.6 145.1 L193.9 153.9 L185.1 163.6 L177.1 174.0 L170.1 185.0 L164.1 196.6 L159.0 208.7 L155.1 221.2 L152.3 234.0 L150.6 246.9 L150.0 260.0" fill="none" stroke="#4d5f8f" stroke-width="1.2" stroke-opacity=".55"/><path d="M375.0 130.1 L374.6 131.2 L373.4 132.4 L371.3 133.5 L368.5 134.6 L365.0 135.6 L360.7 136.6 L355.7 137.5 L350.2 138.3 L344.1 139.0 L337.5 139.6 L330.5 140.1 L323.2 140.6 L315.6 140.9 L307.8 141.0 L300.0 141.1 L292.2 141.0 L284.4 140.9 L276.8 140.6 L269.5 140.1 L262.5 139.6 L255.9 139.0 L249.8 138.3 L244.3 137.5 L239.3 136.6 L235.0 135.6 L231.5 134.6 L228.7 133.5 L226.6 132.4 L225.4 131.2 L225.0 130.1" fill="none" stroke="#4d5f8f" stroke-width="1.2" stroke-opacity=".55"/><path d="M414.9 163.6 L414.3 165.3 L412.4 167.1 L409.3 168.8 L405.0 170.4 L399.5 172.0 L393.0 173.5 L385.4 174.9 L376.9 176.1 L367.5 177.2 L357.5 178.2 L346.7 179.0 L335.5 179.6 L323.9 180.1 L312.0 180.3 L300.0 180.4 L288.0 180.3 L276.1 180.1 L264.5 179.6 L253.3 179.0 L242.5 178.2 L232.5 177.2 L223.1 176.1 L214.6 174.9 L207.0 173.5 L200.5 172.0 L195.0 170.4 L190.7 168.8 L187.6 167.1 L185.7 165.3 L185.1 163.6" fill="none" stroke="#4d5f8f" stroke-width="1.2" stroke-opacity=".55"/><path d="M441.0 208.7 L440.2 210.9 L437.9 213.0 L434.1 215.1 L428.8 217.1 L422.1 219.0 L414.0 220.8 L404.7 222.5 L394.3 224.1 L382.9 225.4 L370.5 226.6 L357.3 227.6 L343.6 228.4 L329.3 228.9 L314.7 229.3 L300.0 229.4 L285.3 229.3 L270.7 228.9 L256.4 228.4 L242.7 227.6 L229.5 226.6 L217.1 225.4 L205.7 224.1 L195.3 222.5 L186.0 220.8 L177.9 219.0 L171.2 217.1 L165.9 215.1 L162.1 213.0 L159.8 210.9 L159.0 208.7" fill="none" stroke="#4d5f8f" stroke-width="1.2" stroke-opacity=".55"/><path d="M450.0 260.0 L449.4 246.9 L447.7 234.0 L444.9 221.2 L441.0 208.7 L435.9 196.6 L429.9 185.0 L422.9 174.0 L414.9 163.6 L406.1 153.9 L396.4 145.1 L386.0 137.1 L375.0 130.1 L363.4 124.1 L351.3 119.0 L338.8 115.1 L326.0 112.3 L313.1 110.6 L300.0 110.0 L300.0 110.0 L286.9 110.6 L274.0 112.3 L261.2 115.1 L248.7 119.0 L236.6 124.1 L225.0 130.1 L214.0 137.1 L203.6 145.1 L193.9 153.9 L185.1 163.6 L177.1 174.0 L170.1 185.0 L164.1 196.6 L159.0 208.7 L155.1 221.2 L152.3 234.0 L150.6 246.9 L150.0 260.0" fill="none" stroke="#2d2a2e" stroke-width="2.4"/><path d="M450.0 260.0 L449.6 261.5 L448.5 263.1 L446.7 264.6 L444.2 266.1 L441.0 267.5 L437.0 268.9 L432.4 270.3 L427.2 271.7 L421.4 272.9 L414.9 274.1 L407.9 275.3 L400.4 276.3 L392.3 277.3 L383.9 278.2 L375.0 279.1 L365.8 279.8 L356.2 280.4 L346.4 280.9 L336.3 281.3 L326.0 281.7 L315.7 281.9 L305.2 282.0 L294.8 282.0 L284.3 281.9 L274.0 281.7 L263.7 281.3 L253.6 280.9 L243.8 280.4 L234.2 279.8 L225.0 279.1 L216.1 278.2 L207.7 277.3 L199.6 276.3 L192.1 275.3 L185.1 274.1 L178.6 272.9 L172.8 271.7 L167.6 270.3 L163.0 268.9 L159.0 267.5 L155.8 266.1 L153.3 264.6 L151.5 263.1 L150.4 261.5 L150.0 260.0" fill="none" stroke="#2d2a2e" stroke-width="2"/><circle cx="438.8" cy="241.4" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="384.7" cy="251.7" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="300.0" cy="255.6" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="215.3" cy="251.7" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="161.2" cy="241.4" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="381.3" cy="175.5" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="300.0" cy="169.5" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="218.7" cy="175.5" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><circle cx="300.0" cy="120.8" r="7" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.6"/><path d="M500 120 L500 168 L512 156 L522 178 L530 174 L520 152 L536 152 Z" fill="#fff" stroke="#2d2a2e" stroke-width="1.8" stroke-linejoin="round"/><path d="M156 312 L444 312" stroke="#2d2a2e" stroke-width="1.4" marker-start="url(#art-arrow)" marker-end="url(#art-arrow)"/><line x1="150" y1="300" x2="150" y2="324" stroke="#2d2a2e" stroke-width="1.2"/><line x1="450" y1="300" x2="450" y2="324" stroke="#2d2a2e" stroke-width="1.2"/><text class="art__t" x="300" y="346" text-anchor="middle">Electrode sites on the 10–20 layout</text></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>The shell was modelled in CAD. The electrode positions follow the international 10–20 system, so each electrode lands on a standard EEG site.</p>
+                <dl class="step__facts">
+                  <div><dt>Electrode layout</dt><dd>International 10–20 system</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-print" data-step-panel data-chapter="Design" aria-labelledby="step-print-title">
+            <header class="step__head">
+              <p class="step__count">Design</p>
+              <h3 class="step__title" id="step-print-title">Print it and fit it</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: a print head building a dome shell layer by layer, and a tick for the fit check."><rect class="art__bg" width="640" height="400" rx="14" fill="#eef2f9"/><line x1="120" y1="64" x2="520" y2="64" stroke="#2d2a2e" stroke-width="3"/><rect x="308" y="44" width="70" height="44" rx="6" fill="#d5de90" stroke="#2d2a2e" stroke-width="2"/><path d="M330 88 L356 88 L346 112 L340 112 Z" fill="#2d2a2e"/><path d="M343 112 L343 128" stroke="#8a3b76" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 5"/><line x1="150.0" y1="300" x2="450.0" y2="300" stroke="#2d2a2e" stroke-width="5" stroke-linecap="round"/><line x1="150.4" y1="288" x2="449.6" y2="288" stroke="#4d5f8f" stroke-width="5" stroke-linecap="round"/><line x1="151.5" y1="276" x2="448.5" y2="276" stroke="#2d2a2e" stroke-width="5" stroke-linecap="round"/><line x1="153.5" y1="264" x2="446.5" y2="264" stroke="#4d5f8f" stroke-width="5" stroke-linecap="round"/><line x1="156.3" y1="252" x2="443.7" y2="252" stroke="#2d2a2e" stroke-width="5" stroke-linecap="round"/><line x1="159.9" y1="240" x2="440.1" y2="240" stroke="#4d5f8f" stroke-width="5" stroke-linecap="round"/><line x1="164.5" y1="228" x2="435.5" y2="228" stroke="#2d2a2e" stroke-width="5" stroke-linecap="round"/><line x1="170.1" y1="216" x2="429.9" y2="216" stroke="#4d5f8f" stroke-width="5" stroke-linecap="round"/><line x1="176.9" y1="204" x2="423.1" y2="204" stroke="#2d2a2e" stroke-width="5" stroke-linecap="round"/><line x1="185.1" y1="192" x2="414.9" y2="192" stroke="#4d5f8f" stroke-width="5" stroke-linecap="round"/><line x1="195.0" y1="180" x2="405.0" y2="180" stroke="#2d2a2e" stroke-width="5" stroke-linecap="round"/><line x1="207.2" y1="168" x2="392.8" y2="168" stroke="#4d5f8f" stroke-width="5" stroke-linecap="round"/><line x1="222.7" y1="156" x2="377.3" y2="156" stroke="#2d2a2e" stroke-width="5" stroke-linecap="round"/><line x1="244.3" y1="144" x2="355.7" y2="144" stroke="#4d5f8f" stroke-width="5" stroke-linecap="round"/><rect x="110" y="312" width="380" height="16" rx="4" fill="#fff" stroke="#2d2a2e" stroke-width="2"/><circle cx="540" cy="250" r="34" fill="#fff" stroke="#2d2a2e" stroke-width="2"/><path d="M524 251 L536 263 L558 239" fill="none" stroke="#5c6820" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text class="art__t" x="540" y="306" text-anchor="middle">Fit checked</text><text class="art__t" x="300" y="364" text-anchor="middle">Printed layer by layer</text></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>The shell was 3D printed and tried on, to check the fit and where the electrodes and sensors fall.</p>
+                <dl class="step__facts">
+                  <div><dt>Made by</dt><dd>3D printing</dd></div>
+                  <div><dt>Checked</dt><dd>Fit on a wearer</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-disease" data-step-panel data-chapter="Simulation" aria-labelledby="step-disease-title">
+            <header class="step__head">
+              <p class="step__count">Simulation</p>
+              <h3 class="step__title" id="step-disease-title">Model how the disease changes tissue</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: four brains from normal to severe, with the changed tissue spreading from the hippocampus to the temporal, parietal, frontal and occipital lobes."><rect class="art__bg" width="640" height="400" rx="14" fill="#f5f7e3"/><defs><marker id="art-arrow2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2d2a2e"/></marker></defs><g transform="translate(26 120) scale(0.56)"><path d="M30 110 C20 70 50 30 100 22 C112 20 124 19 132 20 C128 52 120 80 112 104 C90 104 60 112 30 110 Z" fill="#fff" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M132 20 C170 16 206 26 228 46 C236 54 242 64 245 74 C214 80 186 92 168 108 C150 104 128 104 112 104 C120 80 128 52 132 20 Z" fill="#fff" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M245 74 C254 96 254 112 246 124 C238 144 214 152 196 150 C190 136 178 120 168 108 C186 92 214 80 245 74 Z" fill="#fff" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M30 110 C60 112 90 104 112 104 C128 104 150 104 168 108 C178 120 190 136 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="#fff" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M30 110 C20 70 50 30 100 22 C150 12 200 20 228 46 C252 68 256 100 246 124 C238 144 214 152 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="none" stroke="#2d2a2e" stroke-width="3.93" stroke-linejoin="round"/><ellipse cx="150" cy="132" rx="16" ry="7" fill="#fff" stroke="#2d2a2e" stroke-width="2.14" transform="rotate(-12 150 132)"/></g><text class="art__t art__t--strong" x="98" y="244" text-anchor="middle">Normal</text><g transform="translate(178 120) scale(0.56)"><path d="M30 110 C20 70 50 30 100 22 C112 20 124 19 132 20 C128 52 120 80 112 104 C90 104 60 112 30 110 Z" fill="#fff" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M132 20 C170 16 206 26 228 46 C236 54 242 64 245 74 C214 80 186 92 168 108 C150 104 128 104 112 104 C120 80 128 52 132 20 Z" fill="#d5de90" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M245 74 C254 96 254 112 246 124 C238 144 214 152 196 150 C190 136 178 120 168 108 C186 92 214 80 245 74 Z" fill="#fff" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M30 110 C60 112 90 104 112 104 C128 104 150 104 168 108 C178 120 190 136 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="#d5de90" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M30 110 C20 70 50 30 100 22 C150 12 200 20 228 46 C252 68 256 100 246 124 C238 144 214 152 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="none" stroke="#2d2a2e" stroke-width="3.93" stroke-linejoin="round"/><ellipse cx="150" cy="132" rx="16" ry="7" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="2.14" transform="rotate(-12 150 132)"/></g><text class="art__t art__t--strong" x="250" y="244" text-anchor="middle">Mild</text><g transform="translate(330 120) scale(0.56)"><path d="M30 110 C20 70 50 30 100 22 C112 20 124 19 132 20 C128 52 120 80 112 104 C90 104 60 112 30 110 Z" fill="#d5de90" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M132 20 C170 16 206 26 228 46 C236 54 242 64 245 74 C214 80 186 92 168 108 C150 104 128 104 112 104 C120 80 128 52 132 20 Z" fill="#d5de90" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M245 74 C254 96 254 112 246 124 C238 144 214 152 196 150 C190 136 178 120 168 108 C186 92 214 80 245 74 Z" fill="#fff" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M30 110 C60 112 90 104 112 104 C128 104 150 104 168 108 C178 120 190 136 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="#d5de90" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M30 110 C20 70 50 30 100 22 C150 12 200 20 228 46 C252 68 256 100 246 124 C238 144 214 152 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="none" stroke="#2d2a2e" stroke-width="3.93" stroke-linejoin="round"/><ellipse cx="150" cy="132" rx="16" ry="7" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="2.14" transform="rotate(-12 150 132)"/></g><text class="art__t art__t--strong" x="402" y="244" text-anchor="middle">Moderate</text><g transform="translate(482 120) scale(0.56)"><path d="M30 110 C20 70 50 30 100 22 C112 20 124 19 132 20 C128 52 120 80 112 104 C90 104 60 112 30 110 Z" fill="#d5de90" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M132 20 C170 16 206 26 228 46 C236 54 242 64 245 74 C214 80 186 92 168 108 C150 104 128 104 112 104 C120 80 128 52 132 20 Z" fill="#d5de90" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M245 74 C254 96 254 112 246 124 C238 144 214 152 196 150 C190 136 178 120 168 108 C186 92 214 80 245 74 Z" fill="#d5de90" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M30 110 C60 112 90 104 112 104 C128 104 150 104 168 108 C178 120 190 136 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="#d5de90" stroke="#2d2a2e" stroke-width="2.50" stroke-linejoin="round"/><path d="M30 110 C20 70 50 30 100 22 C150 12 200 20 228 46 C252 68 256 100 246 124 C238 144 214 152 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="none" stroke="#2d2a2e" stroke-width="3.93" stroke-linejoin="round"/><ellipse cx="150" cy="132" rx="16" ry="7" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="2.14" transform="rotate(-12 150 132)"/></g><text class="art__t art__t--strong" x="554" y="244" text-anchor="middle">Severe</text><path d="M166 180 l14 0" stroke="#2d2a2e" stroke-width="2" marker-end="url(#art-arrow2)"/><path d="M318 180 l14 0" stroke="#2d2a2e" stroke-width="2" marker-end="url(#art-arrow2)"/><path d="M470 180 l14 0" stroke="#2d2a2e" stroke-width="2" marker-end="url(#art-arrow2)"/><rect x="150" y="300" width="18" height="18" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.4"/><text class="art__t" x="176" y="314" text-anchor="start">Tissue changed</text><rect x="330" y="300" width="18" height="18" rx="3" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="1.4"/><text class="art__t" x="356" y="314" text-anchor="start">Hippocampus, first</text></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>Alzheimer’s disease starts in the hippocampus and spreads stage by stage. Published measurements describe how it changes brain tissue for a microwave, and these were set up for each stage.</p>
+                <dl class="step__facts">
+                  <div><dt>Stages</dt><dd>Normal, mild, moderate, severe</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-head" data-step-panel data-chapter="Simulation" aria-labelledby="step-head-title">
+            <header class="step__head">
+              <p class="step__count">Simulation</p>
+              <h3 class="step__title" id="step-head-title">Build a realistic head model</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: a head model in layers, skin, skull, CSF, grey and white matter, with an antenna sending waves in from the side."><rect class="art__bg" width="640" height="400" rx="14" fill="#f5f7e3"/><ellipse cx="270" cy="200" rx="150" ry="128" fill="#efd7cb" stroke="#2d2a2e" stroke-width="1.8"/><ellipse cx="270" cy="200" rx="138" ry="116" fill="#f6f2e6" stroke="#2d2a2e" stroke-width="1.8"/><ellipse cx="270" cy="200" rx="124" ry="102" fill="#d6e6f2" stroke="#2d2a2e" stroke-width="1.8"/><ellipse cx="270" cy="200" rx="114" ry="92" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><ellipse cx="270" cy="200" rx="88" ry="68" fill="#fbfbf3" stroke="#2d2a2e" stroke-width="1.8"/><line x1="342.0" y1="94.3" x2="482" y2="86" stroke="#8a838d" stroke-width="1.2"/><circle cx="342.0" cy="94.3" r="3" fill="#2d2a2e"/><text class="art__t art__t--strong" x="490" y="91" text-anchor="start">Skin</text><line x1="362.6" y1="122.9" x2="482" y2="138" stroke="#8a838d" stroke-width="1.2"/><circle cx="362.6" cy="122.9" r="3" fill="#2d2a2e"/><text class="art__t art__t--strong" x="490" y="143" text-anchor="start">Skull</text><line x1="373.1" y1="151.5" x2="482" y2="190" stroke="#8a838d" stroke-width="1.2"/><circle cx="373.1" cy="151.5" r="3" fill="#2d2a2e"/><text class="art__t art__t--strong" x="490" y="195" text-anchor="start">CSF</text><line x1="367.6" y1="179.3" x2="482" y2="242" stroke="#8a838d" stroke-width="1.2"/><circle cx="367.6" cy="179.3" r="3" fill="#2d2a2e"/><text class="art__t art__t--strong" x="490" y="247" text-anchor="start">Grey matter</text><line x1="313.3" y1="205.9" x2="482" y2="294" stroke="#8a838d" stroke-width="1.2"/><circle cx="313.3" cy="205.9" r="3" fill="#2d2a2e"/><text class="art__t art__t--strong" x="490" y="299" text-anchor="start">White matter</text><rect x="44" y="182" width="26" height="36" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><path d="M80 186 q14 14 0 28" fill="none" stroke="#5c6820" stroke-width="2" stroke-linecap="round"/><path d="M91 179 q14 21 0 42" fill="none" stroke="#5c6820" stroke-width="2" stroke-linecap="round"/><path d="M102 172 q14 28 0 56" fill="none" stroke="#5c6820" stroke-width="2" stroke-linecap="round"/></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>A head model with skin, skull, CSF, grey and white matter lets the team simulate how a microwave travels through each layer before it reaches the brain.</p>
+                <dl class="step__facts">
+                  <div><dt>Frequency</dt><dd>3.5&nbsp;GHz</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-solver" data-step-panel data-chapter="Simulation" aria-labelledby="step-solver-title">
+            <header class="step__head">
+              <p class="step__count">Simulation</p>
+              <h3 class="step__title" id="step-solver-title">Write a field solver and check it</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: waves spreading from a source on a grid, and two matching curves with a tick: the team's solver against reference software."><rect class="art__bg" width="640" height="400" rx="14" fill="#f5f7e3"/><defs><clipPath id="art-solver-clip"><rect x="60" y="60" width="288" height="280" rx="6"/></clipPath></defs><g clip-path="url(#art-solver-clip)"><rect x="60" y="60" width="288" height="280" fill="#fff"/><line x1="60" y1="60" x2="60" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="84" y1="60" x2="84" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="108" y1="60" x2="108" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="132" y1="60" x2="132" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="156" y1="60" x2="156" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="180" y1="60" x2="180" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="204" y1="60" x2="204" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="228" y1="60" x2="228" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="252" y1="60" x2="252" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="276" y1="60" x2="276" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="300" y1="60" x2="300" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="324" y1="60" x2="324" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="348" y1="60" x2="348" y2="340" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="68" x2="348" y2="68" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="92" x2="348" y2="92" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="116" x2="348" y2="116" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="140" x2="348" y2="140" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="164" x2="348" y2="164" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="188" x2="348" y2="188" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="212" x2="348" y2="212" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="236" x2="348" y2="236" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="260" x2="348" y2="260" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="284" x2="348" y2="284" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="308" x2="348" y2="308" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><line x1="60" y1="332" x2="348" y2="332" stroke="#8d9a3c" stroke-opacity=".35" stroke-width="1"/><circle cx="150" cy="200" r="24" fill="none" stroke="#5c6820" stroke-width="2.20" stroke-opacity="0.87"/><circle cx="150" cy="200" r="50" fill="none" stroke="#5c6820" stroke-width="1.98" stroke-opacity="0.74"/><circle cx="150" cy="200" r="76" fill="none" stroke="#5c6820" stroke-width="1.77" stroke-opacity="0.60"/><circle cx="150" cy="200" r="102" fill="none" stroke="#5c6820" stroke-width="1.55" stroke-opacity="0.46"/><circle cx="150" cy="200" r="128" fill="none" stroke="#5c6820" stroke-width="1.33" stroke-opacity="0.33"/><circle cx="150" cy="200" r="154" fill="none" stroke="#5c6820" stroke-width="1.12" stroke-opacity="0.19"/></g><rect x="60" y="60" width="288" height="280" rx="6" fill="none" stroke="#2d2a2e" stroke-width="2"/><circle cx="150" cy="200" r="6" fill="#2d2a2e"/><rect x="390" y="110" width="220" height="190" rx="8" fill="#fff" stroke="#2d2a2e" stroke-width="2"/><path d="M400 260 L404 256.4 L408 252.9 L412 249.6 L416 246.7 L420 244.2 L424 242.2 L428 240.6 L432 239.5 L436 238.7 L440 238.0 L444 237.4 L448 236.7 L452 235.5 L456 233.8 L460 231.3 L464 227.9 L468 223.8 L472 218.8 L476 213.3 L480 207.5 L484 201.8 L488 196.6 L492 192.2 L496 189.0 L500 187.3 L504 187.0 L508 188.2 L512 190.8 L516 194.5 L520 198.9 L524 203.8 L528 208.8 L532 213.6 L536 218.0 L540 222.0 L544 225.5 L548 228.6 L552 231.4 L556 234.0 L560 236.6 L564 239.3 L568 242.1 L572 245.1 L576 248.4 L580 251.9 L584 255.6 L588 259.3 L592 263.0 L596 266.5 L600 269.8" fill="none" stroke="#5c6820" stroke-width="3"/><path d="M400 260 L404 260.4 L408 256.9 L412 253.6 L416 250.7 L420 248.2 L424 246.2 L428 244.6 L432 243.5 L436 242.7 L440 242.0 L444 241.4 L448 240.7 L452 239.5 L456 237.8 L460 235.3 L464 231.9 L468 227.8 L472 222.8 L476 217.3 L480 211.5 L484 205.8 L488 200.6 L492 196.2 L496 193.0 L500 191.3 L504 191.0 L508 192.2 L512 194.8 L516 198.5 L520 202.9 L524 207.8 L528 212.8 L532 217.6 L536 222.0 L540 226.0 L544 229.5 L548 232.6 L552 235.4 L556 238.0 L560 240.6 L564 243.3 L568 246.1 L572 249.1 L576 252.4 L580 255.9 L584 259.6 L588 263.3 L592 267.0 L596 270.5 L600 273.8" fill="none" stroke="#8a3b76" stroke-width="2" stroke-dasharray="6 5"/><circle cx="582" cy="138" r="16" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6"/><path d="M574 138 l6 6 l11 -12" fill="none" stroke="#2d2a2e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="404" y1="326" x2="428" y2="326" stroke="#5c6820" stroke-width="3"/><text class="art__t" x="434" y="331" text-anchor="start">Own solver</text><line x1="404" y1="350" x2="428" y2="350" stroke="#8a3b76" stroke-width="2" stroke-dasharray="6 5"/><text class="art__t" x="434" y="355" text-anchor="start">Reference software</text></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>The team wrote its own field solver and checked it against commercial simulation software.</p>
+                <dl class="step__facts">
+                  <div><dt>Checked against</dt><dd>Commercial full-wave software</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-inversion" data-step-panel data-chapter="Simulation" aria-labelledby="step-inversion-title">
+            <header class="step__head">
+              <p class="step__count">Simulation</p>
+              <h3 class="step__title" id="step-inversion-title">Work back from signals to tissue</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: eight antennas around a head with signal paths between them, an estimate of tissue change, and a loop that compares and improves it."><rect class="art__bg" width="640" height="400" rx="14" fill="#f5f7e3"/><defs><marker id="art-arrow3" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2d2a2e"/></marker></defs><ellipse cx="170" cy="200" rx="92" ry="98" fill="#fff" stroke="#2d2a2e" stroke-width="2"/><line x1="280.9" y1="245.9" x2="59.1" y2="245.9" stroke="#8d9a3c" stroke-width="1.2" stroke-opacity=".7"/><line x1="280.9" y1="245.9" x2="59.1" y2="154.1" stroke="#8d9a3c" stroke-width="1.2" stroke-opacity=".7"/><line x1="215.9" y1="310.9" x2="59.1" y2="154.1" stroke="#8d9a3c" stroke-width="1.2" stroke-opacity=".7"/><line x1="215.9" y1="310.9" x2="124.1" y2="89.1" stroke="#8d9a3c" stroke-width="1.2" stroke-opacity=".7"/><line x1="124.1" y1="310.9" x2="124.1" y2="89.1" stroke="#8d9a3c" stroke-width="1.2" stroke-opacity=".7"/><line x1="124.1" y1="310.9" x2="215.9" y2="89.1" stroke="#8d9a3c" stroke-width="1.2" stroke-opacity=".7"/><line x1="59.1" y1="245.9" x2="215.9" y2="89.1" stroke="#8d9a3c" stroke-width="1.2" stroke-opacity=".7"/><line x1="59.1" y1="245.9" x2="280.9" y2="154.1" stroke="#8d9a3c" stroke-width="1.2" stroke-opacity=".7"/><line x1="59.1" y1="154.1" x2="280.9" y2="154.1" stroke="#8d9a3c" stroke-width="1.2" stroke-opacity=".7"/><rect x="268.9" y="233.9" width="24" height="24" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6"/><rect x="203.9" y="298.9" width="24" height="24" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6"/><rect x="112.1" y="298.9" width="24" height="24" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6"/><rect x="47.1" y="233.9" width="24" height="24" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6"/><rect x="47.1" y="142.1" width="24" height="24" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6"/><rect x="112.1" y="77.1" width="24" height="24" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6"/><rect x="203.9" y="77.1" width="24" height="24" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6"/><rect x="268.9" y="142.1" width="24" height="24" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.6"/><path d="M296 200 L370 200" stroke="#2d2a2e" stroke-width="2.4" marker-end="url(#art-arrow3)"/><g transform="translate(392 146) scale(0.38)"><path d="M30 110 C20 70 50 30 100 22 C112 20 124 19 132 20 C128 52 120 80 112 104 C90 104 60 112 30 110 Z" fill="#fff" stroke="#2d2a2e" stroke-width="3.68" stroke-linejoin="round"/><path d="M132 20 C170 16 206 26 228 46 C236 54 242 64 245 74 C214 80 186 92 168 108 C150 104 128 104 112 104 C120 80 128 52 132 20 Z" fill="#fff" stroke="#2d2a2e" stroke-width="3.68" stroke-linejoin="round"/><path d="M245 74 C254 96 254 112 246 124 C238 144 214 152 196 150 C190 136 178 120 168 108 C186 92 214 80 245 74 Z" fill="#fff" stroke="#2d2a2e" stroke-width="3.68" stroke-linejoin="round"/><path d="M30 110 C60 112 90 104 112 104 C128 104 150 104 168 108 C178 120 190 136 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="#d5de90" stroke="#2d2a2e" stroke-width="3.68" stroke-linejoin="round"/><path d="M30 110 C20 70 50 30 100 22 C150 12 200 20 228 46 C252 68 256 100 246 124 C238 144 214 152 196 150 C190 168 168 176 146 168 C120 178 86 176 70 160 C44 156 32 136 30 110 Z" fill="none" stroke="#2d2a2e" stroke-width="5.79" stroke-linejoin="round"/><ellipse cx="150" cy="132" rx="16" ry="7" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="3.16" transform="rotate(-12 150 132)"/></g><path d="M430 120 A90 90 0 1 1 430 280" fill="none" stroke="#2d2a2e" stroke-width="2.4" marker-end="url(#art-arrow3)"/><path d="M430 280 A90 90 0 0 1 430 120" fill="none" stroke="#5c6820" stroke-width="2.4" stroke-dasharray="4 6" marker-end="url(#art-arrow3)"/><text class="art__t" x="566" y="96" text-anchor="middle">Compare with</text><text class="art__t" x="566" y="114" text-anchor="middle">the signals</text><text class="art__t" x="566" y="296" text-anchor="middle">Improve the</text><text class="art__t" x="566" y="314" text-anchor="middle">estimate</text><text class="art__t" x="170" y="352" text-anchor="middle">Signals between antennas</text><text class="art__t" x="440" y="352" text-anchor="middle">Estimated tissue change</text></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>The antennas record the signals between every pair. An inversion works back from those signals to an estimate of how the tissue inside the head has changed.</p>
+                <dl class="step__facts">
+                  <div><dt>Input</dt><dd>Signals between the eight antennas</dd></div>
+                  <div><dt>Output</dt><dd>An estimate of tissue change</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-maps" data-step-panel data-chapter="Simulation" aria-labelledby="step-maps-title">
+            <header class="step__head">
+              <p class="step__count">Simulation</p>
+              <h3 class="step__title" id="step-maps-title">Map the field inside the head</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: a head cross-section in tissue layers, with the field from an antenna fading from strong to weak as it goes in."><rect class="art__bg" width="640" height="400" rx="14" fill="#f5f7e3"/><defs><linearGradient id="art-field" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b4572a" stop-opacity=".75"/><stop offset=".55" stop-color="#e6a978" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="art-map-clip"><ellipse cx="300" cy="206" rx="150" ry="132"/></clipPath></defs><ellipse cx="300" cy="206" rx="150" ry="132" fill="#eef3bf" stroke="#2d2a2e" stroke-width="1.4"/><ellipse cx="300" cy="206" rx="124" ry="108" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.4"/><ellipse cx="300" cy="206" rx="100" ry="86" fill="#b9c862" stroke="#2d2a2e" stroke-width="1.4"/><ellipse cx="300" cy="206" rx="76" ry="64" fill="#8a9a38" stroke="#2d2a2e" stroke-width="1.4"/><ellipse cx="300" cy="206" rx="48" ry="40" fill="#64722a" stroke="#2d2a2e" stroke-width="1.4"/><rect x="150" y="70" width="300" height="272" fill="url(#art-field)" clip-path="url(#art-map-clip)"/><rect x="120" y="190" width="24" height="34" rx="3" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><rect x="470" y="300" width="45" height="14" fill="#b4572a" stroke="#2d2a2e" stroke-width="1"/><rect x="515" y="300" width="45" height="14" fill="#e6a978" stroke="#2d2a2e" stroke-width="1"/><rect x="560" y="300" width="45" height="14" fill="#f6ece4" stroke="#2d2a2e" stroke-width="1"/><text class="art__t" x="470" y="290" text-anchor="start">Field strength</text><text class="art__t" x="470" y="336" text-anchor="start">Strong</text><text class="art__t" x="605" y="336" text-anchor="end">Weak</text><text class="art__t" x="300" y="382" text-anchor="middle">Layer by layer, healthy and diseased</text></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>Field maps show how strongly the microwave reaches each tissue layer, in a healthy head and as the disease advances.</p>
+                <dl class="step__facts">
+                  <div><dt>Output</dt><dd>Field maps, layer by layer</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-sensors" data-step-panel data-chapter="Hardware" aria-labelledby="step-sensors-title">
+            <header class="step__head">
+              <p class="step__count">Hardware</p>
+              <h3 class="step__title" id="step-sensors-title">Fabricate the eight EM sensors</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: a head seen from above with eight square patch sensors, four around the side and four over the crown, sending waves."><rect class="art__bg" width="640" height="400" rx="14" fill="#f8eff5"/><ellipse cx="300" cy="206" rx="118" ry="140" fill="#fff" stroke="#2d2a2e" stroke-width="2.4"/><path d="M286 68 L300 46 L314 68" fill="#fff" stroke="#2d2a2e" stroke-width="2.2" stroke-linejoin="round"/><path d="M181 196 c-14 -2 -16 26 0 26" fill="none" stroke="#2d2a2e" stroke-width="2"/><path d="M419 196 c14 -2 16 26 0 26" fill="none" stroke="#2d2a2e" stroke-width="2"/><rect x="280" y="52" width="40" height="40" rx="4" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><rect x="290" y="62" width="20" height="20" rx="2" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="1.2"/><rect x="410" y="186" width="40" height="40" rx="4" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><rect x="420" y="196" width="20" height="20" rx="2" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="1.2"/><rect x="280" y="322" width="40" height="40" rx="4" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><rect x="290" y="332" width="20" height="20" rx="2" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="1.2"/><rect x="150" y="186" width="40" height="40" rx="4" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><rect x="160" y="196" width="20" height="20" rx="2" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="1.2"/><rect x="338" y="130" width="40" height="40" rx="4" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><rect x="348" y="140" width="20" height="20" rx="2" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="1.2"/><rect x="338" y="242" width="40" height="40" rx="4" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><rect x="348" y="252" width="20" height="20" rx="2" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="1.2"/><rect x="222" y="242" width="40" height="40" rx="4" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><rect x="232" y="252" width="20" height="20" rx="2" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="1.2"/><rect x="222" y="130" width="40" height="40" rx="4" fill="#d5de90" stroke="#2d2a2e" stroke-width="1.8"/><rect x="232" y="140" width="20" height="20" rx="2" fill="#8d9a3c" stroke="#2d2a2e" stroke-width="1.2"/><path d="M448 178 q16 28 0 56" fill="none" stroke="#5c6820" stroke-width="2" stroke-linecap="round"/><path d="M462 172 q16 28 0 56" fill="none" stroke="#5c6820" stroke-width="2" stroke-linecap="round"/><path d="M476 166 q16 28 0 56" fill="none" stroke="#5c6820" stroke-width="2" stroke-linecap="round"/><text class="art__t art__t--strong" x="520" y="128" text-anchor="start">8 sensors</text><text class="art__t" x="520" y="148" text-anchor="start">3.5 GHz</text></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>Eight microstrip patch antennas with an artificial magnetic conductor (AMC) were made on PCB, to sit around the head and over the crown.</p>
+                <dl class="step__facts">
+                  <div><dt>Sensors</dt><dd>Eight patch antennas</dd></div>
+                  <div><dt>Frequency</dt><dd>3.5&nbsp;GHz</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-vna" data-step-panel data-chapter="Hardware" aria-labelledby="step-vna-title">
+            <header class="step__head">
+              <p class="step__count">Hardware</p>
+              <h3 class="step__title" id="step-vna-title">Build the 7&nbsp;cm mini VNA</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: a round circuit board about 7 cm across, and the frequency sweep it measures around 3.5 GHz."><rect class="art__bg" width="640" height="400" rx="14" fill="#f8eff5"/><circle cx="220" cy="200" r="120" fill="#d5de90" stroke="#2d2a2e" stroke-width="2.4"/><circle cx="220" cy="200" r="104" fill="none" stroke="#5c6820" stroke-width="1.2" stroke-dasharray="3 6"/><rect x="186" y="166" width="68" height="68" rx="6" fill="#2d2a2e"/><line x1="194" y1="160" x2="194" y2="166" stroke="#2d2a2e" stroke-width="3"/><line x1="194" y1="234" x2="194" y2="240" stroke="#2d2a2e" stroke-width="3"/><line x1="207" y1="160" x2="207" y2="166" stroke="#2d2a2e" stroke-width="3"/><line x1="207" y1="234" x2="207" y2="240" stroke="#2d2a2e" stroke-width="3"/><line x1="220" y1="160" x2="220" y2="166" stroke="#2d2a2e" stroke-width="3"/><line x1="220" y1="234" x2="220" y2="240" stroke="#2d2a2e" stroke-width="3"/><line x1="233" y1="160" x2="233" y2="166" stroke="#2d2a2e" stroke-width="3"/><line x1="233" y1="234" x2="233" y2="240" stroke="#2d2a2e" stroke-width="3"/><line x1="246" y1="160" x2="246" y2="166" stroke="#2d2a2e" stroke-width="3"/><line x1="246" y1="234" x2="246" y2="240" stroke="#2d2a2e" stroke-width="3"/><defs><marker id="art-arrow4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#2d2a2e"/></marker></defs><line x1="104" y1="350" x2="336" y2="350" stroke="#2d2a2e" stroke-width="1.6" marker-start="url(#art-arrow4)" marker-end="url(#art-arrow4)"/><line x1="100" y1="200" x2="100" y2="362" stroke="#8a838d" stroke-width="1" stroke-dasharray="3 4"/><line x1="340" y1="200" x2="340" y2="362" stroke="#8a838d" stroke-width="1" stroke-dasharray="3 4"/><text class="art__t art__t--strong" x="220" y="340" text-anchor="middle">About 7 cm</text><rect x="384" y="110" width="232" height="200" rx="8" fill="#fff" stroke="#2d2a2e" stroke-width="2"/><path d="M400 140 L404 148.2 L408 148.8 L412 149.6 L416 150.4 L420 151.3 L424 152.4 L428 153.6 L432 155.0 L436 156.6 L440 158.5 L444 160.7 L448 163.3 L452 166.3 L456 170.0 L460 174.4 L464 179.7 L468 186.2 L472 194.0 L476 203.5 L480 215.0 L484 228.5 L488 243.8 L492 260.0 L496 275.0 L500 285.9 L504 290.0 L508 285.9 L512 275.0 L516 260.0 L520 243.8 L524 228.5 L528 215.0 L532 203.5 L536 194.0 L540 186.2 L544 179.7 L548 174.4 L552 170.0 L556 166.3 L560 163.3 L564 160.7 L568 158.5 L572 156.6 L576 155.0 L580 153.6 L584 152.4 L588 151.3 L592 150.4 L596 149.6 L600 148.8" fill="none" stroke="#5c6820" stroke-width="3"/><text class="art__t" x="500" y="334" text-anchor="middle">A sweep around 3.5 GHz</text></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>A compact vector network analyser, about 7&nbsp;cm across, sends a signal into the sensors and measures what comes back and what passes between them.</p>
+                <dl class="step__facts">
+                  <div><dt>Measures</dt><dd>S-parameters</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-eeg-circuit" data-step-panel data-chapter="Hardware" aria-labelledby="step-eeg-circuit-title">
+            <header class="step__head">
+              <p class="step__count">Hardware</p>
+              <h3 class="step__title" id="step-eeg-circuit-title">Make the EEG circuits</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="step__art"><svg class="art" viewBox="0 0 640 400" role="img" aria-label="Illustration: an EEG signal chain, electrode, amplify, filter, digitise and process, for each of 24 channels."><rect class="art__bg" width="640" height="400" rx="14" fill="#f8eff5"/><defs><marker id="art-arrow5" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 Z" fill="#2d2a2e"/></marker></defs><circle cx="60" cy="200" r="26" fill="#c985b4" stroke="#2d2a2e" stroke-width="2"/><text class="art__t art__t--strong" x="60" y="270" text-anchor="middle">Electrode</text><path d="M92 200 l22 0" stroke="#2d2a2e" stroke-width="2.2" marker-end="url(#art-arrow5)"/><rect x="122" y="160" width="90" height="80" rx="8" fill="#fff" stroke="#2d2a2e" stroke-width="2"/><path d="M140 176 L140 224 L192 200 Z" fill="#c985b4" stroke="#2d2a2e" stroke-width="1.8" stroke-linejoin="round"/><text class="art__t art__t--strong" x="167.0" y="270" text-anchor="middle">Amplify</text><path d="M218 200 l22 0" stroke="#2d2a2e" stroke-width="2.2" marker-end="url(#art-arrow5)"/><rect x="248" y="160" width="90" height="80" rx="8" fill="#fff" stroke="#2d2a2e" stroke-width="2"/><path d="M264.0 200.0 266.4 200.7 268.8 202.4 271.2 204.5 273.6 205.8 276.0 205.6 278.4 203.5 280.8 199.6 283.2 194.8 285.6 190.4 288.0 187.6 290.4 187.4 292.8 190.0 295.2 194.9 297.6 201.1 300.0 207.1 302.4 211.5 304.8 213.2 307.2 212.1 309.6 208.5 312.0 203.6 314.4 198.8 316.8 195.1 319.2 193.4" fill="none" stroke="#8a3b76" stroke-width="2.2"/><text class="art__t art__t--strong" x="293.0" y="270" text-anchor="middle">Filter</text><path d="M344 200 l22 0" stroke="#2d2a2e" stroke-width="2.2" marker-end="url(#art-arrow5)"/><rect x="374" y="160" width="90" height="80" rx="8" fill="#fff" stroke="#2d2a2e" stroke-width="2"/><path d="M390 222 h12 v-10 h12 v-12 h12 v-8 h12 v10 h12" fill="none" stroke="#8a3b76" stroke-width="2.4"/><text class="art__t art__t--strong" x="419.0" y="270" text-anchor="middle">Digitise</text><path d="M470 200 l22 0" stroke="#2d2a2e" stroke-width="2.2" marker-end="url(#art-arrow5)"/><rect x="500" y="166" width="68" height="68" rx="6" fill="#2d2a2e"/><line x1="508" y1="158" x2="508" y2="166" stroke="#2d2a2e" stroke-width="3"/><line x1="508" y1="234" x2="508" y2="242" stroke="#2d2a2e" stroke-width="3"/><line x1="521" y1="158" x2="521" y2="166" stroke="#2d2a2e" stroke-width="3"/><line x1="521" y1="234" x2="521" y2="242" stroke="#2d2a2e" stroke-width="3"/><line x1="534" y1="158" x2="534" y2="166" stroke="#2d2a2e" stroke-width="3"/><line x1="534" y1="234" x2="534" y2="242" stroke="#2d2a2e" stroke-width="3"/><line x1="547" y1="158" x2="547" y2="166" stroke="#2d2a2e" stroke-width="3"/><line x1="547" y1="234" x2="547" y2="242" stroke="#2d2a2e" stroke-width="3"/><line x1="560" y1="158" x2="560" y2="166" stroke="#2d2a2e" stroke-width="3"/><line x1="560" y1="234" x2="560" y2="242" stroke="#2d2a2e" stroke-width="3"/><text class="art__t art__t--strong" x="534" y="270" text-anchor="middle">Process</text><text class="art__t" x="320" y="96" text-anchor="middle">Tens of microvolts at the scalp, for each of 24 channels</text></svg></figure>
+              </div>
+              <div class="step__text">
+                <p>EEG signals at the scalp are only tens of microvolts. The circuits amplify them, filter them and turn them into digital samples, for all 24 channels.</p>
+                <dl class="step__facts">
+                  <div><dt>Channels</dt><dd>24</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-data" data-step-panel data-chapter="Data and prototype" aria-labelledby="step-data-title">
+            <header class="step__head">
+              <p class="step__count">Data and prototype</p>
+              <h3 class="step__title" id="step-data-title">Collect and process the data</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual" data-views>
+                <div class="views__switch" role="group" aria-label="Choose a view">
+                  <button type="button" class="chip" data-view-btn aria-pressed="true">Band split</button>
+                  <button type="button" class="chip" data-view-btn aria-pressed="false">Recording</button>
+                </div>
+                <div class="views__view" data-view>
+                  <div class="widget bands">
+                    <p class="widget__title">One channel, split into bands</p>
+                    <svg class="bands__svg" viewBox="0 0 710 290" role="img" aria-label="A raw EEG trace above its delta, theta, alpha and beta components, scrolling in real time.">
+                      <g><text class="bands__name" x="0" y="26">Raw EEG</text><g clip-path="url(#bands-clip-0)"><clipPath id="bands-clip-0"><rect x="110" y="6" width="600" height="52"/></clipPath><g transform="translate(110 0)"><path class="bands__wave bands__wave--raw" d="M0.0 25.1L1.5 26.2L3.0 28.2L4.5 30.4L6.0 32.0L7.5 31.9L9.0 29.6L10.5 25.3L12.0 19.8L13.5 14.3L15.0 10.2L16.5 8.3L18.0 9.2L19.5 12.3L21.0 16.7L22.5 21.5L24.0 25.7L25.5 29.0L27.0 31.6L28.5 34.1L30.0 37.1L31.5 41.0L33.0 45.6L34.5 50.3L36.0 54.0L37.5 55.7L39.0 54.7L40.5 51.3L42.0 46.1L43.5 40.4L45.0 35.6L46.5 32.6L48.0 31.8L49.5 32.9L51.0 35.0L52.5 37.2L54.0 38.6L55.5 39.0L57.0 38.7L58.5 38.4L60.0 38.8L61.5 40.3L63.0 42.9L64.5 45.9L66.0 48.3L67.5 49.1L69.0 47.7L70.5 44.3L72.0 39.5L73.5 34.6L75.0 30.9L76.5 29.2L78.0 29.9L79.5 32.6L81.0 36.4L82.5 40.1L84.0 42.9L85.5 44.5L87.0 45.1L88.5 45.3L90.0 45.8L91.5 47.1L93.0 49.0L94.5 50.8L96.0 51.6L97.5 50.5L99.0 46.8L100.5 40.9L102.0 33.3L103.5 25.6L105.0 18.9L106.5 14.5L108.0 12.5L109.5 12.8L111.0 14.4L112.5 16.3L114.0 17.8L115.5 18.6L117.0 18.8L118.5 19.2L120.0 20.4L121.5 22.8L123.0 26.3L124.5 30.2L126.0 33.3L127.5 34.8L129.0 33.9L130.5 30.8L132.0 26.2L133.5 21.2L135.0 17.2L136.5 15.1L138.0 15.2L139.5 17.2L141.0 20.1L142.5 22.9L144.0 24.8L145.5 25.6L147.0 25.4L148.5 25.0L150.0 25.1L151.5 26.2L153.0 28.2L154.5 30.4L156.0 32.0L157.5 31.9L159.0 29.6L160.5 25.3L162.0 19.8L163.5 14.3L165.0 10.2L166.5 8.3L168.0 9.2L169.5 12.3L171.0 16.7L172.5 21.5L174.0 25.7L175.5 29.0L177.0 31.6L178.5 34.1L180.0 37.1L181.5 41.0L183.0 45.6L184.5 50.3L186.0 54.0L187.5 55.7L189.0 54.7L190.5 51.3L192.0 46.1L193.5 40.4L195.0 35.6L196.5 32.6L198.0 31.8L199.5 32.9L201.0 35.0L202.5 37.2L204.0 38.6L205.5 39.0L207.0 38.7L208.5 38.4L210.0 38.8L211.5 40.3L213.0 42.9L214.5 45.9L216.0 48.3L217.5 49.1L219.0 47.7L220.5 44.3L222.0 39.5L223.5 34.6L225.0 30.9L226.5 29.2L228.0 29.9L229.5 32.6L231.0 36.4L232.5 40.1L234.0 42.9L235.5 44.5L237.0 45.1L238.5 45.3L240.0 45.8L241.5 47.1L243.0 49.0L244.5 50.8L246.0 51.6L247.5 50.5L249.0 46.8L250.5 40.9L252.0 33.3L253.5 25.6L255.0 18.9L256.5 14.5L258.0 12.5L259.5 12.8L261.0 14.4L262.5 16.3L264.0 17.8L265.5 18.6L267.0 18.8L268.5 19.2L270.0 20.4L271.5 22.8L273.0 26.3L274.5 30.2L276.0 33.3L277.5 34.8L279.0 33.9L280.5 30.8L282.0 26.2L283.5 21.2L285.0 17.2L286.5 15.1L288.0 15.2L289.5 17.2L291.0 20.1L292.5 22.9L294.0 24.8L295.5 25.6L297.0 25.4L298.5 25.0L300.0 25.1L301.5 26.2L303.0 28.2L304.5 30.4L306.0 32.0L307.5 31.9L309.0 29.6L310.5 25.3L312.0 19.8L313.5 14.3L315.0 10.2L316.5 8.3L318.0 9.2L319.5 12.3L321.0 16.7L322.5 21.5L324.0 25.7L325.5 29.0L327.0 31.6L328.5 34.1L330.0 37.1L331.5 41.0L333.0 45.6L334.5 50.3L336.0 54.0L337.5 55.7L339.0 54.7L340.5 51.3L342.0 46.1L343.5 40.4L345.0 35.6L346.5 32.6L348.0 31.8L349.5 32.9L351.0 35.0L352.5 37.2L354.0 38.6L355.5 39.0L357.0 38.7L358.5 38.4L360.0 38.8L361.5 40.3L363.0 42.9L364.5 45.9L366.0 48.3L367.5 49.1L369.0 47.7L370.5 44.3L372.0 39.5L373.5 34.6L375.0 30.9L376.5 29.2L378.0 29.9L379.5 32.6L381.0 36.4L382.5 40.1L384.0 42.9L385.5 44.5L387.0 45.1L388.5 45.3L390.0 45.8L391.5 47.1L393.0 49.0L394.5 50.8L396.0 51.6L397.5 50.5L399.0 46.8L400.5 40.9L402.0 33.3L403.5 25.6L405.0 18.9L406.5 14.5L408.0 12.5L409.5 12.8L411.0 14.4L412.5 16.3L414.0 17.8L415.5 18.6L417.0 18.8L418.5 19.2L420.0 20.4L421.5 22.8L423.0 26.3L424.5 30.2L426.0 33.3L427.5 34.8L429.0 33.9L430.5 30.8L432.0 26.2L433.5 21.2L435.0 17.2L436.5 15.1L438.0 15.2L439.5 17.2L441.0 20.1L442.5 22.9L444.0 24.8L445.5 25.6L447.0 25.4L448.5 25.0L450.0 25.1L451.5 26.2L453.0 28.2L454.5 30.4L456.0 32.0L457.5 31.9L459.0 29.6L460.5 25.3L462.0 19.8L463.5 14.3L465.0 10.2L466.5 8.3L468.0 9.2L469.5 12.3L471.0 16.7L472.5 21.5L474.0 25.7L475.5 29.0L477.0 31.6L478.5 34.1L480.0 37.1L481.5 41.0L483.0 45.6L484.5 50.3L486.0 54.0L487.5 55.7L489.0 54.7L490.5 51.3L492.0 46.1L493.5 40.4L495.0 35.6L496.5 32.6L498.0 31.8L499.5 32.9L501.0 35.0L502.5 37.2L504.0 38.6L505.5 39.0L507.0 38.7L508.5 38.4L510.0 38.8L511.5 40.3L513.0 42.9L514.5 45.9L516.0 48.3L517.5 49.1L519.0 47.7L520.5 44.3L522.0 39.5L523.5 34.6L525.0 30.9L526.5 29.2L528.0 29.9L529.5 32.6L531.0 36.4L532.5 40.1L534.0 42.9L535.5 44.5L537.0 45.1L538.5 45.3L540.0 45.8L541.5 47.1L543.0 49.0L544.5 50.8L546.0 51.6L547.5 50.5L549.0 46.8L550.5 40.9L552.0 33.3L553.5 25.6L555.0 18.9L556.5 14.5L558.0 12.5L559.5 12.8L561.0 14.4L562.5 16.3L564.0 17.8L565.5 18.6L567.0 18.8L568.5 19.2L570.0 20.4L571.5 22.8L573.0 26.3L574.5 30.2L576.0 33.3L577.5 34.8L579.0 33.9L580.5 30.8L582.0 26.2L583.5 21.2L585.0 17.2L586.5 15.1L588.0 15.2L589.5 17.2L591.0 20.1L592.5 22.9L594.0 24.8L595.5 25.6L597.0 25.4L598.5 25.0L600.0 25.1L601.5 26.2L603.0 28.2L604.5 30.4L606.0 32.0L607.5 31.9L609.0 29.6L610.5 25.3L612.0 19.8L613.5 14.3L615.0 10.2L616.5 8.3L618.0 9.2L619.5 12.3L621.0 16.7L622.5 21.5L624.0 25.7L625.5 29.0L627.0 31.6L628.5 34.1L630.0 37.1L631.5 41.0L633.0 45.6L634.5 50.3L636.0 54.0L637.5 55.7L639.0 54.7L640.5 51.3L642.0 46.1L643.5 40.4L645.0 35.6L646.5 32.6L648.0 31.8L649.5 32.9L651.0 35.0L652.5 37.2L654.0 38.6L655.5 39.0L657.0 38.7L658.5 38.4L660.0 38.8L661.5 40.3L663.0 42.9L664.5 45.9L666.0 48.3L667.5 49.1L669.0 47.7L670.5 44.3L672.0 39.5L673.5 34.6L675.0 30.9L676.5 29.2L678.0 29.9L679.5 32.6L681.0 36.4L682.5 40.1L684.0 42.9L685.5 44.5L687.0 45.1L688.5 45.3L690.0 45.8L691.5 47.1L693.0 49.0L694.5 50.8L696.0 51.6L697.5 50.5L699.0 46.8L700.5 40.9L702.0 33.3L703.5 25.6L705.0 18.9L706.5 14.5L708.0 12.5L709.5 12.8L711.0 14.4L712.5 16.3L714.0 17.8L715.5 18.6L717.0 18.8L718.5 19.2L720.0 20.4L721.5 22.8L723.0 26.3L724.5 30.2L726.0 33.3L727.5 34.8L729.0 33.9L730.5 30.8L732.0 26.2L733.5 21.2L735.0 17.2L736.5 15.1L738.0 15.2L739.5 17.2L741.0 20.1L742.5 22.9L744.0 24.8L745.5 25.6L747.0 25.4L748.5 25.0L750.0 25.1L751.5 26.2L753.0 28.2L754.5 30.4L756.0 32.0L757.5 31.9L759.0 29.6"/></g></g></g><g><text class="bands__name" x="0" y="80">Delta</text><text class="bands__hz" x="0" y="98">0.5–4 Hz</text><g clip-path="url(#bands-clip-1)"><clipPath id="bands-clip-1"><rect x="110" y="60" width="600" height="52"/></clipPath><g transform="translate(110 0)"><path class="bands__wave" d="M0.0 86.0L1.5 84.9L3.0 83.7L4.5 82.6L6.0 81.5L7.5 80.4L9.0 79.4L10.5 78.3L12.0 77.3L13.5 76.4L15.0 75.4L16.5 74.5L18.0 73.7L19.5 72.9L21.0 72.1L22.5 71.4L24.0 70.8L25.5 70.2L27.0 69.7L28.5 69.3L30.0 68.9L31.5 68.6L33.0 68.3L34.5 68.1L36.0 68.0L37.5 68.0L39.0 68.0L40.5 68.1L42.0 68.3L43.5 68.6L45.0 68.9L46.5 69.3L48.0 69.7L49.5 70.2L51.0 70.8L52.5 71.4L54.0 72.1L55.5 72.9L57.0 73.7L58.5 74.5L60.0 75.4L61.5 76.4L63.0 77.3L64.5 78.3L66.0 79.4L67.5 80.4L69.0 81.5L70.5 82.6L72.0 83.7L73.5 84.9L75.0 86.0L76.5 87.1L78.0 88.3L79.5 89.4L81.0 90.5L82.5 91.6L84.0 92.6L85.5 93.7L87.0 94.7L88.5 95.6L90.0 96.6L91.5 97.5L93.0 98.3L94.5 99.1L96.0 99.9L97.5 100.6L99.0 101.2L100.5 101.8L102.0 102.3L103.5 102.7L105.0 103.1L106.5 103.4L108.0 103.7L109.5 103.9L111.0 104.0L112.5 104.0L114.0 104.0L115.5 103.9L117.0 103.7L118.5 103.4L120.0 103.1L121.5 102.7L123.0 102.3L124.5 101.8L126.0 101.2L127.5 100.6L129.0 99.9L130.5 99.1L132.0 98.3L133.5 97.5L135.0 96.6L136.5 95.6L138.0 94.7L139.5 93.7L141.0 92.6L142.5 91.6L144.0 90.5L145.5 89.4L147.0 88.3L148.5 87.1L150.0 86.0L151.5 84.9L153.0 83.7L154.5 82.6L156.0 81.5L157.5 80.4L159.0 79.4L160.5 78.3L162.0 77.3L163.5 76.4L165.0 75.4L166.5 74.5L168.0 73.7L169.5 72.9L171.0 72.1L172.5 71.4L174.0 70.8L175.5 70.2L177.0 69.7L178.5 69.3L180.0 68.9L181.5 68.6L183.0 68.3L184.5 68.1L186.0 68.0L187.5 68.0L189.0 68.0L190.5 68.1L192.0 68.3L193.5 68.6L195.0 68.9L196.5 69.3L198.0 69.7L199.5 70.2L201.0 70.8L202.5 71.4L204.0 72.1L205.5 72.9L207.0 73.7L208.5 74.5L210.0 75.4L211.5 76.4L213.0 77.3L214.5 78.3L216.0 79.4L217.5 80.4L219.0 81.5L220.5 82.6L222.0 83.7L223.5 84.9L225.0 86.0L226.5 87.1L228.0 88.3L229.5 89.4L231.0 90.5L232.5 91.6L234.0 92.6L235.5 93.7L237.0 94.7L238.5 95.6L240.0 96.6L241.5 97.5L243.0 98.3L244.5 99.1L246.0 99.9L247.5 100.6L249.0 101.2L250.5 101.8L252.0 102.3L253.5 102.7L255.0 103.1L256.5 103.4L258.0 103.7L259.5 103.9L261.0 104.0L262.5 104.0L264.0 104.0L265.5 103.9L267.0 103.7L268.5 103.4L270.0 103.1L271.5 102.7L273.0 102.3L274.5 101.8L276.0 101.2L277.5 100.6L279.0 99.9L280.5 99.1L282.0 98.3L283.5 97.5L285.0 96.6L286.5 95.6L288.0 94.7L289.5 93.7L291.0 92.6L292.5 91.6L294.0 90.5L295.5 89.4L297.0 88.3L298.5 87.1L300.0 86.0L301.5 84.9L303.0 83.7L304.5 82.6L306.0 81.5L307.5 80.4L309.0 79.4L310.5 78.3L312.0 77.3L313.5 76.4L315.0 75.4L316.5 74.5L318.0 73.7L319.5 72.9L321.0 72.1L322.5 71.4L324.0 70.8L325.5 70.2L327.0 69.7L328.5 69.3L330.0 68.9L331.5 68.6L333.0 68.3L334.5 68.1L336.0 68.0L337.5 68.0L339.0 68.0L340.5 68.1L342.0 68.3L343.5 68.6L345.0 68.9L346.5 69.3L348.0 69.7L349.5 70.2L351.0 70.8L352.5 71.4L354.0 72.1L355.5 72.9L357.0 73.7L358.5 74.5L360.0 75.4L361.5 76.4L363.0 77.3L364.5 78.3L366.0 79.4L367.5 80.4L369.0 81.5L370.5 82.6L372.0 83.7L373.5 84.9L375.0 86.0L376.5 87.1L378.0 88.3L379.5 89.4L381.0 90.5L382.5 91.6L384.0 92.6L385.5 93.7L387.0 94.7L388.5 95.6L390.0 96.6L391.5 97.5L393.0 98.3L394.5 99.1L396.0 99.9L397.5 100.6L399.0 101.2L400.5 101.8L402.0 102.3L403.5 102.7L405.0 103.1L406.5 103.4L408.0 103.7L409.5 103.9L411.0 104.0L412.5 104.0L414.0 104.0L415.5 103.9L417.0 103.7L418.5 103.4L420.0 103.1L421.5 102.7L423.0 102.3L424.5 101.8L426.0 101.2L427.5 100.6L429.0 99.9L430.5 99.1L432.0 98.3L433.5 97.5L435.0 96.6L436.5 95.6L438.0 94.7L439.5 93.7L441.0 92.6L442.5 91.6L444.0 90.5L445.5 89.4L447.0 88.3L448.5 87.1L450.0 86.0L451.5 84.9L453.0 83.7L454.5 82.6L456.0 81.5L457.5 80.4L459.0 79.4L460.5 78.3L462.0 77.3L463.5 76.4L465.0 75.4L466.5 74.5L468.0 73.7L469.5 72.9L471.0 72.1L472.5 71.4L474.0 70.8L475.5 70.2L477.0 69.7L478.5 69.3L480.0 68.9L481.5 68.6L483.0 68.3L484.5 68.1L486.0 68.0L487.5 68.0L489.0 68.0L490.5 68.1L492.0 68.3L493.5 68.6L495.0 68.9L496.5 69.3L498.0 69.7L499.5 70.2L501.0 70.8L502.5 71.4L504.0 72.1L505.5 72.9L507.0 73.7L508.5 74.5L510.0 75.4L511.5 76.4L513.0 77.3L514.5 78.3L516.0 79.4L517.5 80.4L519.0 81.5L520.5 82.6L522.0 83.7L523.5 84.9L525.0 86.0L526.5 87.1L528.0 88.3L529.5 89.4L531.0 90.5L532.5 91.6L534.0 92.6L535.5 93.7L537.0 94.7L538.5 95.6L540.0 96.6L541.5 97.5L543.0 98.3L544.5 99.1L546.0 99.9L547.5 100.6L549.0 101.2L550.5 101.8L552.0 102.3L553.5 102.7L555.0 103.1L556.5 103.4L558.0 103.7L559.5 103.9L561.0 104.0L562.5 104.0L564.0 104.0L565.5 103.9L567.0 103.7L568.5 103.4L570.0 103.1L571.5 102.7L573.0 102.3L574.5 101.8L576.0 101.2L577.5 100.6L579.0 99.9L580.5 99.1L582.0 98.3L583.5 97.5L585.0 96.6L586.5 95.6L588.0 94.7L589.5 93.7L591.0 92.6L592.5 91.6L594.0 90.5L595.5 89.4L597.0 88.3L598.5 87.1L600.0 86.0L601.5 84.9L603.0 83.7L604.5 82.6L606.0 81.5L607.5 80.4L609.0 79.4L610.5 78.3L612.0 77.3L613.5 76.4L615.0 75.4L616.5 74.5L618.0 73.7L619.5 72.9L621.0 72.1L622.5 71.4L624.0 70.8L625.5 70.2L627.0 69.7L628.5 69.3L630.0 68.9L631.5 68.6L633.0 68.3L634.5 68.1L636.0 68.0L637.5 68.0L639.0 68.0L640.5 68.1L642.0 68.3L643.5 68.6L645.0 68.9L646.5 69.3L648.0 69.7L649.5 70.2L651.0 70.8L652.5 71.4L654.0 72.1L655.5 72.9L657.0 73.7L658.5 74.5L660.0 75.4L661.5 76.4L663.0 77.3L664.5 78.3L666.0 79.4L667.5 80.4L669.0 81.5L670.5 82.6L672.0 83.7L673.5 84.9L675.0 86.0L676.5 87.1L678.0 88.3L679.5 89.4L681.0 90.5L682.5 91.6L684.0 92.6L685.5 93.7L687.0 94.7L688.5 95.6L690.0 96.6L691.5 97.5L693.0 98.3L694.5 99.1L696.0 99.9L697.5 100.6L699.0 101.2L700.5 101.8L702.0 102.3L703.5 102.7L705.0 103.1L706.5 103.4L708.0 103.7L709.5 103.9L711.0 104.0L712.5 104.0L714.0 104.0L715.5 103.9L717.0 103.7L718.5 103.4L720.0 103.1L721.5 102.7L723.0 102.3L724.5 101.8L726.0 101.2L727.5 100.6L729.0 99.9L730.5 99.1L732.0 98.3L733.5 97.5L735.0 96.6L736.5 95.6L738.0 94.7L739.5 93.7L741.0 92.6L742.5 91.6L744.0 90.5L745.5 89.4L747.0 88.3L748.5 87.1L750.0 86.0L751.5 84.9L753.0 83.7L754.5 82.6L756.0 81.5L757.5 80.4L759.0 79.4"/></g></g></g><g><text class="bands__name" x="0" y="134">Theta</text><text class="bands__hz" x="0" y="152">4–8 Hz</text><g clip-path="url(#bands-clip-2)"><clipPath id="bands-clip-2"><rect x="110" y="114" width="600" height="52"/></clipPath><g transform="translate(110 0)"><path class="bands__wave" d="M0.0 140.0L1.5 137.9L3.0 136.0L4.5 134.1L6.0 132.5L7.5 131.1L9.0 130.0L10.5 129.3L12.0 129.0L13.5 129.1L15.0 129.5L16.5 130.4L18.0 131.5L19.5 133.0L21.0 134.7L22.5 136.6L24.0 138.6L25.5 140.7L27.0 142.7L28.5 144.7L30.0 146.5L31.5 148.0L33.0 149.3L34.5 150.2L36.0 150.8L37.5 151.0L39.0 150.8L40.5 150.2L42.0 149.3L43.5 148.0L45.0 146.5L46.5 144.7L48.0 142.7L49.5 140.7L51.0 138.6L52.5 136.6L54.0 134.7L55.5 133.0L57.0 131.5L58.5 130.4L60.0 129.5L61.5 129.1L63.0 129.0L64.5 129.3L66.0 130.0L67.5 131.1L69.0 132.5L70.5 134.1L72.0 136.0L73.5 137.9L75.0 140.0L76.5 142.1L78.0 144.0L79.5 145.9L81.0 147.5L82.5 148.9L84.0 150.0L85.5 150.7L87.0 151.0L88.5 150.9L90.0 150.5L91.5 149.6L93.0 148.5L94.5 147.0L96.0 145.3L97.5 143.4L99.0 141.4L100.5 139.3L102.0 137.3L103.5 135.3L105.0 133.5L106.5 132.0L108.0 130.7L109.5 129.8L111.0 129.2L112.5 129.0L114.0 129.2L115.5 129.8L117.0 130.7L118.5 132.0L120.0 133.5L121.5 135.3L123.0 137.3L124.5 139.3L126.0 141.4L127.5 143.4L129.0 145.3L130.5 147.0L132.0 148.5L133.5 149.6L135.0 150.5L136.5 150.9L138.0 151.0L139.5 150.7L141.0 150.0L142.5 148.9L144.0 147.5L145.5 145.9L147.0 144.0L148.5 142.1L150.0 140.0L151.5 137.9L153.0 136.0L154.5 134.1L156.0 132.5L157.5 131.1L159.0 130.0L160.5 129.3L162.0 129.0L163.5 129.1L165.0 129.5L166.5 130.4L168.0 131.5L169.5 133.0L171.0 134.7L172.5 136.6L174.0 138.6L175.5 140.7L177.0 142.7L178.5 144.7L180.0 146.5L181.5 148.0L183.0 149.3L184.5 150.2L186.0 150.8L187.5 151.0L189.0 150.8L190.5 150.2L192.0 149.3L193.5 148.0L195.0 146.5L196.5 144.7L198.0 142.7L199.5 140.7L201.0 138.6L202.5 136.6L204.0 134.7L205.5 133.0L207.0 131.5L208.5 130.4L210.0 129.5L211.5 129.1L213.0 129.0L214.5 129.3L216.0 130.0L217.5 131.1L219.0 132.5L220.5 134.1L222.0 136.0L223.5 137.9L225.0 140.0L226.5 142.1L228.0 144.0L229.5 145.9L231.0 147.5L232.5 148.9L234.0 150.0L235.5 150.7L237.0 151.0L238.5 150.9L240.0 150.5L241.5 149.6L243.0 148.5L244.5 147.0L246.0 145.3L247.5 143.4L249.0 141.4L250.5 139.3L252.0 137.3L253.5 135.3L255.0 133.5L256.5 132.0L258.0 130.7L259.5 129.8L261.0 129.2L262.5 129.0L264.0 129.2L265.5 129.8L267.0 130.7L268.5 132.0L270.0 133.5L271.5 135.3L273.0 137.3L274.5 139.3L276.0 141.4L277.5 143.4L279.0 145.3L280.5 147.0L282.0 148.5L283.5 149.6L285.0 150.5L286.5 150.9L288.0 151.0L289.5 150.7L291.0 150.0L292.5 148.9L294.0 147.5L295.5 145.9L297.0 144.0L298.5 142.1L300.0 140.0L301.5 137.9L303.0 136.0L304.5 134.1L306.0 132.5L307.5 131.1L309.0 130.0L310.5 129.3L312.0 129.0L313.5 129.1L315.0 129.5L316.5 130.4L318.0 131.5L319.5 133.0L321.0 134.7L322.5 136.6L324.0 138.6L325.5 140.7L327.0 142.7L328.5 144.7L330.0 146.5L331.5 148.0L333.0 149.3L334.5 150.2L336.0 150.8L337.5 151.0L339.0 150.8L340.5 150.2L342.0 149.3L343.5 148.0L345.0 146.5L346.5 144.7L348.0 142.7L349.5 140.7L351.0 138.6L352.5 136.6L354.0 134.7L355.5 133.0L357.0 131.5L358.5 130.4L360.0 129.5L361.5 129.1L363.0 129.0L364.5 129.3L366.0 130.0L367.5 131.1L369.0 132.5L370.5 134.1L372.0 136.0L373.5 137.9L375.0 140.0L376.5 142.1L378.0 144.0L379.5 145.9L381.0 147.5L382.5 148.9L384.0 150.0L385.5 150.7L387.0 151.0L388.5 150.9L390.0 150.5L391.5 149.6L393.0 148.5L394.5 147.0L396.0 145.3L397.5 143.4L399.0 141.4L400.5 139.3L402.0 137.3L403.5 135.3L405.0 133.5L406.5 132.0L408.0 130.7L409.5 129.8L411.0 129.2L412.5 129.0L414.0 129.2L415.5 129.8L417.0 130.7L418.5 132.0L420.0 133.5L421.5 135.3L423.0 137.3L424.5 139.3L426.0 141.4L427.5 143.4L429.0 145.3L430.5 147.0L432.0 148.5L433.5 149.6L435.0 150.5L436.5 150.9L438.0 151.0L439.5 150.7L441.0 150.0L442.5 148.9L444.0 147.5L445.5 145.9L447.0 144.0L448.5 142.1L450.0 140.0L451.5 137.9L453.0 136.0L454.5 134.1L456.0 132.5L457.5 131.1L459.0 130.0L460.5 129.3L462.0 129.0L463.5 129.1L465.0 129.5L466.5 130.4L468.0 131.5L469.5 133.0L471.0 134.7L472.5 136.6L474.0 138.6L475.5 140.7L477.0 142.7L478.5 144.7L480.0 146.5L481.5 148.0L483.0 149.3L484.5 150.2L486.0 150.8L487.5 151.0L489.0 150.8L490.5 150.2L492.0 149.3L493.5 148.0L495.0 146.5L496.5 144.7L498.0 142.7L499.5 140.7L501.0 138.6L502.5 136.6L504.0 134.7L505.5 133.0L507.0 131.5L508.5 130.4L510.0 129.5L511.5 129.1L513.0 129.0L514.5 129.3L516.0 130.0L517.5 131.1L519.0 132.5L520.5 134.1L522.0 136.0L523.5 137.9L525.0 140.0L526.5 142.1L528.0 144.0L529.5 145.9L531.0 147.5L532.5 148.9L534.0 150.0L535.5 150.7L537.0 151.0L538.5 150.9L540.0 150.5L541.5 149.6L543.0 148.5L544.5 147.0L546.0 145.3L547.5 143.4L549.0 141.4L550.5 139.3L552.0 137.3L553.5 135.3L555.0 133.5L556.5 132.0L558.0 130.7L559.5 129.8L561.0 129.2L562.5 129.0L564.0 129.2L565.5 129.8L567.0 130.7L568.5 132.0L570.0 133.5L571.5 135.3L573.0 137.3L574.5 139.3L576.0 141.4L577.5 143.4L579.0 145.3L580.5 147.0L582.0 148.5L583.5 149.6L585.0 150.5L586.5 150.9L588.0 151.0L589.5 150.7L591.0 150.0L592.5 148.9L594.0 147.5L595.5 145.9L597.0 144.0L598.5 142.1L600.0 140.0L601.5 137.9L603.0 136.0L604.5 134.1L606.0 132.5L607.5 131.1L609.0 130.0L610.5 129.3L612.0 129.0L613.5 129.1L615.0 129.5L616.5 130.4L618.0 131.5L619.5 133.0L621.0 134.7L622.5 136.6L624.0 138.6L625.5 140.7L627.0 142.7L628.5 144.7L630.0 146.5L631.5 148.0L633.0 149.3L634.5 150.2L636.0 150.8L637.5 151.0L639.0 150.8L640.5 150.2L642.0 149.3L643.5 148.0L645.0 146.5L646.5 144.7L648.0 142.7L649.5 140.7L651.0 138.6L652.5 136.6L654.0 134.7L655.5 133.0L657.0 131.5L658.5 130.4L660.0 129.5L661.5 129.1L663.0 129.0L664.5 129.3L666.0 130.0L667.5 131.1L669.0 132.5L670.5 134.1L672.0 136.0L673.5 137.9L675.0 140.0L676.5 142.1L678.0 144.0L679.5 145.9L681.0 147.5L682.5 148.9L684.0 150.0L685.5 150.7L687.0 151.0L688.5 150.9L690.0 150.5L691.5 149.6L693.0 148.5L694.5 147.0L696.0 145.3L697.5 143.4L699.0 141.4L700.5 139.3L702.0 137.3L703.5 135.3L705.0 133.5L706.5 132.0L708.0 130.7L709.5 129.8L711.0 129.2L712.5 129.0L714.0 129.2L715.5 129.8L717.0 130.7L718.5 132.0L720.0 133.5L721.5 135.3L723.0 137.3L724.5 139.3L726.0 141.4L727.5 143.4L729.0 145.3L730.5 147.0L732.0 148.5L733.5 149.6L735.0 150.5L736.5 150.9L738.0 151.0L739.5 150.7L741.0 150.0L742.5 148.9L744.0 147.5L745.5 145.9L747.0 144.0L748.5 142.1L750.0 140.0L751.5 137.9L753.0 136.0L754.5 134.1L756.0 132.5L757.5 131.1L759.0 130.0"/></g></g></g><g><text class="bands__name" x="0" y="188">Alpha</text><text class="bands__hz" x="0" y="206">8–13 Hz</text><g clip-path="url(#bands-clip-3)"><clipPath id="bands-clip-3"><rect x="110" y="168" width="600" height="52"/></clipPath><g transform="translate(110 0)"><path class="bands__wave" d="M0.0 194.0L1.5 189.1L3.0 184.6L4.5 181.1L6.0 178.8L7.5 178.0L9.0 178.8L10.5 181.1L12.0 184.6L13.5 189.1L15.0 194.0L16.5 198.9L18.0 203.4L19.5 206.9L21.0 209.2L22.5 210.0L24.0 209.2L25.5 206.9L27.0 203.4L28.5 198.9L30.0 194.0L31.5 189.1L33.0 184.6L34.5 181.1L36.0 178.8L37.5 178.0L39.0 178.8L40.5 181.1L42.0 184.6L43.5 189.1L45.0 194.0L46.5 198.9L48.0 203.4L49.5 206.9L51.0 209.2L52.5 210.0L54.0 209.2L55.5 206.9L57.0 203.4L58.5 198.9L60.0 194.0L61.5 189.1L63.0 184.6L64.5 181.1L66.0 178.8L67.5 178.0L69.0 178.8L70.5 181.1L72.0 184.6L73.5 189.1L75.0 194.0L76.5 198.9L78.0 203.4L79.5 206.9L81.0 209.2L82.5 210.0L84.0 209.2L85.5 206.9L87.0 203.4L88.5 198.9L90.0 194.0L91.5 189.1L93.0 184.6L94.5 181.1L96.0 178.8L97.5 178.0L99.0 178.8L100.5 181.1L102.0 184.6L103.5 189.1L105.0 194.0L106.5 198.9L108.0 203.4L109.5 206.9L111.0 209.2L112.5 210.0L114.0 209.2L115.5 206.9L117.0 203.4L118.5 198.9L120.0 194.0L121.5 189.1L123.0 184.6L124.5 181.1L126.0 178.8L127.5 178.0L129.0 178.8L130.5 181.1L132.0 184.6L133.5 189.1L135.0 194.0L136.5 198.9L138.0 203.4L139.5 206.9L141.0 209.2L142.5 210.0L144.0 209.2L145.5 206.9L147.0 203.4L148.5 198.9L150.0 194.0L151.5 189.1L153.0 184.6L154.5 181.1L156.0 178.8L157.5 178.0L159.0 178.8L160.5 181.1L162.0 184.6L163.5 189.1L165.0 194.0L166.5 198.9L168.0 203.4L169.5 206.9L171.0 209.2L172.5 210.0L174.0 209.2L175.5 206.9L177.0 203.4L178.5 198.9L180.0 194.0L181.5 189.1L183.0 184.6L184.5 181.1L186.0 178.8L187.5 178.0L189.0 178.8L190.5 181.1L192.0 184.6L193.5 189.1L195.0 194.0L196.5 198.9L198.0 203.4L199.5 206.9L201.0 209.2L202.5 210.0L204.0 209.2L205.5 206.9L207.0 203.4L208.5 198.9L210.0 194.0L211.5 189.1L213.0 184.6L214.5 181.1L216.0 178.8L217.5 178.0L219.0 178.8L220.5 181.1L222.0 184.6L223.5 189.1L225.0 194.0L226.5 198.9L228.0 203.4L229.5 206.9L231.0 209.2L232.5 210.0L234.0 209.2L235.5 206.9L237.0 203.4L238.5 198.9L240.0 194.0L241.5 189.1L243.0 184.6L244.5 181.1L246.0 178.8L247.5 178.0L249.0 178.8L250.5 181.1L252.0 184.6L253.5 189.1L255.0 194.0L256.5 198.9L258.0 203.4L259.5 206.9L261.0 209.2L262.5 210.0L264.0 209.2L265.5 206.9L267.0 203.4L268.5 198.9L270.0 194.0L271.5 189.1L273.0 184.6L274.5 181.1L276.0 178.8L277.5 178.0L279.0 178.8L280.5 181.1L282.0 184.6L283.5 189.1L285.0 194.0L286.5 198.9L288.0 203.4L289.5 206.9L291.0 209.2L292.5 210.0L294.0 209.2L295.5 206.9L297.0 203.4L298.5 198.9L300.0 194.0L301.5 189.1L303.0 184.6L304.5 181.1L306.0 178.8L307.5 178.0L309.0 178.8L310.5 181.1L312.0 184.6L313.5 189.1L315.0 194.0L316.5 198.9L318.0 203.4L319.5 206.9L321.0 209.2L322.5 210.0L324.0 209.2L325.5 206.9L327.0 203.4L328.5 198.9L330.0 194.0L331.5 189.1L333.0 184.6L334.5 181.1L336.0 178.8L337.5 178.0L339.0 178.8L340.5 181.1L342.0 184.6L343.5 189.1L345.0 194.0L346.5 198.9L348.0 203.4L349.5 206.9L351.0 209.2L352.5 210.0L354.0 209.2L355.5 206.9L357.0 203.4L358.5 198.9L360.0 194.0L361.5 189.1L363.0 184.6L364.5 181.1L366.0 178.8L367.5 178.0L369.0 178.8L370.5 181.1L372.0 184.6L373.5 189.1L375.0 194.0L376.5 198.9L378.0 203.4L379.5 206.9L381.0 209.2L382.5 210.0L384.0 209.2L385.5 206.9L387.0 203.4L388.5 198.9L390.0 194.0L391.5 189.1L393.0 184.6L394.5 181.1L396.0 178.8L397.5 178.0L399.0 178.8L400.5 181.1L402.0 184.6L403.5 189.1L405.0 194.0L406.5 198.9L408.0 203.4L409.5 206.9L411.0 209.2L412.5 210.0L414.0 209.2L415.5 206.9L417.0 203.4L418.5 198.9L420.0 194.0L421.5 189.1L423.0 184.6L424.5 181.1L426.0 178.8L427.5 178.0L429.0 178.8L430.5 181.1L432.0 184.6L433.5 189.1L435.0 194.0L436.5 198.9L438.0 203.4L439.5 206.9L441.0 209.2L442.5 210.0L444.0 209.2L445.5 206.9L447.0 203.4L448.5 198.9L450.0 194.0L451.5 189.1L453.0 184.6L454.5 181.1L456.0 178.8L457.5 178.0L459.0 178.8L460.5 181.1L462.0 184.6L463.5 189.1L465.0 194.0L466.5 198.9L468.0 203.4L469.5 206.9L471.0 209.2L472.5 210.0L474.0 209.2L475.5 206.9L477.0 203.4L478.5 198.9L480.0 194.0L481.5 189.1L483.0 184.6L484.5 181.1L486.0 178.8L487.5 178.0L489.0 178.8L490.5 181.1L492.0 184.6L493.5 189.1L495.0 194.0L496.5 198.9L498.0 203.4L499.5 206.9L501.0 209.2L502.5 210.0L504.0 209.2L505.5 206.9L507.0 203.4L508.5 198.9L510.0 194.0L511.5 189.1L513.0 184.6L514.5 181.1L516.0 178.8L517.5 178.0L519.0 178.8L520.5 181.1L522.0 184.6L523.5 189.1L525.0 194.0L526.5 198.9L528.0 203.4L529.5 206.9L531.0 209.2L532.5 210.0L534.0 209.2L535.5 206.9L537.0 203.4L538.5 198.9L540.0 194.0L541.5 189.1L543.0 184.6L544.5 181.1L546.0 178.8L547.5 178.0L549.0 178.8L550.5 181.1L552.0 184.6L553.5 189.1L555.0 194.0L556.5 198.9L558.0 203.4L559.5 206.9L561.0 209.2L562.5 210.0L564.0 209.2L565.5 206.9L567.0 203.4L568.5 198.9L570.0 194.0L571.5 189.1L573.0 184.6L574.5 181.1L576.0 178.8L577.5 178.0L579.0 178.8L580.5 181.1L582.0 184.6L583.5 189.1L585.0 194.0L586.5 198.9L588.0 203.4L589.5 206.9L591.0 209.2L592.5 210.0L594.0 209.2L595.5 206.9L597.0 203.4L598.5 198.9L600.0 194.0L601.5 189.1L603.0 184.6L604.5 181.1L606.0 178.8L607.5 178.0L609.0 178.8L610.5 181.1L612.0 184.6L613.5 189.1L615.0 194.0L616.5 198.9L618.0 203.4L619.5 206.9L621.0 209.2L622.5 210.0L624.0 209.2L625.5 206.9L627.0 203.4L628.5 198.9L630.0 194.0L631.5 189.1L633.0 184.6L634.5 181.1L636.0 178.8L637.5 178.0L639.0 178.8L640.5 181.1L642.0 184.6L643.5 189.1L645.0 194.0L646.5 198.9L648.0 203.4L649.5 206.9L651.0 209.2L652.5 210.0L654.0 209.2L655.5 206.9L657.0 203.4L658.5 198.9L660.0 194.0L661.5 189.1L663.0 184.6L664.5 181.1L666.0 178.8L667.5 178.0L669.0 178.8L670.5 181.1L672.0 184.6L673.5 189.1L675.0 194.0L676.5 198.9L678.0 203.4L679.5 206.9L681.0 209.2L682.5 210.0L684.0 209.2L685.5 206.9L687.0 203.4L688.5 198.9L690.0 194.0L691.5 189.1L693.0 184.6L694.5 181.1L696.0 178.8L697.5 178.0L699.0 178.8L700.5 181.1L702.0 184.6L703.5 189.1L705.0 194.0L706.5 198.9L708.0 203.4L709.5 206.9L711.0 209.2L712.5 210.0L714.0 209.2L715.5 206.9L717.0 203.4L718.5 198.9L720.0 194.0L721.5 189.1L723.0 184.6L724.5 181.1L726.0 178.8L727.5 178.0L729.0 178.8L730.5 181.1L732.0 184.6L733.5 189.1L735.0 194.0L736.5 198.9L738.0 203.4L739.5 206.9L741.0 209.2L742.5 210.0L744.0 209.2L745.5 206.9L747.0 203.4L748.5 198.9L750.0 194.0L751.5 189.1L753.0 184.6L754.5 181.1L756.0 178.8L757.5 178.0L759.0 178.8"/></g></g></g><g><text class="bands__name" x="0" y="242">Beta</text><text class="bands__hz" x="0" y="260">13–30 Hz</text><g clip-path="url(#bands-clip-4)"><clipPath id="bands-clip-4"><rect x="110" y="222" width="600" height="52"/></clipPath><g transform="translate(110 0)"><path class="bands__wave" d="M0.0 248.0L1.5 243.9L3.0 241.3L4.5 241.3L6.0 243.9L7.5 248.0L9.0 252.1L10.5 254.7L12.0 254.7L13.5 252.1L15.0 248.0L16.5 243.9L18.0 241.3L19.5 241.3L21.0 243.9L22.5 248.0L24.0 252.1L25.5 254.7L27.0 254.7L28.5 252.1L30.0 248.0L31.5 243.9L33.0 241.3L34.5 241.3L36.0 243.9L37.5 248.0L39.0 252.1L40.5 254.7L42.0 254.7L43.5 252.1L45.0 248.0L46.5 243.9L48.0 241.3L49.5 241.3L51.0 243.9L52.5 248.0L54.0 252.1L55.5 254.7L57.0 254.7L58.5 252.1L60.0 248.0L61.5 243.9L63.0 241.3L64.5 241.3L66.0 243.9L67.5 248.0L69.0 252.1L70.5 254.7L72.0 254.7L73.5 252.1L75.0 248.0L76.5 243.9L78.0 241.3L79.5 241.3L81.0 243.9L82.5 248.0L84.0 252.1L85.5 254.7L87.0 254.7L88.5 252.1L90.0 248.0L91.5 243.9L93.0 241.3L94.5 241.3L96.0 243.9L97.5 248.0L99.0 252.1L100.5 254.7L102.0 254.7L103.5 252.1L105.0 248.0L106.5 243.9L108.0 241.3L109.5 241.3L111.0 243.9L112.5 248.0L114.0 252.1L115.5 254.7L117.0 254.7L118.5 252.1L120.0 248.0L121.5 243.9L123.0 241.3L124.5 241.3L126.0 243.9L127.5 248.0L129.0 252.1L130.5 254.7L132.0 254.7L133.5 252.1L135.0 248.0L136.5 243.9L138.0 241.3L139.5 241.3L141.0 243.9L142.5 248.0L144.0 252.1L145.5 254.7L147.0 254.7L148.5 252.1L150.0 248.0L151.5 243.9L153.0 241.3L154.5 241.3L156.0 243.9L157.5 248.0L159.0 252.1L160.5 254.7L162.0 254.7L163.5 252.1L165.0 248.0L166.5 243.9L168.0 241.3L169.5 241.3L171.0 243.9L172.5 248.0L174.0 252.1L175.5 254.7L177.0 254.7L178.5 252.1L180.0 248.0L181.5 243.9L183.0 241.3L184.5 241.3L186.0 243.9L187.5 248.0L189.0 252.1L190.5 254.7L192.0 254.7L193.5 252.1L195.0 248.0L196.5 243.9L198.0 241.3L199.5 241.3L201.0 243.9L202.5 248.0L204.0 252.1L205.5 254.7L207.0 254.7L208.5 252.1L210.0 248.0L211.5 243.9L213.0 241.3L214.5 241.3L216.0 243.9L217.5 248.0L219.0 252.1L220.5 254.7L222.0 254.7L223.5 252.1L225.0 248.0L226.5 243.9L228.0 241.3L229.5 241.3L231.0 243.9L232.5 248.0L234.0 252.1L235.5 254.7L237.0 254.7L238.5 252.1L240.0 248.0L241.5 243.9L243.0 241.3L244.5 241.3L246.0 243.9L247.5 248.0L249.0 252.1L250.5 254.7L252.0 254.7L253.5 252.1L255.0 248.0L256.5 243.9L258.0 241.3L259.5 241.3L261.0 243.9L262.5 248.0L264.0 252.1L265.5 254.7L267.0 254.7L268.5 252.1L270.0 248.0L271.5 243.9L273.0 241.3L274.5 241.3L276.0 243.9L277.5 248.0L279.0 252.1L280.5 254.7L282.0 254.7L283.5 252.1L285.0 248.0L286.5 243.9L288.0 241.3L289.5 241.3L291.0 243.9L292.5 248.0L294.0 252.1L295.5 254.7L297.0 254.7L298.5 252.1L300.0 248.0L301.5 243.9L303.0 241.3L304.5 241.3L306.0 243.9L307.5 248.0L309.0 252.1L310.5 254.7L312.0 254.7L313.5 252.1L315.0 248.0L316.5 243.9L318.0 241.3L319.5 241.3L321.0 243.9L322.5 248.0L324.0 252.1L325.5 254.7L327.0 254.7L328.5 252.1L330.0 248.0L331.5 243.9L333.0 241.3L334.5 241.3L336.0 243.9L337.5 248.0L339.0 252.1L340.5 254.7L342.0 254.7L343.5 252.1L345.0 248.0L346.5 243.9L348.0 241.3L349.5 241.3L351.0 243.9L352.5 248.0L354.0 252.1L355.5 254.7L357.0 254.7L358.5 252.1L360.0 248.0L361.5 243.9L363.0 241.3L364.5 241.3L366.0 243.9L367.5 248.0L369.0 252.1L370.5 254.7L372.0 254.7L373.5 252.1L375.0 248.0L376.5 243.9L378.0 241.3L379.5 241.3L381.0 243.9L382.5 248.0L384.0 252.1L385.5 254.7L387.0 254.7L388.5 252.1L390.0 248.0L391.5 243.9L393.0 241.3L394.5 241.3L396.0 243.9L397.5 248.0L399.0 252.1L400.5 254.7L402.0 254.7L403.5 252.1L405.0 248.0L406.5 243.9L408.0 241.3L409.5 241.3L411.0 243.9L412.5 248.0L414.0 252.1L415.5 254.7L417.0 254.7L418.5 252.1L420.0 248.0L421.5 243.9L423.0 241.3L424.5 241.3L426.0 243.9L427.5 248.0L429.0 252.1L430.5 254.7L432.0 254.7L433.5 252.1L435.0 248.0L436.5 243.9L438.0 241.3L439.5 241.3L441.0 243.9L442.5 248.0L444.0 252.1L445.5 254.7L447.0 254.7L448.5 252.1L450.0 248.0L451.5 243.9L453.0 241.3L454.5 241.3L456.0 243.9L457.5 248.0L459.0 252.1L460.5 254.7L462.0 254.7L463.5 252.1L465.0 248.0L466.5 243.9L468.0 241.3L469.5 241.3L471.0 243.9L472.5 248.0L474.0 252.1L475.5 254.7L477.0 254.7L478.5 252.1L480.0 248.0L481.5 243.9L483.0 241.3L484.5 241.3L486.0 243.9L487.5 248.0L489.0 252.1L490.5 254.7L492.0 254.7L493.5 252.1L495.0 248.0L496.5 243.9L498.0 241.3L499.5 241.3L501.0 243.9L502.5 248.0L504.0 252.1L505.5 254.7L507.0 254.7L508.5 252.1L510.0 248.0L511.5 243.9L513.0 241.3L514.5 241.3L516.0 243.9L517.5 248.0L519.0 252.1L520.5 254.7L522.0 254.7L523.5 252.1L525.0 248.0L526.5 243.9L528.0 241.3L529.5 241.3L531.0 243.9L532.5 248.0L534.0 252.1L535.5 254.7L537.0 254.7L538.5 252.1L540.0 248.0L541.5 243.9L543.0 241.3L544.5 241.3L546.0 243.9L547.5 248.0L549.0 252.1L550.5 254.7L552.0 254.7L553.5 252.1L555.0 248.0L556.5 243.9L558.0 241.3L559.5 241.3L561.0 243.9L562.5 248.0L564.0 252.1L565.5 254.7L567.0 254.7L568.5 252.1L570.0 248.0L571.5 243.9L573.0 241.3L574.5 241.3L576.0 243.9L577.5 248.0L579.0 252.1L580.5 254.7L582.0 254.7L583.5 252.1L585.0 248.0L586.5 243.9L588.0 241.3L589.5 241.3L591.0 243.9L592.5 248.0L594.0 252.1L595.5 254.7L597.0 254.7L598.5 252.1L600.0 248.0L601.5 243.9L603.0 241.3L604.5 241.3L606.0 243.9L607.5 248.0L609.0 252.1L610.5 254.7L612.0 254.7L613.5 252.1L615.0 248.0L616.5 243.9L618.0 241.3L619.5 241.3L621.0 243.9L622.5 248.0L624.0 252.1L625.5 254.7L627.0 254.7L628.5 252.1L630.0 248.0L631.5 243.9L633.0 241.3L634.5 241.3L636.0 243.9L637.5 248.0L639.0 252.1L640.5 254.7L642.0 254.7L643.5 252.1L645.0 248.0L646.5 243.9L648.0 241.3L649.5 241.3L651.0 243.9L652.5 248.0L654.0 252.1L655.5 254.7L657.0 254.7L658.5 252.1L660.0 248.0L661.5 243.9L663.0 241.3L664.5 241.3L666.0 243.9L667.5 248.0L669.0 252.1L670.5 254.7L672.0 254.7L673.5 252.1L675.0 248.0L676.5 243.9L678.0 241.3L679.5 241.3L681.0 243.9L682.5 248.0L684.0 252.1L685.5 254.7L687.0 254.7L688.5 252.1L690.0 248.0L691.5 243.9L693.0 241.3L694.5 241.3L696.0 243.9L697.5 248.0L699.0 252.1L700.5 254.7L702.0 254.7L703.5 252.1L705.0 248.0L706.5 243.9L708.0 241.3L709.5 241.3L711.0 243.9L712.5 248.0L714.0 252.1L715.5 254.7L717.0 254.7L718.5 252.1L720.0 248.0L721.5 243.9L723.0 241.3L724.5 241.3L726.0 243.9L727.5 248.0L729.0 252.1L730.5 254.7L732.0 254.7L733.5 252.1L735.0 248.0L736.5 243.9L738.0 241.3L739.5 241.3L741.0 243.9L742.5 248.0L744.0 252.1L745.5 254.7L747.0 254.7L748.5 252.1L750.0 248.0L751.5 243.9L753.0 241.3L754.5 241.3L756.0 243.9L757.5 248.0L759.0 252.1"/></g></g></g>
+                    </svg>
+                  </div>
+                </div>
+                <div class="views__view" data-view>
+                <figure class="figure">
+                  <a class="figure__frame zoom" href="assets/img/process/eeg-session.webp" data-zoom>
+                    <img src="assets/img/process/eeg-session.webp" width="720" height="800" loading="lazy" alt="A person seated with an EEG electrode cap, wired to an amplifier headbox on a stand, while a researcher looks at the EEG software on a computer.">
+                  </a>
+                  <figcaption>An EEG session in the lab: electrode cap, amplifier headbox and the EEG software on the computer.</figcaption>
+                </figure>
+                </div>
+              </div>
+              <div class="step__text">
+                <p>EEG is recorded from 24 channels and split into frequency bands: delta (0.5–4&nbsp;Hz), theta (4–8&nbsp;Hz), alpha (8–13&nbsp;Hz) and beta (13–30&nbsp;Hz). Each band’s share of the total power is worked out for every channel.</p>
+                <p>The EM sensors give the S-parameters and the resonance shift, and from them the loss tangent and conductivity. Both sets are then mapped onto the 3D brain.</p>
+                <dl class="step__facts">
+                  <div><dt>EEG features</dt><dd>Relative power in four bands, per channel</dd></div>
+                  <div><dt>EM features</dt><dd>S change, resonance shift, loss tangent, conductivity, per sensor</dd></div>
+                </dl>
+                <p><a class="button button--small" href="#brain3d">Open the 3D brain</a></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="step" id="step-prototype" data-step-panel data-chapter="Data and prototype" aria-labelledby="step-prototype-title">
+            <header class="step__head">
+              <p class="step__count">Data and prototype</p>
+              <h3 class="step__title" id="step-prototype-title">Bring it together in NV&nbsp;01</h3>
+            </header>
+            <div class="step__body">
+              <div class="step__visual">
+                <figure class="figure">
+                  <a class="figure__frame zoom" href="assets/img/nv01-prototype.jpg" data-zoom>
+                    <picture>
+                      <source srcset="assets/img/nv01-prototype.webp" type="image/webp">
+                      <img src="assets/img/nv01-prototype.jpg" width="821" height="1054" loading="lazy" alt="Render of the NV 01 prototype headset on a grey head model.">
+                    </picture>
+                  </a>
+                  <figcaption>NV&nbsp;01, the early-stage prototype.</figcaption>
+                </figure>
+              </div>
+              <div class="step__text">
+                <p>NV&nbsp;01 is the early-stage prototype: a head-mounted headset that carries EEG electrodes, the microwave sensing units and electronic enclosures on a lightweight ABS-based structure.</p>
+                <p>EEG and microwave-derived information are combined through AI. Next, the field map is extended across the 3–4&nbsp;GHz band, and phantom measurements and inverse-scattering reconstruction are planned to validate the approach.</p>
+                <dl class="step__facts">
+                  <div><dt>Status</dt><dd>Early-stage prototype, investigational</dd></div>
+                  <div><dt>Next steps</dt><dd>3–4&nbsp;GHz band, phantom measurements, inverse-scattering reconstruction</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <details class="refs">
+          <summary>References, software and image credits</summary>
+          <ol class="refs__list">
+            <li>I. M. Saied, T. Arslan, S. Chandran, <i>IEEE J. Electromagn. RF Microw. Med. Biol.</i>, vol. 6, no. 1, pp. 77–85, 2022.</li>
+            <li>J. N. Shehab, M. J. Farhan, S. Al-Azawi, <i>Results in Engineering</i>, vol. 27, art. 106350, 2025.</li>
+            <li>IT’IS Foundation, Tissue Properties Database V4.2, 2024.</li>
+            <li>H. H. Jasper, “The ten-twenty electrode system of the International Federation,” <i>Electroencephalogr. Clin. Neurophysiol.</i>, vol. 10, pp. 371–375, 1958.</li>
+            <li>“The role of quantitative EEG biomarkers in Alzheimer’s disease and mild cognitive impairment: applications and insights,” <i>Front. Aging Neurosci.</i>, vol. 17, 2025, doi:10.3389/fnagi.2025.1522552.</li>
+            <li>K. Ghassemkhani, K. S. Saroka, B. T. Dotta, “Evaluating EEG complexity and spectral signatures in Alzheimer’s disease and frontotemporal dementia: evidence for rostrocaudal asymmetry,” <i>npj Aging</i>, vol. 11, art. 50, 2025, doi:10.1038/s41514-025-00243-y, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+            <li>A. Miltiadous et al., “A dataset of scalp EEG recordings of Alzheimer’s disease, frontotemporal dementia and healthy subjects from routine EEG,” <i>Data</i>, vol. 8, no. 6, art. 95, 2023, doi:10.3390/data8060095; OpenNeuro ds004504.</li>
+            <li>M. Okamoto et al., “Three-dimensional probabilistic anatomical cranio-cerebral correlation via the international 10–20 system oriented for transcranial functional brain mapping,” <i>NeuroImage</i>, vol. 21, pp. 99–111, 2004.</li>
+            <li>L. Koessler et al., “Automated cortical projection of EEG sensors: anatomical correlation via the international 10–10 system,” <i>NeuroImage</i>, vol. 46, pp. 64–72, 2009.</li>
+            <li>J. E. Pearson, “Complex patterns in a simple system,” <i>Science</i>, vol. 261, pp. 189–192, 1993.</li>
+          </ol>
+          <p class="refs__note">Software: CST Studio Suite 2025, Dassault Systèmes, for the team’s head model. The brain atlas’s per-channel EEG values were read from Fig.&nbsp;2 of Ghassemkhani et al. (2025), which analysed the recordings of Miltiadous et al. (2023); its tissue values combine the IT’IS database with the stage changes of Shehab et al. (2025), read from the team’s chart of their Table&nbsp;5; the cortex under each electrode is checked against Okamoto et al. (2004) and Koessler et al. (2009); its smaller folds grow from a Gray–Scott pattern (Pearson, 1993).</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section highlights" aria-labelledby="highlights-title">
+      <div class="wrap section__grid">
+        <h2 class="section__title" id="highlights-title">Highlights</h2>
+        <div class="section__body">
+          <ul class="highlights__list">
+            <li class="highlights__item">
+              <h3 class="highlights__name">Innovative interdisciplinary multimodal technology</h3>
+              <p>Integrates EEG-based electrophysiological measurements and microwave-based electromagnetic sensing in one wearable headset.</p>
+            </li>
+            <li class="highlights__item">
+              <h3 class="highlights__name">Portable brain assessment</h3>
+              <p>A portable headset being developed for a quick, radiation-free look at the brain from complementary electrophysiological and electromagnetic signals.</p>
+            </li>
+            <li class="highlights__item">
+              <h3 class="highlights__name">Advanced RF-based sensors</h3>
+              <p>Incorporates eight high-gain microstrip patch antennas with AMC operating at 3.5&nbsp;GHz.</p>
+            </li>
+            <li class="highlights__item">
+              <h3 class="highlights__name">AI-powered data fusion</h3>
+              <p>Combines EEG and microwave-derived information through AI.</p>
+            </li>
+            <li class="highlights__item">
+              <h3 class="highlights__name">Potential healthcare impact</h3>
+              <p>A quick, low-cost brain check during the consultation that helps the doctor decide who needs a full MRI or CT.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="wrap section__grid">
+        <h2 class="section__title" id="team-title">Team</h2>
+        <div class="section__body">
+          <p class="process__dek">An engineer in AI and signals, an industrial designer and an RF engineer, supervised by Prof. Anirban Sarkar, Department of Electrical Engineering, IIT Bombay.</p>
+        </div>
+      </div>
+
+      <div class="wrap team__list">
+        <article class="person" id="sarthak-sarkar" aria-labelledby="sarthak-name">
+          <header class="person__head">
+            <h3 class="person__name" id="sarthak-name">Sarthak Sarkar</h3>
+            <p class="person__role">Lead researcher and founder</p>
+            <p class="person__where">Instrumentation and Systems Laboratory, IIT Bombay</p>
+          </header>
+          <div class="person__body">
+            <p>Sarthak holds a B.Tech. in Information Technology from West Bengal University of Technology (WBUT), Kolkata, and a Postgraduate Diploma in Data Science (Healthcare and Climate Change) from the Indraprastha Institute of Information Technology Delhi (IIIT-Delhi). His training covers computational methods, data-driven modelling, biomedical applications of artificial intelligence and interdisciplinary engineering research.</p>
+            <p>He was a Junior Research Fellow at Jadavpur University on a Department of Science and Technology (DST) funded project on machine-learning-based early detection of Alzheimer’s disease. He is now with the Instrumentation and Systems Laboratory at IIT Bombay, working on biomedical instrumentation, electromagnetic sensing and multimodal diagnostic systems.</p>
+            <p>His aim is to bring together artificial intelligence, neurophysiological signal analysis and electromagnetic sensing to build non-invasive, data-driven diagnostic methods and portable biomedical systems.</p>
+            <h4 class="person__label">Research interests</h4>
+            <ul class="person__tags">
+              <li>Machine learning and statistical pattern recognition</li>
+              <li>LLM-based agentic architectures</li>
+              <li>Biomedical signal processing</li>
+              <li>Quantitative EEG analysis</li>
+              <li>Functional MRI analysis</li>
+              <li>Electromagnetic inverse scattering</li>
+              <li>RF imaging</li>
+              <li>Antenna engineering</li>
+              <li>Computational electromagnetics</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="person" id="saikat-samajdar" aria-labelledby="saikat-name">
+          <header class="person__head">
+            <h3 class="person__name" id="saikat-name">Saikat Samajdar</h3>
+            <p class="person__role">Industrial designer</p>
+            <p class="person__where">M.Des. Industrial Design, IDC School of Design, IIT Bombay</p>
+          </header>
+          <div class="person__body">
+            <p>Saikat completed an M.Des. in Industrial Design at the IDC School of Design, IIT Bombay, in 2026 and now works as a freelance designer. He also holds a diploma and a bachelor’s degree in Mechanical Engineering, and has worked on aluminium casting and industrial dust suppression.</p>
+            <p>During his master’s he worked on assistive devices, a learning toy, an ICU bed, a solid-desiccant dehumidifier and radiative cooling for Solar Decathlon India, and waste management, balancing technical performance with design methods. These projects taught him to turn complex problems into tangible designs while working in interdisciplinary teams.</p>
+            <p>He designs objects that combine function, empathy and aesthetics, with both the user and the environment in mind.</p>
+            <h4 class="person__label">Tools and skills</h4>
+            <ul class="person__tags">
+              <li>SolidWorks, AutoCAD, Rhino</li>
+              <li>Sketching and visual rendering</li>
+              <li>Ideation in large quantity</li>
+              <li>CAD modelling and part detailing</li>
+              <li>Prototyping in metal, wood and plastic</li>
+              <li>Form, interface and ergonomics</li>
+              <li>Colour, material and finish</li>
+              <li>Validation and risk identification</li>
+              <li>Observation, problem finding and research</li>
+              <li>Documentation and presentations</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="person" id="amiya-kumar-mondal" aria-labelledby="amiya-name">
+          <header class="person__head">
+            <h3 class="person__name" id="amiya-name">Dr. Amiya Kumar Mondal</h3>
+            <p class="person__role">Institute Post-Doctoral Fellow</p>
+            <p class="person__where">Department of Electrical Engineering, IIT Bombay</p>
+          </header>
+          <div class="person__body">
+            <p>Amiya holds a B.E. in Electronics Engineering from the University of Mumbai, and an M.Tech. and a Ph.D. in RF and Microwave Engineering from the Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Kancheepuram. His training covers electromagnetics, microwave circuit design, high-frequency engineering and applied computational methods.</p>
+            <p>He was a Junior and then Senior Research Fellow at IIITDM Kancheepuram, with research internships at the Electronics Corporation of India Limited (ECIL) and the Bhabha Atomic Research Centre (BARC). At IIT Bombay his research covers antennas, electromagnetic interference and compatibility (EMI/EMC), and machine learning for RF systems.</p>
+            <p>His aim is to combine advanced electromagnetic structures with data-driven optimisation for high-performance, resilient wireless communication and sensing systems.</p>
+            <h4 class="person__label">Research interests</h4>
+            <ul class="person__tags">
+              <li>Antenna engineering</li>
+              <li>Thinned and smart antenna arrays</li>
+              <li>Log-periodic dipole array antennas</li>
+              <li>Millimetre-wave antennas</li>
+              <li>Metamaterials</li>
+              <li>Intentional electromagnetic interference (IEMI) detection</li>
+              <li>Computational electromagnetics</li>
+              <li>Machine-learning-assisted RF design</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap section__grid">
+        <h2 class="section__title" id="contact-title">Contact</h2>
+        <div class="section__body contact__grid">
+          <div class="contact__block">
+            <h3 class="contact__label">Faculty</h3>
+            <p class="contact__name">Prof. Anirban Sarkar</p>
+            <p class="contact__dept">Department of Electrical Engineering<br>IIT Bombay</p>
+            <p class="contact__email"><a href="mailto:anirban@ee.iitb.ac.in">anirban@ee.iitb.ac.in</a></p>
+          </div>
+          <div class="contact__block">
+            <h3 class="contact__label">Researchers</h3>
+            <ul class="contact__people">
+              <li><a href="#sarthak-sarkar">Sarthak Sarkar</a></li>
+              <li><a href="#saikat-samajdar">Saikat Samajdar</a></li>
+              <li><a href="#amiya-kumar-mondal">Dr. Amiya Kumar Mondal</a></li>
+            </ul>
+          </div>
+          <figure class="contact__qr">
+            <img src="assets/img/qr-faculty-website.png" width="1000" height="1000" alt="QR code linking to Prof. Anirban Sarkar’s website">
+            <figcaption>Scan to open Prof. Sarkar’s website, or go to <a href="https://sites.google.com/view/anirban-sarkar/home">sites.google.com/view/anirban-sarkar</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__org">Industrial Research and Consultancy Centre | IIT Bombay</p>
+      <p class="site-footer__note">Neuro-VISTA remains investigational and is not yet a clinically validated diagnostic device.</p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" data-lightbox aria-label="Enlarged figure">
+    <div class="lightbox__inner">
+      <form method="dialog" class="lightbox__bar"><button class="button button--small" type="submit">Close</button></form>
+      <img alt="">
+      <p class="lightbox__caption" data-lightbox-caption></p>
+    </div>
+  </dialog>
+</body>
+</html>
